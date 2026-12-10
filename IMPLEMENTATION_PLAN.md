@@ -1,12 +1,12 @@
 # SOLAR SYSTEM EXPLORER
 ## Plan de implementación del videojuego
 
-**Versión:** 1.0  
+**Versión:** 1.1 (Fase 0 completada; ver `docs/TECHNICAL_DECISIONS.md`)  
 **Entorno de desarrollo:** Visual Studio Code + GitHub Copilot  
 **Modelos:** LLM de OpenAI disponibles en GitHub Copilot  
 **Tipo de proyecto:** videojuego educativo 3D para navegador  
 **Tecnología:** TypeScript, HTML y CSS  
-**Motor gráfico:** Three.js o Babylon.js, pendiente de validación técnica  
+**Motor gráfico:** Three.js 0.187 (WebGL2), validado en la Fase 0 (ADR-001)  
 **Producción 3D:** Blender + Python + exportación GLB  
 **Modalidad:** funcionamiento local, sin backend y sin conexión a Internet durante el juego  
 **Idioma inicial:** español  
@@ -512,7 +512,7 @@ La interfaz incluirá controles independientes para:
 
 Los niveles de volumen deberán poder ajustarse.
 
-Todos los archivos de audio deberán estar incluidos en el proyecto y funcionar sin conexión a Internet.
+Todos los archivos de audio deberán estar incluidos en el proyecto y funcionar sin conexión a Internet. El formato de entrega es OGG Vorbis (ADR-004): el navegador integrado de VS Code no reproduce Opus ni AAC, y MP3 rompe los bucles sin cortes.
 
 Los recursos deberán ser originales o disponer de licencias adecuadas.
 
@@ -690,9 +690,9 @@ Se proponen inicialmente:
 - HTML y CSS para la interfaz.
 - Vite para el desarrollo y la construcción del proyecto.
 
-Durante la fase 0 se realizará una prueba técnica para comparar Three.js con Babylon.js y determinar cuál ofrece el mejor equilibrio entre facilidad de implementación, rendimiento, integración y mantenimiento.
+Durante la fase 0 se comparó Three.js con Babylon.js mediante investigación documental y se validó Three.js con un único prototipo con criterios de rechazo (en lugar de dos prototipos completos, para no duplicar coste). Babylon.js queda como alternativa si Three.js no cumpliera.
 
-La tecnología definitiva deberá documentarse en `TECHNICAL_DECISIONS.md`.
+La tecnología definitiva está documentada en `docs/TECHNICAL_DECISIONS.md` (ADR-001).
 
 ## 13.3. Producción de recursos 3D
 
@@ -757,7 +757,7 @@ No necesitará backend ni conexión a Internet.
 
 Todas las bibliotecas, modelos 3D, texturas, sonidos y datos deberán estar disponibles dentro del proyecto.
 
-El agente deberá proporcionar un mecanismo sencillo para iniciar el juego en local.
+El agente deberá proporcionar un mecanismo sencillo para iniciar el juego en local: `npm run build` + `npm run preview`, o bien servir la carpeta `dist/` con `python3 -m http.server` (ADR-007).
 
 Se acepta la utilización de un pequeño servidor estático local para evitar las restricciones que algunos navegadores aplican al acceso a recursos mediante `file://`.
 
@@ -775,7 +775,23 @@ El rendimiento deberá ser fluido y las animaciones no deberán provocar bloqueo
 
 # 14. Equipo de agentes especializados
 
-El proyecto utilizará un agente principal y nueve perfiles de especialistas.
+El proyecto utilizará un agente principal y nueve perfiles de especialistas, definidos en `.github/agents/`.
+
+> **Cambio aprobado en la Fase 0 (ADR-006).** Avatar Creator y NPC Creator se fusionan en un único perfil `character-artist`, porque comparten pipeline, rig, paleta y Skill; el paralelismo se consigue invocando el perfil varias veces. Planetary Science se divide en `science-author` y `science-reviewer` (solo lectura) para garantizar técnicamente que la validación sea independiente de la autoría. **Solo el agente principal delega**: el harness no permite por defecto que un subagente invoque a otros, así que las «instancias» por planeta o por tarea las lanza siempre el orquestador.
+>
+> | Perfil del plan | Perfil en `.github/agents/` |
+> |---|---|
+> | Project Orchestrator | `orchestrator` |
+> | Game Engine & Gameplay Specialist | `game-engineer` |
+> | 3D Asset Pipeline & Technical Artist | `asset-pipeline` |
+> | Avatar Creator + NPC Creator | `character-artist` |
+> | Planet Environment Builder | `environment-artist` |
+> | UI/UX & Game Screens Specialist | `ui-engineer` |
+> | Audio & Ambient Generation Specialist | `audio-designer` |
+> | Planetary Science & Educational Content Specialist | `science-author` + `science-reviewer` |
+> | QA, Testing & Accessibility Specialist | `qa-engineer` |
+>
+> Las Skills se renombraron: `planetary-science-research` pasa a llamarse `planetary-science-content`. La personalidad y el nombre de los NPC los redacta `science-author`; su apariencia, `character-artist`.
 
 El agente principal será responsable de coordinar y delegar, no de implementar necesariamente todas las funcionalidades.
 
@@ -897,7 +913,7 @@ Se encargará de:
 - Colisiones.
 - Optimización.
 
-Una vez validado un escenario de referencia, el agente principal podrá delegar instancias independientes para construir planetas concretos.
+Una vez validado un escenario de referencia, el agente principal delegará instancias independientes de este perfil para construir planetas concretos.
 
 Cada instancia trabajará exclusivamente en el escenario asignado.
 
@@ -958,11 +974,11 @@ Se encargará de:
 - Referencias científicas.
 - Validación de contenido.
 
-Podrá delegar la investigación de planetas concretos en tareas independientes.
+El agente principal podrá delegar la investigación de planetas concretos en tareas independientes de `science-author`.
 
-La elaboración y validación del contenido deberán ser procesos diferenciados.
+La elaboración (`science-author`) y la validación (`science-reviewer`) son procesos y perfiles diferenciados.
 
-Skill: `planetary-science-research`.
+Skill: `planetary-science-content`.
 
 ## 14.10. QA, Testing & Accessibility Specialist
 
@@ -993,7 +1009,7 @@ Se crearán las siguientes seis Skills:
 
 1. `threejs-game-development`
 2. `voxel-3d-asset-pipeline`
-3. `planetary-science-research`
+3. `planetary-science-content`
 4. `game-ui-accessibility`
 5. `game-audio-production`
 6. `browser-game-qa`
@@ -1075,35 +1091,22 @@ Cada Skill tendrá su propio directorio con `SKILL.md`.
 
 ## 15.5. Estructura del repositorio
 
-Se propone inicialmente:
+Estructura adoptada en la Fase 0 (la propiedad de cada ruta está en `AGENTS.md` §3):
 
-- `AGENTS.md`
-- `IMPLEMENTATION_PLAN.md`
-- `TECHNICAL_DECISIONS.md`
-- `DEPENDENCY_MAP.md`
-- `PERFORMANCE_BUDGET.md`
-- `TASK_BOARD.md`
-- `README.md`
+- `AGENTS.md`, `IMPLEMENTATION_PLAN.md`, `README.md` en la raíz.
+- `docs/`: `TECHNICAL_DECISIONS.md`, `CONTRACTS.md`, `DEPENDENCY_MAP.md`, `PERFORMANCE_BUDGET.md`, `TASK_BOARD.md`, `TEST_STRATEGY.md`, `ASSET_LICENSES.md`, `art/PIPELINE.md`. Se movieron a `docs/` para no saturar la raíz.
 
 Directorios principales:
 
 - `.github/agents/`: agentes personalizados.
 - `.github/skills/`: Skills.
 - `.github/instructions/`: instrucciones específicas.
-- `src/`: código fuente.
-- `public/`: recursos estáticos servidos localmente.
-- `data/`: datos de planetas, NPC y preguntas.
-- `assets/avatars/`: modelos y recursos de avatares.
-- `assets/npcs/`: modelos y recursos de NPC.
-- `assets/planets/`: recursos de escenarios.
-- `assets/audio/`: música y efectos.
-- `assets/ui/`: recursos visuales de interfaz.
-- `blender/scripts/`: scripts de producción 3D.
-- `blender/templates/`: plantillas de modelos y escenas.
-- `tests/`: pruebas.
-- `docs/`: documentación técnica complementaria.
-
-La estructura definitiva podrá ajustarse durante la fase 0.
+- `src/contracts/`: contratos de integración. `src/core/`: reglas puras. `src/engine/`: motor. `src/scenes/`: escenas (planetas, mapa). `src/ui/`, `src/styles/`, `src/audio/`.
+- `public/assets/{characters,planets,audio,ui}/`: recursos servidos localmente. Sustituye a `assets/`: un único directorio servido por Vite evita copias.
+- `data/content/<planeta>/content.json`, `data/common/`, `data/schema/`: datos y esquemas.
+- `blender/common/`, `blender/characters/`, `blender/planets/<planeta>/`: scripts de producción 3D. Las plantillas son scripts, no `.blend`.
+- `tools/validate/`, `tools/audio/`, `tools/content/`: validadores y producción de audio.
+- `tests/unit/`, `tests/e2e/`: pruebas.
 
 # 16. Plan de implementación por fases
 
@@ -1196,9 +1199,7 @@ El resultado deberá demostrar que la producción automatizada de recursos 3D es
 
 ### 0.7. Prueba del motor gráfico
 
-Comparar Three.js y Babylon.js mediante un prototipo común.
-
-Ambos deberán implementar:
+Se comparan Three.js y Babylon.js mediante investigación documental y se valida la opción elegida (Three.js) con un único prototipo que debe implementar:
 
 - Una escena tridimensional.
 - Un modelo voxel.
@@ -1208,7 +1209,7 @@ Ambos deberán implementar:
 - Colisiones básicas.
 - Carga de modelos GLB.
 
-El agente principal seleccionará la opción más adecuada y documentará la decisión en `TECHNICAL_DECISIONS.md`.
+El agente principal seleccionará la opción más adecuada y documentará la decisión en `docs/TECHNICAL_DECISIONS.md`.
 
 ### 0.8. Investigación de las herramientas de audio
 
@@ -1235,9 +1236,9 @@ El agente principal aprobará los contratos antes de iniciar la producción para
 
 ### 0.10. Dependencias y rendimiento
 
-Crear `DEPENDENCY_MAP.md` para representar gráficamente las dependencias entre agentes, módulos y fases.
+Crear `docs/DEPENDENCY_MAP.md` para representar gráficamente las dependencias entre agentes, módulos y fases.
 
-Crear `PERFORMANCE_BUDGET.md` para documentar:
+Crear `docs/PERFORMANCE_BUDGET.md` para documentar:
 
 - Dispositivo de referencia.
 - Navegador de referencia.
@@ -1265,10 +1266,10 @@ Los límites concretos de geometría, texturas y recursos se establecerán despu
 - Pipeline Blender + GLB probado.
 - Comparativa Three.js / Babylon.js.
 - Estrategia de audio.
-- `DEPENDENCY_MAP.md`.
-- `PERFORMANCE_BUDGET.md`.
-- `TECHNICAL_DECISIONS.md`.
-- `TASK_BOARD.md`.
+- `docs/DEPENDENCY_MAP.md`.
+- `docs/PERFORMANCE_BUDGET.md`.
+- `docs/TECHNICAL_DECISIONS.md`.
+- `docs/TASK_BOARD.md`.
 - Plan de pruebas.
 
 ### Criterios de aceptación
@@ -1389,7 +1390,7 @@ Todos los personajes deberán integrarse correctamente y disponer de las animaci
 
 **Objetivo:** desarrollar los ocho entornos de exploración.
 
-Una vez validado el escenario de referencia, el Planet Environment Builder podrá generar instancias independientes para los diferentes planetas.
+Una vez validado el escenario de referencia, el agente principal lanzará instancias independientes del `environment-artist` para los diferentes planetas.
 
 Cada instancia tendrá asignado un planeta y un directorio exclusivo.
 
@@ -1407,7 +1408,9 @@ Los ocho escenarios deberán poder cargarse y recorrerse correctamente mediante 
 
 **Objetivo:** preparar el contenido educativo de los ocho planetas.
 
-El Planetary Science Specialist podrá delegar la investigación de cada planeta en tareas independientes.
+> Cambio aprobado en la Fase 0: esta fase **puede empezar en cuanto termina la Fase 0**, porque solo depende del esquema de contenido, y la revisión científica es la tarea más lenta. Ver `docs/DEPENDENCY_MAP.md`.
+
+El agente principal delegará la investigación de cada planeta en tareas independientes de `science-author`, y la validación en `science-reviewer`.
 
 Cada tarea producirá:
 
@@ -1567,9 +1570,9 @@ El juego deberá poder ejecutarse en local, completar una partida de principio a
 
 Se utilizará GitHub Copilot como harness de agentes dentro de Visual Studio Code.
 
-El agente principal coordinará los subagentes mediante el mecanismo de delegación nativo de Copilot.
+El agente principal coordinará los subagentes mediante el mecanismo de delegación nativo de Copilot. Es el único que delega: los subagentes no lanzan otros subagentes.
 
-Se utilizarán también sesiones independientes en la Agents Window cuando resulte más adecuado para trabajos paralelos de implementación.
+Para trabajos de programación en paralelo, el orquestador crea un worktree por tarea (`../juego-espacio-wt/<tarea>`, rama `wt/<tarea>`) e integra con merge local en `main`. Se podrán usar también sesiones independientes en la ventana Agents cuando resulte más adecuado.
 
 Para tareas que requieran modificar archivos de manera independiente se priorizarán worktrees de Git.
 
@@ -1667,7 +1670,7 @@ No declarará una tarea completada únicamente por haber generado código o recu
 
 ## 17.8. Gestión de dependencias
 
-El agente principal mantendrá actualizado `DEPENDENCY_MAP.md`.
+El agente principal mantendrá actualizado `docs/DEPENDENCY_MAP.md`.
 
 Este documento mostrará:
 
@@ -1705,10 +1708,10 @@ No se duplicarán instrucciones contradictorias entre `AGENTS.md`, perfiles de a
 El agente principal mantendrá actualizados:
 
 - `IMPLEMENTATION_PLAN.md`
-- `TECHNICAL_DECISIONS.md`
-- `DEPENDENCY_MAP.md`
-- `PERFORMANCE_BUDGET.md`
-- `TASK_BOARD.md`
+- `docs/TECHNICAL_DECISIONS.md`
+- `docs/DEPENDENCY_MAP.md`
+- `docs/PERFORMANCE_BUDGET.md`
+- `docs/TASK_BOARD.md`
 - `AGENTS.md`
 
 Cada agente deberá consultar la información relevante antes de comenzar una nueva tarea.

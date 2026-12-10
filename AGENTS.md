@@ -58,6 +58,7 @@ Otras rutas: `public/assets/ui/**` → ui-engineer; `public/assets/test/**` → 
 - Subagentes en el checkout principal → solo lectura o rutas disjuntas según la tabla anterior.
 - Nunca descartar cambios ajenos (`git reset --hard`, `git checkout -- .`, `git clean`) ni reescribir historia publicada.
 - Cambios en contratos, dependencias (`package.json`) o configuración global → solo el orquestador.
+- Los perfiles y Skills nuevos o modificados solo se cargan en chats o sesiones **nuevos**. Invoca los perfiles por su nombre (p. ej. `qa-engineer`), no por los alias `vscode-agent-<hash>`.
 
 ### Formato de tarea delegada
 

@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "draft",
+  "planet": {
+    "id": "mars",
+    "order": 4,
+    "name": { "es": "Marte" },
+    "classification": "terrestrial",
+    "summary": { "es": "El planeta rojo: un desierto frío y polvoriento con el volcán más grande del sistema solar." },
+    "description": { "es": "Marte es el cuarto planeta desde el Sol y mide más o menos la mitad que la Tierra. Su color rojizo se debe a que los minerales de hierro de su polvo y sus rocas se han oxidado, como la herrumbre. Allí está Olympus Mons, el volcán más grande del sistema solar, y Valles Marineris, un cañón tan largo que cruzaría Estados Unidos casi de costa a costa. Las misiones de la NASA han encontrado muchas pruebas de que hace miles de millones de años Marte fue más cálido y húmedo, con ríos, lagos y una atmósfera más densa. Hoy el agua que queda está sobre todo en forma de hielo, en los casquetes polares y bajo la superficie." },
+    "physicalFacts": [
+      { "label": { "es": "Diámetro" }, "value": { "es": "Unos 6780 km, aproximadamente la mitad que la Tierra" } },
+      { "label": { "es": "Duración del día (día solar o «sol»)" }, "value": { "es": "Unas 24 horas y 40 minutos" } },
+      { "label": { "es": "Duración del año" }, "value": { "es": "Unos 687 días terrestres" } },
+      { "label": { "es": "Gravedad en la superficie" }, "value": { "es": "Unos 3,7 m/s², cerca del 38 % de la de la Tierra" } },
+      { "label": { "es": "Distancia media al Sol" }, "value": { "es": "Unos 228 millones de km (1,5 veces la distancia Tierra-Sol)" } },
+      { "label": { "es": "Temperatura media" }, "value": { "es": "Unos −60 °C de media, entre unos −130 °C y unos 20 °C según el lugar y la estación" } },
+      { "label": { "es": "Lunas" }, "value": { "es": "Dos lunas conocidas: Fobos y Deimos" } }
+    ],
+    "atmosphere": { "es": "Muy fina y formada sobre todo por dióxido de carbono (alrededor del 95 %), con algo de nitrógeno y argón. La presión en la superficie es menos de la centésima parte de la de la Tierra, así que el calor del Sol se escapa con facilidad. El polvo en suspensión tiñe el cielo de un tono rojizo y, a veces, los vientos levantan tormentas de polvo que cubren gran parte del planeta." },
+    "topics": [
+      { "es": "Por qué Marte es rojo: la oxidación del hierro" },
+      { "es": "Una atmósfera fina de dióxido de carbono" },
+      { "es": "Olympus Mons y Valles Marineris, récords del sistema solar" },
+      { "es": "Las huellas de un pasado con agua líquida" }
+    ],
+    "environment": { "type": "surface", "sceneModule": "mars" },
+    "audio": { "music": "music-mars", "ambience": [] },
+    "npcIds": ["mars-npc-01", "mars-npc-02"]
+  },
+  "npcs": [
+    {
+      "id": "mars-npc-01",
+      "planetId": "mars",
+      "name": { "es": "Óxido" },
+      "description": { "es": "Un robot geólogo cubierto de polvo rojo que colecciona piedras curiosas." },
+      "personality": { "es": "Entusiasta y algo despistado; habla de las rocas como si fueran viejas amigas." },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-1",
+      "greeting": { "es": "Hola, soy Óxido, y tengo una pregunta para ti." },
+      "questionId": "mars-q-01"
+    },
+    {
+      "id": "mars-npc-02",
+      "planetId": "mars",
+      "name": { "es": "Brisa" },
+      "description": { "es": "Una robot meteoróloga que mide el viento con una veleta en la cabeza." },
+      "personality": { "es": "Tranquila y observadora; siempre avisa cuando se acerca una tormenta de polvo." },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-2",
+      "greeting": { "es": "Hola, soy Brisa, y tengo una pregunta para ti." },
+      "questionId": "mars-q-02"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mars-q-01",
+      "planetId": "mars",
+      "npcId": "mars-npc-01",
+      "category": "geology-composition",
+      "difficulty": 1,
+      "text": { "es": "¿Por qué Marte se ve de color rojizo?" },
+      "answers": [
+        { "id": "a", "text": { "es": "Porque ríos de lava caliente cubren casi toda su superficie" } },
+        { "id": "b", "text": { "es": "Porque los minerales de hierro de sus rocas y su polvo se han oxidado" } },
+        { "id": "c", "text": { "es": "Porque grandes océanos de agua rojiza cubren sus llanuras" } }
+      ],
+      "correctAnswerId": "b",
+      "explanation": { "es": "El hierro de las rocas, el suelo y el polvo de Marte se ha oxidado, igual que un clavo que se oxida. Ese polvo se eleva a la atmósfera y, visto de lejos, el planeta parece rojo, aunque de cerca su superficie también tiene tonos marrones, dorados y ocres." },
+      "sources": [
+        { "title": "Mars Facts", "publisher": "NASA Science", "url": "https://science.nasa.gov/mars/facts/", "accessed": "2026-12-10" }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": { "status": "approved", "reviewer": "science-reviewer", "date": "2026-12-10", "notes": "Aprobada en revisión piloto F0-08" }
+    },
+    {
+      "id": "mars-q-02",
+      "planetId": "mars",
+      "npcId": "mars-npc-02",
+      "category": "atmosphere-temperature",
+      "difficulty": 2,
+      "text": { "es": "¿Qué gas forma la mayor parte de la atmósfera de Marte?" },
+      "answers": [
+        { "id": "a", "text": { "es": "Dióxido de carbono" } },
+        { "id": "b", "text": { "es": "Nitrógeno" } },
+        { "id": "c", "text": { "es": "Oxígeno" } }
+      ],
+      "correctAnswerId": "a",
+      "explanation": { "es": "Alrededor del 95 % de la atmósfera marciana es dióxido de carbono; el nitrógeno ronda el 3 % y el argón el 2 %, y el oxígeno es una pizca, menos del 0,2 %. Además es tan fina que la presión en la superficie es menos de la centésima parte de la terrestre, así que no podríamos respirar allí sin traje." },
+      "sources": [
+        { "title": "Mars Fact Sheet", "publisher": "NASA NSSDCA", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html", "accessed": "2026-12-10" },
+        { "title": "Facts about Mars", "publisher": "ESA", "url": "https://www.esa.int/es/articles/about-us/directorates/science/mars-express/facts-about-mars", "accessed": "2026-12-10" }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": { "status": "approved", "reviewer": "science-reviewer", "date": "2026-12-10", "notes": "Aprobada tras corrección de porcentajes (revisión piloto F0-08)" }
+    }
+  ]
+}

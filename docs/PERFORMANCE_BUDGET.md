@@ -61,7 +61,8 @@ Los límites de GLB los aplica `npm run validate:assets`; los de audio, `tools/a
 
 | Fecha | Escena | Navegador | Media (ms) | p95 (ms) | Draw calls | Triángulos | Notas |
 |---|---|---|---|---|---|---|---|
-| _pendiente_ | spike Fase 0 | Chrome | | | | | |
+| 2026-12-10 | Spike F0-04, terreno 96×96 + 150 rocas + 1 avatar procedural | Chrome 150 (canal `chrome`), 1920×1080, DPR 1 | 16,67 | 17,8 | 10 | 29 054 | 60 FPS (tope del monitor); CPU 0,33 ms/frame |
+| 2026-12-10 | Spike F0-06, mismo terreno + 2 avatares GLB con clips compartidos | Navegador integrado (Electron/Chromium 150), DPR 2 → 1,5 | 16,66 | 18,0 | 7 | 18 370 | 60 FPS; solo orientativo (no es navegador de referencia) |
 
 ## Revisiones
 

@@ -1,0 +1,43 @@
+# Tablero de tareas
+
+Único editor: **orchestrator**. Estados: `PENDIENTE` · `EN CURSO` · `BLOQUEADA` · `REVISIÓN` · `HECHA`.
+Formato de tarea delegada e informe: `AGENTS.md` §4.
+
+## Fase 0 — Preparación técnica y equipo multiagente
+
+| ID | Tarea | Responsable | Depende de | Estado | Evidencia |
+|---|---|---|---|---|---|
+| F0-01 | Base Git (plan, `.gitignore`, `.editorconfig`, push) | orchestrator | — | HECHA | `528c7aa` en `origin/main` |
+| F0-02 | Herramientas: Blender 5.3.1, ffmpeg 9.1, uv 0.13.13, vorbis-tools 1.4.3, Playwright (Chromium y Firefox) | orchestrator | — | HECHA | Versiones verificadas |
+| F0-03 | `AGENTS.md`, estructura, 10 perfiles, configuración JS | orchestrator | F0-01 | HECHA | `610387d` |
+| F0-04 | Spike de motor Three.js (worktree `wt/engine-spike`) | game-engineer (subagente) | F0-03 | HECHA | `8b9cede`, merge `7d60d5f` |
+| F0-05 | Spike Blender → GLB y validador | asset-pipeline (subagente) | F0-02, F0-03 | HECHA | `validate:assets` OK; determinista |
+| F0-06 | Integración de GLB en el spike (2 avatares, clips compartidos) | orchestrator | F0-04, F0-05 | HECHA | `characterSource: glb`, 60 FPS |
+| F0-07 | Spike de audio (numpy → OGG Vorbis, bucle) | audio-designer (subagente) | F0-02 | HECHA | `analyze.py` PASS; decodificación exacta en el navegador |
+| F0-08 | Piloto científico (Marte, 2 preguntas) con revisión independiente | science-author + science-reviewer | F0-03 | HECHA | Informe del revisor; cambios aplicados |
+| F0-09 | Contratos de integración | orchestrator | F0-04…08 | HECHA | `src/contracts/`, `docs/CONTRACTS.md` |
+| F0-10 | Documentación (ADR, presupuesto, dependencias, pruebas, licencias) | orchestrator | F0-09 | HECHA | `docs/` |
+| F0-11 | 6 Skills | orchestrator | F0-09 | HECHA | Detectadas y cargadas en sesión nueva |
+| F0-12 | Perfiles completos con Skills; invocación de prueba | orchestrator | F0-11 | HECHA | `qa-engineer` invocado como subagente |
+| F0-13 | Arranque de QA (Vitest, Playwright, guardas sin conexión) | qa-engineer (subagente) | F0-06, F0-09 | HECHA | Vitest 16/16; Playwright 12/12 (Chromium y Firefox) |
+
+## Fase 1 — Infraestructura técnica (siguiente)
+
+| ID | Tarea | Responsable | Depende de | Estado |
+|---|---|---|---|---|
+| F1-01 | Promover el spike a `src/engine` y `src/core` (bucle, renderizador, entrada, carga de recursos, bus de eventos, `window.__game`) | game-engineer | contratos | PENDIENTE |
+| F1-02 | Contenido completo de Marte (3 NPC y 3 preguntas más) y revisión | science-author → science-reviewer | esquema | PENDIENTE |
+| F1-03 | Música y ambiente de Marte | audio-designer | ADR-004 | PENDIENTE |
+| F1-04 | Robot NPC base, piezas y `robot-animations.glb` (`idle`, `turn`, `talk`) | asset-pipeline → character-artist | PIPELINE | PENDIENTE |
+| F1-05 | Favicon e `index.html` base de la UI | ui-engineer | — | PENDIENTE |
+| F1-06 | Tests de reglas del core a medida que se implementan | qa-engineer | F1-01 | PENDIENTE |
+
+## Defectos abiertos
+
+| ID | Severidad | Descripción | Propietario | Estado |
+|---|---|---|---|---|
+| D-001 | Bajo | `GET /favicon.ico` 404 genera un error de consola en Chrome con interfaz (no se reproduce en headless) | ui-engineer | Abierto (F1-05) |
+| D-002 | Bajo | Retroceder reproduce `walk` hacia delante | game-engineer | Abierto |
+| D-003 | Bajo | En esquinas con dos escalones de 0,5 m el avatar puede subir antes de tiempo | game-engineer | Abierto |
+| D-004 | Bajo | La cámara sube, pero no se acerca, cuando el terreno tapa al avatar | game-engineer | Abierto |
+| D-005 | Info | Vite avisa de un chunk > 500 kB (Three.js); valorar code-splitting o ajustar el límite | orchestrator | Abierto |

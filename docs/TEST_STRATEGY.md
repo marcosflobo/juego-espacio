@@ -23,6 +23,18 @@ Responsable: `qa-engineer`. Aprobación final: orquestador. Regla: quien desarro
 - **Consola limpia:** todo E2E falla ante `console.error` o `pageerror`.
 - **Sin Internet:** toda petición a un host distinto de `localhost` hace fallar la prueba.
 - **Navegadores:** Chromium y Firefox de Playwright en cada fase; Chrome y Edge reales en la Fase 10. El navegador integrado de VS Code solo sirve para inspección manual.
+- **Firefox en macOS 27:** `playwright.config.ts` fija `CFFIXED_USER_HOME` a un directorio temporal (ver «Incidencias de entorno resueltas» en `docs/TECHNICAL_DECISIONS.md`). No lo quites.
+
+## Pruebas existentes (Fase 0)
+
+| Archivo | Cubre |
+|---|---|
+| `tests/unit/session-contract.test.ts` | `pointsForAttempt`, `accuracyPercent` |
+| `tests/unit/content.test.ts` | Contenido real válido; detección de fallos inyectados |
+| `tests/e2e/fixtures.ts` | Guarda de consola y de peticiones externas |
+| `tests/e2e/spike-smoke.spec.ts` | Carga de GLB, movimiento, colisión con roca, capturas a 1366×768 y 1920×1080, ausencia de URLs externas en `dist/` |
+
+El spike se sustituirá en la Fase 1; `spike-smoke.spec.ts` se migrará a `window.__game`.
 
 ## Casos obligatorios de reglas (unidad)
 

@@ -64,6 +64,24 @@ Un `content.json` por planeta (`data/content/<id>/`) validado con JSON Schema y 
 
 Las tres respuestas se barajan una vez por NPC y partida, y el orden se mantiene en cada reintento (D10).
 
-## Resultados de validación de la Fase 0
+## Resultados de validación de la Fase 0 (2026-12-10)
 
-_Se completa al cierre de la Fase 0._
+| Validación | Resultado | Evidencia |
+|---|---|---|
+| Motor (F0-04) | ✅ 60 FPS, p95 17,8 ms, 10 draw calls, 29 k triángulos; movimiento, escalón de 0,5 m y bloqueo por rocas y acantilados correctos | Chrome real, 1920×1080; merge `7d60d5f` |
+| Blender → GLB (F0-05) | ✅ 3 GLB (2 avatares de ~39 KB y 334–338 triángulos, `animations.glb` de 46 KB); validador detecta fallos inyectados; builds idénticas byte a byte | `npm run validate:assets` |
+| Integración GLB en el motor (F0-06) | ✅ 2 avatares distintos animados con el mismo `animations.glb`; orientación +Z correcta | `characterSource: glb`, E2E |
+| Audio (F0-07) | ✅ Bucle de 32 s a −18,0 LUFS, pico −5,7 dBTP, empalme PASS, 293 KiB; efecto a −16 LUFS, 5,7 KiB; decodificación exacta (1 536 000 muestras) en el navegador | `analyze.py`, `decodeAudioData` |
+| Contenido (F0-08) | ✅ Flujo autor → revisor → corrección → re-revisión: el revisor detectó 3 imprecisiones reales (porcentaje de N₂, día solar, ubicación del agua) | `data/content/mars/content.json`, 2/2 aprobadas |
+| Pruebas (F0-13) | ✅ `tsc` OK; Vitest 16/16; Playwright 12/12 (Chromium y Firefox) | `npm test`, `npm run e2e` |
+
+### Incidencias de entorno resueltas
+- **Firefox de Playwright en macOS 27** no arrancaba («Could not find profile folder»), dentro y fuera del sandbox. Causa: Gecko no puede acceder a `~/Library/Application Support`. Solución: `CFFIXED_USER_HOME` apuntando a un directorio temporal en `playwright.config.ts`. Firefox crea ahí directorios con ACL `deny delete`; para borrarlos manualmente, `chmod -R -N <dir>`.
+- **ffmpeg sin libvorbis:** se codifica con `oggenc` (vorbis-tools).
+- **Blender 5.3** falla al exportar si se pasa `export_loglevel`: no se usa.
+- **npm 11** bloquea scripts de instalación no aprobados: solo afecta a `fsevents` (opcional, vigilancia de archivos en macOS), así que no se aprueba.
+
+### Observaciones del harness
+- Los agentes y Skills creados durante una sesión **no** aparecen en esa sesión; sí en chats o sesiones nuevas. Tras cambiar perfiles o Skills, hay que abrir un chat nuevo.
+- En la herramienta de delegación aparece cada perfil dos veces: con su nombre (`qa-engineer`) y como `vscode-agent-<hash>`. Usar siempre el nombre.
+- El modelo usado por un subagente no es visible en la respuesta; las preferencias `model:` de los perfiles no se han podido verificar de forma observable (D5 pendiente).
