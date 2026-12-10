@@ -2,6 +2,9 @@ import { expect, test } from './fixtures.ts';
 
 test.use({ baseURL: 'http://localhost:5174' });
 
+// Harness-only spec: needs `npx vite --port 5174` running. Run with `UI_HARNESS=1 npx playwright test tests/e2e/ui-flow.spec.ts`.
+test.skip(!process.env.UI_HARNESS, 'UI harness dev server not requested');
+
 test.describe('ui harness flow', () => {
   for (const viewport of [
     { width: 1366, height: 768 },

@@ -2,7 +2,9 @@ import type { AssetManifest } from './contracts/assets.ts';
 import type { AnswerId, DialogueFile, PlanetContentFile, PlanetId } from './contracts/content.ts';
 import type { FrameStats, GameDebugApi } from './contracts/debug.ts';
 import type { GameSessionSnapshot } from './contracts/session.ts';
-import type { ScreenPoint } from './contracts/ui-bridge.ts';
+import type { ScreenPoint, UiStrings } from './contracts/ui-bridge.ts';
+import { mountUi } from './ui/index.ts';
+import uiStrings from '../data/common/ui.json';
 import { connectAudioToBus } from './audio/autoCues.ts';
 import { createAudioService } from './audio/index.ts';
 import { createGameCore } from './core/index.ts';
@@ -53,9 +55,17 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
   const audio = createAudioService({ manifest, baseUrl: import.meta.env.BASE_URL });
   const disconnectAudio = connectAudioToBus(core.bus, audio, planets);
 
-  // UI_INTEGRATION_INSERTION_POINT (orchestrator):
-  // 1) load data/common/ui.json
-  // 2) mountUi({ root: uiRoot, bus, getSnapshot, planets, dialogue, manifest, strings, bridge: engine.bridge, audio })
+  const ui = mountUi({
+    root: uiRoot,
+    bus: core.bus,
+    getSnapshot: () => core.snapshot(),
+    planets,
+    dialogue,
+    manifest,
+    strings: uiStrings as unknown as UiStrings,
+    bridge: engine.bridge,
+    audio,
+  });
 
   if (isDebugBuild) {
     const debugApi: GameDebugApi & {
@@ -117,6 +127,7 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
 
   window.addEventListener('beforeunload', () => {
     disconnectAudio();
+    ui.dispose();
     devInput?.dispose();
     engine.dispose();
     core.dispose();

@@ -3,7 +3,8 @@ import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const PORT = 4173;
+// Each worktree must use its own port (E2E_PORT) so parallel agents never test another checkout's build.
+const PORT = Number(process.env.E2E_PORT ?? 4173);
 
 // Workaround: on macOS 27 Playwright's Firefox cannot access ~/Library/Application Support
 // and exits with "Could not find profile folder". An isolated fake home fixes the launch.
@@ -21,10 +22,10 @@ export default defineConfig({
   },
   // E2E runs against a production build with the debug API enabled (VITE_E2E=1 → window.__game).
   webServer: {
-    command: 'npm run build && npm run preview',
+    command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
     env: { VITE_E2E: '1' },
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
   projects: [

@@ -88,7 +88,7 @@ Resumen · archivos creados/modificados · decisiones · interfaces implementada
 | `npm run build` | Typecheck + build a `dist/` |
 | `npm run preview` | Sirve `dist/` en local |
 | `npm test` | Vitest (unidad + contratos + validación de datos) |
-| `npm run e2e` | Playwright |
+| `npm run e2e` | Playwright (en un worktree: `E2E_PORT=<puerto único> npm run e2e`) |
 | `npm run validate:assets` | Valida los GLB de `public/assets/` |
 | `blender -b -P <script.py> -- <args>` | Scripts de Blender sin interfaz |
 | `uv run --project tools/audio <script>` | Scripts de audio |

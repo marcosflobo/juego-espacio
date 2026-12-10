@@ -43,15 +43,19 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-004 | Bajo | La cámara sube, pero no se acerca, cuando el terreno tapa al avatar | game-engineer | Mitigado (la cámara se eleva); revisar en pruebas de juego F2 |
 | D-005 | Info | Vite avisa de un chunk > 500 kB (Three.js); valorar code-splitting o ajustar el límite | orchestrator | Abierto |
 | D-006 | Medio | Durante una conversación, el NPC puede quedar entre la cámara y el avatar y taparlo; falta un encuadre de conversación (avatar y NPC visibles) | game-engineer | Reabierto: el robot queda tapado por el avatar (F3-03b, criterios medibles) |
-| D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Abierto (F3, esperado) |
+| D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Cerrado (F3-01: portada real) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Cerrado (F3-03: solo con build de depuración y `?devinput`) |
-| D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Abierto (F3-06: eliminar esperas fijas, `--repeat-each` en CI local) |
+| D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Causa probable encontrada: worktrees paralelos compartían el puerto 4173 con `reuseExistingServer`. Corregido con `E2E_PORT`; QA confirma en F3-06 |
+| D-010 | Bajo | Texto para el jugador con jerga interna: «Solo Marte está disponible en esta versión del vertical slice.» | ui-engineer | Abierto |
+| D-011 | Bajo | El panel de audio del HUD es muy grande (sliders a todo el ancho); compactarlo (iconos + desplegable) | ui-engineer | Abierto |
+| D-012 | Bajo | Portada y miniaturas de avatar provisionales (formas planas); falta estética voxel | ui-engineer | Abierto (Fase 7) |
+| D-013 | Info | `ui-flow.spec.ts` depende de un servidor de desarrollo aparte (solo con `UI_HARNESS=1`); sustituir por el E2E real de F3-06 | qa-engineer | Abierto |
 
 ## Fase 2–3 — Vertical slice de Marte (EN CURSO)
 
 | ID | Tarea | Responsable | Depende de | Estado |
 |---|---|---|---|---|
-| F3-01 | UI del vertical slice: portada, selección de avatar (2 de prueba), selección de planeta provisional, HUD con «Terminar partida», bocadillo, ventana de preguntas (1/2/3, ESC, botón de cierre), pantalla de resultados | ui-engineer (worktree) | F1 | EN CURSO (wt/f3-ui) |
+| F3-01 | UI del vertical slice: portada, selección de avatar (2 de prueba), selección de planeta provisional, HUD con «Terminar partida», bocadillo, ventana de preguntas (1/2/3, ESC, botón de cierre), pantalla de resultados | ui-engineer (worktree) | F1 | HECHA (merge `4dc186b`; `mountUi` conectado en `main.ts`; flujo completo verificado a mano) |
 | F3-02 | Escenario de referencia de Marte (`src/scenes/planets/mars`) que sustituye a `dev-terrain` | environment-artist (worktree) | F1, PIPELINE | HECHA (merge; 23 draw calls, 60 FPS) |
 | F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | HECHA (manifiesto, variantes de color, puente, D-008); D-006 reabierto → F3-03b EN CURSO (wt/f3-framing) |
 | F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
