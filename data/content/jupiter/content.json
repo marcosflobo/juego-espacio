@@ -1,0 +1,537 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "jupiter",
+    "order": 5,
+    "name": {
+      "es": "Júpiter"
+    },
+    "classification": "gas-giant",
+    "summary": {
+      "es": "El gigante del sistema solar: un mundo de hidrógeno y helio sin suelo firme, con nubes a rayas y tormentas enormes."
+    },
+    "description": {
+      "es": "Júpiter es el quinto planeta desde el Sol y, con diferencia, el más grande: tiene más del doble de masa que todos los demás planetas juntos y dentro de él cabrían más de mil Tierras. Es un gigante gaseoso formado sobre todo por hidrógeno y helio, igual que el Sol, y no tiene una superficie sólida: si una nave bajara entre sus nubes, la presión y la temperatura aumentarían hasta aplastarla. En el juego observas Júpiter desde una plataforma flotante ficticia: no aterrizas en el planeta. Desde ella se ven sus bandas de colores y la Gran Mancha Roja, una tormenta gigante documentada probablemente desde 1831 que se ha ido haciendo más pequeña con el tiempo, aunque en 2014 todavía medía más de ancho que la Tierra. Júpiter gira tan deprisa que su día dura menos de 10 horas, el más corto entre los planetas, y a su alrededor viajan muchas lunas, entre ellas las cuatro grandes que Galileo Galilei observó en 1610."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 143 000 km en el ecuador, unas 11 veces el de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Masa"
+        },
+        "value": {
+          "es": "Unas 318 veces la de la Tierra, más del doble que todos los demás planetas juntos"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día"
+        },
+        "value": {
+          "es": "Unas 9,9 horas, el día más corto entre los planetas"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 12 años terrestres (unos 4333 días)"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 778 millones de km (5,2 veces la distancia Tierra-Sol); la luz del Sol tarda unos 43 minutos en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura a 1 bar"
+        },
+        "value": {
+          "es": "Unos −108 °C a la altura en la que la presión es de 1 bar, parecida a la del nivel del mar en la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Superficie"
+        },
+        "value": {
+          "es": "No tiene superficie sólida: es sobre todo gas y líquido"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas"
+        },
+        "value": {
+          "es": "Más de 100 lunas reconocidas por la Unión Astronómica Internacional (consulta: 10 de diciembre de 2026); las cuatro mayores son Ío, Europa, Ganímedes y Calisto"
+        }
+      },
+      {
+        "label": {
+          "es": "Anillos"
+        },
+        "value": {
+          "es": "Anillos finos y oscuros de polvo, descubiertos por la nave Voyager 1 en 1979"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Formada sobre todo por hidrógeno (cerca del 90 % por volumen) y helio (cerca del 10 % por volumen), con pequeñas cantidades de metano, amoníaco y agua. Las bandas contienen nubes en varias capas, con compuestos de amoníaco y, a mayor profundidad, agua: las bandas oscuras se llaman cinturones y las claras, zonas, y fuertes vientos las arrastran en sentidos opuestos, en algunos lugares a más de 500 km/h. Cuanto más se baja, más aumentan la presión y la temperatura, y el hidrógeno acaba comprimiéndose hasta volverse líquido sin que haya ningún suelo en el que posarse."
+    },
+    "topics": [
+      {
+        "es": "El planeta más grande y con más masa del sistema solar"
+      },
+      {
+        "es": "Un gigante de hidrógeno y helio sin superficie sólida"
+      },
+      {
+        "es": "Cinturones, zonas y vientos de más de 500 km/h"
+      },
+      {
+        "es": "La Gran Mancha Roja, una tormenta gigante que se ha ido encogiendo"
+      },
+      {
+        "es": "El día más corto entre los planetas"
+      },
+      {
+        "es": "Ío, Europa, Ganímedes y Calisto: las lunas galileanas"
+      },
+      {
+        "es": "Juno, la sonda solar que entró en órbita polar en 2016"
+      }
+    ],
+    "environment": {
+      "type": "atmospheric-platform",
+      "sceneModule": "jupiter"
+    },
+    "audio": {
+      "music": "music-jupiter",
+      "ambience": []
+    },
+    "npcIds": [
+      "jupiter-npc-01",
+      "jupiter-npc-02",
+      "jupiter-npc-03",
+      "jupiter-npc-04",
+      "jupiter-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "jupiter-npc-01",
+      "planetId": "jupiter",
+      "name": {
+        "es": "Burbuja"
+      },
+      "description": {
+        "es": "Una robot química que lleva colgados frascos con muestras de gas recogidas entre las nubes para analizarlas en su laboratorio."
+      },
+      "personality": {
+        "es": "Curiosa y risueña; etiqueta cada frasco con mucho cuidado y se emociona con cada nuevo análisis."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Burbuja, y tengo una pregunta para ti."
+      },
+      "questionId": "jupiter-q-01"
+    },
+    {
+      "id": "jupiter-npc-02",
+      "planetId": "jupiter",
+      "name": {
+        "es": "Peonza"
+      },
+      "description": {
+        "es": "Un robot de cuerpo redondeado. Gira como una peonza por diversión y usa un sensor para seguir el giro del campo magnético de Júpiter."
+      },
+      "personality": {
+        "es": "Inquieto y bromista; nunca se está quieto y presume de que en Júpiter los días se pasan volando."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Peonza, y tengo una pregunta para ti."
+      },
+      "questionId": "jupiter-q-02"
+    },
+    {
+      "id": "jupiter-npc-03",
+      "planetId": "jupiter",
+      "name": {
+        "es": "Remolino"
+      },
+      "description": {
+        "es": "Un robot cazatormentas con una cámara y un anemómetro (un medidor del viento) en la cabeza que vigila los torbellinos de las nubes."
+      },
+      "personality": {
+        "es": "Valiente y algo exagerado; cuenta cada tormenta como si fuera la aventura de su vida."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Remolino, y tengo una pregunta para ti."
+      },
+      "questionId": "jupiter-q-03"
+    },
+    {
+      "id": "jupiter-npc-04",
+      "planetId": "jupiter",
+      "name": {
+        "es": "Galilea"
+      },
+      "description": {
+        "es": "Una robot astrónoma con un catalejo antiguo que anota en su cuaderno por dónde pasa cada luna."
+      },
+      "personality": {
+        "es": "Paciente y soñadora; habla de las lunas de Júpiter como si fueran sus vecinas de toda la vida."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Galilea, y tengo una pregunta para ti."
+      },
+      "questionId": "jupiter-q-04"
+    },
+    {
+      "id": "jupiter-npc-05",
+      "planetId": "jupiter",
+      "name": {
+        "es": "Antena"
+      },
+      "description": {
+        "es": "Un robot de comunicaciones con una gran antena parabólica en la espalda que escucha los mensajes de las naves espaciales."
+      },
+      "personality": {
+        "es": "Charlatán y muy atento; colecciona historias de las naves que han visitado Júpiter."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Antena, y tengo una pregunta para ti."
+      },
+      "questionId": "jupiter-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "jupiter-q-01",
+      "planetId": "jupiter",
+      "npcId": "jupiter-npc-01",
+      "category": "geology-composition",
+      "difficulty": 1,
+      "text": {
+        "es": "¿De qué está hecho principalmente Júpiter?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "De roca y hierro, como la Tierra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "De hidrógeno y helio, como el Sol"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "De hielo de agua, como un cometa"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Júpiter está formado sobre todo por hidrógeno y helio, los mismos ingredientes principales que el Sol, aunque no llegó a tener masa suficiente para encenderse como una estrella. Por eso no tiene una superficie sólida: en lo profundo, la presión es tan grande que el hidrógeno se vuelve líquido y forma el océano más grande del sistema solar, ¡pero de hidrógeno, no de agua!"
+      },
+      "sources": [
+        {
+          "title": "Jupiter Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Jupiter Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01a-R"
+      }
+    },
+    {
+      "id": "jupiter-q-02",
+      "planetId": "jupiter",
+      "npcId": "jupiter-npc-02",
+      "category": "physical",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Cuánto tarda Júpiter en dar una vuelta, tomando como referencia el giro de su campo magnético?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Unas 10 horas"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Unas 24 horas"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Unos 12 días"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Júpiter da una vuelta sobre sí mismo en unas 9,9 horas: es el día más corto entre los planetas, a pesar de ser el más grande. Como no tiene superficie sólida, esa vuelta se mide siguiendo el giro de su campo magnético, y su rotación tan rápida ayuda a organizar los fuertes vientos que estiran sus nubes en bandas. No hay que confundirlo con su año: Júpiter tarda unos 12 años terrestres en dar la vuelta al Sol."
+      },
+      "sources": [
+        {
+          "title": "Jupiter Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Jupiter Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01a-R"
+      }
+    },
+    {
+      "id": "jupiter-q-03",
+      "planetId": "jupiter",
+      "npcId": "jupiter-npc-03",
+      "category": "phenomena",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué es la Gran Mancha Roja de Júpiter?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Un volcán gigante que expulsa gases rojizos"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Un cráter enorme causado por un asteroide"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Una tormenta gigante que gira entre las nubes"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "La Gran Mancha Roja es un enorme remolino de nubes; la mancha actual está documentada probablemente desde 1831. Con el tiempo se ha ido haciendo más pequeña: en 2014 el telescopio Hubble midió unos 16 500 km de ancho, todavía más que el diámetro de la Tierra. Los datos de la nave Juno indican que se extiende aproximadamente entre 200 y 500 km por debajo de la parte alta de las nubes. Como Júpiter no tiene superficie sólida, no hay en él volcanes ni cráteres como los de los planetas rocosos."
+      },
+      "sources": [
+        {
+          "title": "Jupiter Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Jupiter's Great Red Spot is Shrinking",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/science-research/planetary-science/15may_grs/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "The Origin of Jupiter's Great Red Spot (Sánchez-Lavega et al., 2024, Geophysical Research Letters)",
+          "publisher": "arXiv / AGU",
+          "url": "https://arxiv.org/abs/2406.13222",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "The depth of Jupiter's Great Red Spot constrained by Juno gravity overflights (Parisi et al., 2021)",
+          "publisher": "Science (AAAS)",
+          "url": "https://www.science.org/doi/10.1126/science.abf1396",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "The depth of Jupiter's Great Red Spot constrained by Juno gravity overflights (Parisi et al., 2021), copia abierta de los autores",
+          "publisher": "Science / HAL",
+          "url": "https://hal.science/hal-03551811/file/Parisi_Paper_GRS_final_v26_resubmission_UNMARKED.pdf",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01a-R"
+      }
+    },
+    {
+      "id": "jupiter-q-04",
+      "planetId": "jupiter",
+      "npcId": "jupiter-npc-04",
+      "category": "moons-rings",
+      "difficulty": 3,
+      "text": {
+        "es": "¿Cuál es la luna más grande de todo el sistema solar?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Ganímedes, que gira alrededor de Júpiter"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Titán, que gira alrededor de Saturno"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "La Luna, que gira alrededor de la Tierra"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Ganímedes, una de las cuatro lunas que Galileo observó en 1610, es la luna más grande del sistema solar: es incluso más grande que el planeta Mercurio. Titán, de Saturno, queda segunda por muy poco (Ganímedes es aproximadamente un 2 % mayor en diámetro) y nuestra Luna es bastante más pequeña. Además, Ganímedes es la única luna conocida con su propio campo magnético, que produce auroras alrededor de sus polos."
+      },
+      "sources": [
+        {
+          "title": "Ganymede",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Jupiter Moons",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Titan Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01a-R"
+      }
+    },
+    {
+      "id": "jupiter-q-05",
+      "planetId": "jupiter",
+      "npcId": "jupiter-npc-05",
+      "category": "exploration",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué nave de la NASA entró en órbita alrededor de Júpiter en 2016 para estudiarlo pasando sobre sus polos?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Voyager 1"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Juno"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Pioneer 10"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Juno entró en órbita en julio de 2016, tras casi cinco años de viaje. Fue la primera misión en orbitar un planeta exterior pasando cerca de ambos polos. Funciona con tres enormes paneles solares, aunque allí la luz del Sol es solo un 4 % de la que llega a la Tierra. Pioneer 10 (en 1973) y Voyager 1 (en 1979) solo pasaron de largo junto a Júpiter, sin quedarse en órbita."
+      },
+      "sources": [
+        {
+          "title": "Juno",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/juno/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Pioneer 10",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/pioneer-10/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Voyager 1",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01a-R"
+      }
+    }
+  ]
+}
