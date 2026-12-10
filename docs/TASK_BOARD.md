@@ -64,6 +64,22 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (26/26 tras D-014) |
 
+## ▶ PUNTO DE REANUDACIÓN (pausa 2026-12-10, reinicio del equipo)
+
+**Estado de `main` (`ffb6632`, publicado):** los 8 planetas son jugables (contenido `complete` + escena registrada). 40 NPC y 40 preguntas aprobadas por revisión independiente. Seis avatares definitivos. Música de los 8 planetas.
+**Última verificación en limpio de `main`:** `tsc` OK · Vitest 79/79 · `validate:content` OK · `validate:assets` 11/11 · **E2E no completado** (se detuvo por la pausa; la última ejecución completa conocida, con 6 planetas, dio 47–48/48 por D-021).
+
+**Trabajo sin integrar:**
+- Rama `wt/d019` (worktree `../juego-espacio-wt/d019`, commit WIP `d54a1bf`, rebasada sobre `main` antes de registrar Urano y Neptuno): encuadre estético D-019 + D-021. `framingReport` añade `pitchDeg`, `skyVisible` y `avatarAboveWindow`. **No cumple aún:** `npm run e2e` falla y agota el tiempo en el barrido planeta×resolución.
+
+**Para reanudar (en este orden):**
+1. `git worktree list`; comprobar que no quedan servidores en puertos 41xx/51xx (`lsof -nP -iTCP -sTCP:LISTEN`).
+2. Verificar `main` en un worktree limpio (`git worktree add --detach ../juego-espacio-wt/verify HEAD`; `npm ci`; `E2E_PORT=4196 npm run e2e`), ahora con 8 planetas. Registrar fallos.
+3. Relanzar D-019/D-021 con `game-engineer` sobre `wt/d019`: `git rebase main`; criterios: encuadre `passes` para 40 NPC × 2 resoluciones y `npm run e2e` verde ×3 con `E2E_PORT=4195`. Si el barrido es demasiado lento, priorizar la duración por test (abrir la conversación y dejar que se asiente; sin recalcular el encuadre en cada frame).
+4. Siguiente oleada: F7-01 (mapa 3D del Sistema Solar y portada voxel, D-012) · F4-02 (diseño final del robot y variantes) · D-015, D-022, D-023 · después Fases 9–11 (integración global, validación, optimización y entrega).
+
+**Notas de sesión:** usar perfiles por nombre en una sesión nueva (los perfiles y Skills se cargan al iniciar). En esta sesión se usaron agentes `general-purpose` «actuando como» `science-author`/`environment-artist`, por perfiles congelados.
+
 ## Fases 4–8 — Producción paralela (EN CURSO)
 
 Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando su contenido es `complete` y su escena está registrada (`src/main.ts`, `61ce6fd`).
@@ -73,7 +89,7 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — HECHA (6 pieles, 6 trajes; ≤554 tris; en el manifiesto) | character-artist | PIPELINE |
 | F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
 | F5-01 | Plataforma atmosférica común para gigantes — HECHA; Júpiter, Saturno, Urano y Neptuno registrados (framing 5/5 cada uno) | environment-artist | F3-02 |
-| F5-02 | Escenarios de Mercurio, Venus y Tierra (Mercurio, Venus y Tierra HECHOS y registrados; framing 5/5 cada uno) | environment-artist ×3 | F3-02 |
+| F5-02 | Escenarios de Mercurio, Venus y Tierra — HECHA (registrados; framing 5/5 cada uno) | environment-artist ×3 | F3-02 |
 | F6-01 | Contenido de los 7 planetas restantes + revisión — HECHA: 8/8 planetas, 40 NPC, 40 preguntas aprobadas por revisión independiente | science-author ×N → science-reviewer | esquema |
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
 | F8-01 | Música de los 7 planetas restantes — HECHA (14/14 PASS, determinista) | audio-designer | F1-03 |
@@ -81,8 +97,8 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | D-016 | Alto | En Júpiter el encuadre de conversación falla para los 5 NPC (`framingReport.passes=false`; solape 0,6–1 o NPC fuera del 60 % superior): los props de la plataforma y el avatar tapan al robot | game-engineer | Cerrado en motor (framing 20/20 Marte+Júpiter, 2 resoluciones); E2E multi-planeta pendiente (D-018) |
 | D-017 | Medio | Júpiter: frame medio ≫ p95 (58 ms frente a 17,7 ms en el navegador integrado) → picos puntuales; medir en Chrome real y eliminar los tirones | game-engineer | Cerrado (Chrome: media 16,67 ms, máx 17,8 ms en Júpiter y Marte) |
 | D-018 | Alto | `main` en rojo (14 E2E): (1) el escaneo de URLs trata como externas las URLs de fuentes citadas en el contenido; (2) `vertical-slice.spec.ts` asume que solo Marte está habilitado; (3) el test de encuadre multi-planeta agota el tiempo en `quickStart` | qa-engineer (+ game-engineer si (3) es del motor) | Cerrado (E2E data-driven; 47–48/48 en 3 ejecuciones; resto = D-021) |
-| D-019 | Medio | Encuadre de conversación en plataformas: cumple las métricas pero elige vistas casi cenitales (solo cubierta, sin cielo/anillos; avatar bajo la ventana de preguntas). Añadir criterio estético: inclinación máxima de cámara y horizonte/cielo visible | game-engineer | Abierto |
+| D-019 | Medio | Encuadre de conversación en plataformas: cumple las métricas pero elige vistas casi cenitales (solo cubierta, sin cielo/anillos; avatar bajo la ventana de preguntas). Añadir criterio estético: inclinación máxima de cámara y horizonte/cielo visible | game-engineer | EN CURSO — WIP en `wt/d019` (`d54a1bf`), E2E aún en rojo |
 | D-020 | Bajo | Propuestas de parámetros para `_giant-platform`: `moons`, opacidad por banda de anillos, inclinación de cámara | environment-artist | Abierto |
-| D-021 | Medio | Encuadre en Venus `venus-npc-04` a 1920×1080 (Chromium): `lineOfSightClear:false`, solape 0,24 en 2 de 3 ejecuciones | game-engineer | EN CURSO (con D-019) |
+| D-021 | Medio | Encuadre en Venus `venus-npc-04` a 1920×1080 (Chromium): `lineOfSightClear:false`, solape 0,24 en 2 de 3 ejecuciones | game-engineer | EN CURSO (con D-019, rama `wt/d019`) |
 | D-022 | Bajo | `tests/unit/scenes/mercury-scene.test.ts`: la primera carga tarda ~5 s y agota el tiempo bajo carga | qa-engineer | Abierto |
 | D-023 | Bajo | `_giant-platform`: desactivar `raycast` de los decorativos en la propia fábrica, exportar `bowlMaterial`, parámetros `moons`, `storm.height` y vetas blancas (sustituye a D-020) | environment-artist | Abierto |
