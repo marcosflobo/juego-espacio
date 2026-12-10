@@ -85,3 +85,4 @@ Las tres respuestas se barajan una vez por NPC y partida, y el orden se mantiene
 - Los agentes y Skills creados durante una sesión **no** aparecen en esa sesión; sí en chats o sesiones nuevas. Tras cambiar perfiles o Skills, hay que abrir un chat nuevo.
 - En la herramienta de delegación aparece cada perfil dos veces: con su nombre (`qa-engineer`) y como `vscode-agent-<hash>`. Usar siempre el nombre.
 - El modelo usado por un subagente no es visible en la respuesta; las preferencias `model:` de los perfiles no se han podido verificar de forma observable (D5 pendiente).
+- **Fase 1:** un perfil sin `execute` en `tools` (`science-author`) se bloqueó al no tener herramientas de edición ni terminal. Se añadió `execute`. Hay que verificar que `science-reviewer` (`read`, `search`, `web`) puede leer archivos; si no, se le da `execute` limitado por instrucciones a lectura.

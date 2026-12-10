@@ -1,7 +1,7 @@
 ---
 name: science-author
 description: Investiga y redacta el contenido educativo de un planeta (descripción, datos físicos, NPC con nombre y personalidad, preguntas con tres respuestas, explicaciones y fuentes) en español, siguiendo el esquema de datos. No valida su propio contenido.
-tools: ['read', 'edit', 'search', 'web', 'todo']
+tools: ['read', 'edit', 'search', 'execute', 'web', 'todo']
 model: ['gpt-6.1-terra', 'gpt-6.2-sol']
 skills: ['planetary-science-content']
 user-invocable: true

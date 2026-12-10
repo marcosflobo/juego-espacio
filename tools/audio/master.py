@@ -18,7 +18,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from audiolib import DELIVERABLE_DIR, OUT_DIR, SAMPLE_RATE, read_meta
+from audiolib import OUT_DIR, REPO_ROOT, SAMPLE_RATE, read_meta
 
 TARGETS_LUFS = {"music": -18.0, "sfx": -16.0}
 TRUE_PEAK_CEILING = -1.5  # dBTP before encoding; leaves margin for the -1 dBTP spec after Vorbis
@@ -47,7 +47,8 @@ def master(name: str) -> dict:
     target = TARGETS_LUFS[meta["kind"]]
     src = OUT_DIR / f"{name}.wav"
     mastered = OUT_DIR / f"{name}.master.wav"
-    ogg = DELIVERABLE_DIR / f"{name}.ogg"
+    output = meta.get("output", f"assets/audio/test/{name}.ogg")
+    ogg = REPO_ROOT / "public" / output
 
     m = measure(src, target)
     gain = target - m["input_i"]
@@ -60,7 +61,7 @@ def master(name: str) -> dict:
          "-af", f"volume={gain:.4f}dB:precision=double", "-ar", str(SAMPLE_RATE),
          "-c:a", "pcm_s24le", "-bitexact", "-map_metadata", "-1", str(mastered)])
 
-    DELIVERABLE_DIR.mkdir(parents=True, exist_ok=True)
+    ogg.parent.mkdir(parents=True, exist_ok=True)
     run(["oggenc", "-Q", "-q", OGG_QUALITY, "-s", OGG_SERIAL, "-o", str(ogg), str(mastered)])
 
     info = {"name": name, "target_lufs": target, "measured_lufs": m["input_i"],
@@ -72,8 +73,10 @@ def master(name: str) -> dict:
 
 
 def main() -> None:
-    for name in ("ambient-test", "ui-confirm"):
-        master(name)
+    for meta_file in sorted(OUT_DIR.glob("*.json")):
+        if meta_file.name == "report.json":
+            continue
+        master(meta_file.stem)
 
 
 if __name__ == "__main__":

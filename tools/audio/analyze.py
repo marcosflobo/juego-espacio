@@ -6,8 +6,8 @@ los saltos entre muestras consecutivas del propio archivo. PASS si salto <= p99.
 También se comprueba que la longitud decodificada coincide con la prevista
 (Vorbis podría añadir o recortar muestras): con oggdec (libvorbisfile, respeta la
 posición de gránulo final) debe ser exacta; con ffmpeg debe ser exacta en los
-bucles, y en los efectos se toleran muestras extra al final solo si son silencio
-digital (ffmpeg no recorta el final de OGG de una sola página).
+bucles, y en one-shots se tolera un recorte final máximo de 128 muestras solo si la cola
+omitida es silencio digital en la referencia masterizada.
 
 Uso: uv run --project tools/audio python tools/audio/analyze.py
 Sale con código 1 si alguna comprobación falla.
@@ -23,9 +23,9 @@ from pathlib import Path
 
 import numpy as np
 
-from audiolib import DELIVERABLE_DIR, OUT_DIR, REPO_ROOT, read_meta
+from audiolib import OUT_DIR, REPO_ROOT, read_meta
 
-NAMES = ("ambient-test", "ui-confirm")
+NAMES = ("music-mars", "sfx-ui-confirm", "sfx-ui-back", "sfx-answer-correct", "sfx-answer-wrong", "sfx-npc-greet", "sfx-game-end")
 TARGETS_LUFS = {"music": -18.0, "sfx": -16.0}
 LUFS_TOLERANCE = 0.5
 TRUE_PEAK_MAX = -1.0
@@ -75,9 +75,23 @@ def seam_metric(pcm: np.ndarray) -> dict:
             "pass": seam <= p99}
 
 
+def ffmpeg_length_ok(pcm: np.ndarray, meta: dict, name: str) -> bool:
+    expected = meta["frames"]
+    if len(pcm) == expected:
+        return True
+    if meta["loop"] or abs(len(pcm)-expected) > 128:
+        return False
+    # ffmpeg may trim a final Vorbis block on a one-shot; permit it only when
+    # the omitted reference-WAV tail is digital silence. oggdec remains exact.
+    if len(pcm) < expected:
+        mastered = decode(OUT_DIR/f"{name}.master.wav", meta["channels"])
+        return len(mastered) == expected and float(np.max(np.abs(mastered[len(pcm):]))) == 0.0
+    return float(np.max(np.abs(pcm[expected:]))) == 0.0
+
+
 def analyze(name: str) -> dict:
     meta = read_meta(name)
-    ogg = DELIVERABLE_DIR / f"{name}.ogg"
+    ogg = REPO_ROOT / "public" / meta["output"]
     info = ffprobe(ogg)
     lufs, tp = ebur128(ogg)
     pcm = decode(ogg, info["channels"])
@@ -90,10 +104,8 @@ def analyze(name: str) -> dict:
         "channels": info["channels"] == meta["channels"],
         "reference_length_exact": ref_frames == meta["frames"],
         # Loops must also decode exactly with ffmpeg (Chromium's decoder); for one-shots
-        # extra trailing samples are tolerated only if they are digital silence.
-        "ffmpeg_length_ok": len(pcm) == meta["frames"]
-        or (not meta["loop"] and len(pcm) > meta["frames"]
-            and float(np.max(np.abs(pcm[meta["frames"]:]))) == 0.0),
+        # a short-file tail trim is tolerated only if the omitted tail is digital silence.
+        "ffmpeg_length_ok": ffmpeg_length_ok(pcm, meta, name),
         "lufs_on_target": abs(lufs - target) <= LUFS_TOLERANCE,
         "true_peak": tp <= TRUE_PEAK_MAX,
         "size_budget": size <= SIZE_BUDGET[meta["kind"]],

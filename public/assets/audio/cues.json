@@ -1,0 +1,9 @@
+[
+  {"id":"music-mars","src":"assets/audio/mars/music.ogg","channel":"music","loop":true},
+  {"id":"sfx-ui-confirm","src":"assets/audio/sfx/ui-confirm.ogg","channel":"sfx","loop":false},
+  {"id":"sfx-ui-back","src":"assets/audio/sfx/ui-back.ogg","channel":"sfx","loop":false},
+  {"id":"sfx-answer-correct","src":"assets/audio/sfx/answer-correct.ogg","channel":"sfx","loop":false},
+  {"id":"sfx-answer-wrong","src":"assets/audio/sfx/answer-wrong.ogg","channel":"sfx","loop":false},
+  {"id":"sfx-npc-greet","src":"assets/audio/sfx/npc-greet.ogg","channel":"sfx","loop":false},
+  {"id":"sfx-game-end","src":"assets/audio/sfx/game-end.ogg","channel":"sfx","loop":false}
+]

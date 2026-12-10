@@ -1,4 +1,4 @@
-"""Punto de entrada único: genera, masteriza, codifica y analiza todo el audio de prueba.
+"""Punto de entrada único: genera, masteriza, codifica y analiza los recursos de audio de producción.
 
 Uso: uv run --project tools/audio python tools/audio/build.py [--keep]
   --keep  no borra tools/audio/out/ antes de empezar (por defecto, build desde cero).
@@ -12,10 +12,10 @@ import shutil
 import sys
 
 import analyze
-import gen_ambient
 import gen_sfx
 import master
-from audiolib import OUT_DIR
+import music
+from audiolib import OUT_DIR, REPO_ROOT, read_meta
 
 
 def sha256(path) -> str:
@@ -30,16 +30,17 @@ def main() -> int:
         shutil.rmtree(OUT_DIR)
 
     print("== generate")
-    gen_ambient.build()
-    gen_sfx.build()
+    names = [music.build_track("mars"), *gen_sfx.build_all()]
 
     print("== master + encode")
-    for name in (gen_ambient.NAME, gen_sfx.NAME):
+    for name in names:
         master.master(name)
 
     print("== hashes (sha256)")
-    for wav in sorted(OUT_DIR.glob("*.wav")):
-        print(f"  {sha256(wav)}  {wav.name}")
+    files = sorted(OUT_DIR.glob("*.wav"))
+    files += [REPO_ROOT / "public" / read_meta(name)["output"] for name in names]
+    for path in files:
+        print(f"  {sha256(path)}  {path.relative_to(REPO_ROOT)}")
 
     print("== analyze")
     return analyze.main()

@@ -20,20 +20,20 @@ Pasos (también ejecutables por separado desde `tools/audio/`):
 
 | Script | Función |
 |---|---|
-| `gen_ambient.py` | Bucle ambiental de prueba (8 compases a 60 BPM = 32 s exactos, 48 kHz estéreo): pads aditivos que evolucionan, dron grave, motivo de campanas FM y reverberación. Renderizado en búfer circular: colas de notas y reverberación se suman al inicio → bucle sin clic. |
-| `gen_sfx.py` | Efecto `ui-confirm` estilo sfxr (pulso de banda limitada + arpegio de quinta, ~0,3 s; archivo de 0,4 s, mono). |
+| `music.py` | Ocho especificaciones por planeta (tempo, modo, raíz, timbre, densidad y semilla) consumen un renderizador compartido; el build actual produce Marte (16 compases a 75 BPM = 51,2 s). |
+| `gen_sfx.py` | Seis efectos tonales sintetizados a partir de eventos parametrizados; conserva la función de test `render(seed)`. |
 | `master.py` | Pasada 1: `loudnorm` mide LUFS y pico real. Pasada 2: ganancia lineal estática (equivale a `loudnorm linear=true`, sin modo dinámico ni remuestreo a 192 kHz que romperían el bucle). Objetivos: música −18 LUFS, efectos −16 LUFS, pico real ≤ −1,5 dBTP antes de codificar. Codifica con `oggenc -q 4` y número de serie fijo. |
 | `analyze.py` | Informe: duración, frecuencia, canales, LUFS integrado y pico real (`ebur128`), longitud decodificada (oggdec y ffmpeg) y costura del bucle. Sale con código 1 si algo falla. |
 | `build.py` | Ejecuta todo, imprime los SHA-256 de los WAV y el análisis. `--keep` no borra `out/`. |
 
-Salidas: `public/assets/audio/test/ambient-test.ogg` y `public/assets/audio/test/ui-confirm.ogg`.
+Salidas de producción: `public/assets/audio/mars/music.ogg`, seis archivos en `public/assets/audio/sfx/` y `public/assets/audio/cues.json`. El build no modifica `public/assets/audio/test/`.
 Intermedios (WAV 24 bit, metadatos `.json`, `report.json`) en `tools/audio/out/` (ignorado por Git).
 
 ## Criterios del análisis
 
 - Sonoridad integrada en ±0,5 LU del objetivo; pico real del OGG ≤ −1 dBTP; 48 kHz; Vorbis.
 - Costura: salto absoluto última→primera muestra ≤ percentil 99 de los saltos entre muestras consecutivas del archivo decodificado.
-- Longitud: exacta con oggdec. Con ffmpeg (decodificador de Chromium) exacta en bucles; en efectos se toleran muestras extra al final solo si son silencio digital (ffmpeg no recorta el final de OGG de una sola página).
+- Longitud: exacta con oggdec. Con ffmpeg (decodificador de Chromium) exacta en bucles; en one-shots se tolera un recorte final de hasta 128 muestras solo si la cola omitida es silencio digital; oggdec sigue debiendo dar la longitud exacta.
 - Presupuesto: música ≤ 1,5 MB por bucle, efectos ≤ 50 KB.
 
 ## Notas

@@ -25,9 +25,10 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 
 | ID | Tarea | Responsable | Depende de | Estado |
 |---|---|---|---|---|
-| F1-01 | Promover el spike a `src/engine` y `src/core` (bucle, renderizador, entrada, carga de recursos, bus de eventos, `window.__game`) | game-engineer | contratos | PENDIENTE |
-| F1-02 | Contenido completo de Marte (3 NPC y 3 preguntas más) y revisión | science-author → science-reviewer | esquema | PENDIENTE |
-| F1-03 | Música y ambiente de Marte | audio-designer | ADR-004 | PENDIENTE |
+| F1-01a | Núcleo de reglas `src/core` (`createGameCore`, bus, RNG) — worktree `wt/f1-core` | game-engineer | contrato v1.1 | EN CURSO |
+| F1-01b | Promover el spike a `src/engine` (bucle, renderizador, entrada, carga de recursos, proximidad, `window.__game`) | game-engineer | F1-01a | PENDIENTE |
+| F1-02 | Contenido completo de Marte (3 NPC y 3 preguntas más) y revisión | science-author → science-reviewer | esquema | EN CURSO |
+| F1-03 | Música de Marte y efectos de juego | audio-designer | ADR-004 | HECHA (analyze PASS ×7, determinista) |
 | F1-04 | Robot NPC base, piezas y `robot-animations.glb` (`idle`, `turn`, `talk`) | asset-pipeline → character-artist | PIPELINE | PENDIENTE |
 | F1-05 | Favicon e `index.html` base de la UI | ui-engineer | — | PENDIENTE |
 | F1-06 | Tests de reglas del core a medida que se implementan | qa-engineer | F1-01 | PENDIENTE |
