@@ -1,0 +1,564 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "venus",
+    "order": 2,
+    "name": {
+      "es": "Venus"
+    },
+    "classification": "terrestrial",
+    "summary": {
+      "es": "El planeta con la superficie más caliente: un mundo rocoso casi del tamaño de la Tierra, escondido bajo nubes de ácido sulfúrico."
+    },
+    "description": {
+      "es": "Venus es el segundo planeta desde el Sol y tiene casi el mismo tamaño que la Tierra, por eso a veces se le llama su gemelo. Pero es un gemelo con muy mal genio: su atmósfera espesa de dióxido de carbono atrapa el calor y hace que su superficie, a unos 465 °C, sea la más caliente de todos los planetas, incluso más que la de Mercurio, que está más cerca del Sol. Además, la presión del aire en el suelo es unas 90 veces mayor que en la Tierra al nivel del mar, y el cielo está siempre tapado por nubes de ácido sulfúrico. En el juego exploras una simulación: en la superficie real, el calor y la presión impedirían que una persona sobreviviera sin protección especializada, y las sondas soviéticas Venera que se posaron allí funcionaron poco tiempo. Venus gira muy despacio y al revés que la mayoría de los planetas, y su superficie está llena de volcanes y coladas de lava. Visto desde la Tierra, es el objeto más brillante del cielo después del Sol y la Luna."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 12 100 km, alrededor del 95 % del de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Gravedad en la superficie"
+        },
+        "value": {
+          "es": "Unos 8,9 m/s², cerca del 90 % de la de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 108 millones de km (0,72 veces la distancia Tierra-Sol); la luz del Sol tarda unos 6 minutos en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Rotación sideral (una vuelta respecto a las estrellas)"
+        },
+        "value": {
+          "es": "Unos 243 días terrestres, girando al revés que la mayoría de los planetas"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día solar (de un mediodía al siguiente)"
+        },
+        "value": {
+          "es": "Unos 117 días terrestres"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 225 días terrestres"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura en la superficie"
+        },
+        "value": {
+          "es": "Unos 465 °C de media, casi igual de día que de noche"
+        }
+      },
+      {
+        "label": {
+          "es": "Presión en la superficie"
+        },
+        "value": {
+          "es": "Unas 90 veces la de la Tierra al nivel del mar (unos 92 bar), parecida a la que hay a más de 900 m bajo el mar"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas y anillos"
+        },
+        "value": {
+          "es": "Ninguna luna ni anillos conocidos (consulta: 10 de diciembre de 2026)"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Muy densa y formada casi toda por dióxido de carbono (un 96,5 % por volumen cerca de la superficie), con algo de nitrógeno (un 3,5 %). Entre unos 45 y 70 km de altura hay una capa espesa de nubes formadas sobre todo por gotitas de ácido sulfúrico, que ocultan el suelo a la luz visible. En lo alto de las nubes, la sonda Venus Express de la ESA midió durante su misión, iniciada en 2006, vientos medios de unos 300–400 km/h que arrastran las nubes alrededor del planeta, mientras que junto al suelo el aire apenas se mueve (como mucho, alrededor de 1 m/s). A unos 50 km de altura, la presión es parecida a la de la superficie terrestre y la temperatura ronda entre 30 y 70 °C, aunque el aire sigue siendo de dióxido de carbono, irrespirable, y hay nubes de ácido sulfúrico."
+    },
+    "topics": [
+      {
+        "es": "Un efecto invernadero desbocado: la superficie más caliente entre los planetas"
+      },
+      {
+        "es": "Una presión en la superficie unas 90 veces mayor que la terrestre al nivel del mar"
+      },
+      {
+        "es": "Nubes de gotitas de ácido sulfúrico"
+      },
+      {
+        "es": "Un giro lento y al revés: el Sol sale por el oeste"
+      },
+      {
+        "es": "Una rotación sideral más larga que su año"
+      },
+      {
+        "es": "Volcanes y coladas de lava cartografiados por el radar de Magellan"
+      },
+      {
+        "es": "Venera 7, la primera misión que envió datos desde la superficie de otro planeta"
+      },
+      {
+        "es": "Un planeta sin lunas ni anillos conocidos"
+      }
+    ],
+    "environment": {
+      "type": "surface",
+      "sceneModule": "venus"
+    },
+    "audio": {
+      "music": "music-venus",
+      "ambience": []
+    },
+    "npcIds": [
+      "venus-npc-01",
+      "venus-npc-02",
+      "venus-npc-03",
+      "venus-npc-04",
+      "venus-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "venus-npc-01",
+      "planetId": "venus",
+      "name": {
+        "es": "Brasa"
+      },
+      "description": {
+        "es": "Una robot climatóloga con un termómetro gigante en la espalda y un escudo térmico reluciente."
+      },
+      "personality": {
+        "es": "Enérgica y un poco dramática; se abanica sin parar aunque sabe que aquí el calor no se va ni de noche."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Brasa, y tengo una pregunta para ti."
+      },
+      "questionId": "venus-q-01"
+    },
+    {
+      "id": "venus-npc-02",
+      "planetId": "venus",
+      "name": {
+        "es": "Girasol"
+      },
+      "description": {
+        "es": "Un robot relojero con una gran esfera en el pecho cuyas agujas giran al revés que en un reloj normal, en homenaje al giro de Venus."
+      },
+      "personality": {
+        "es": "Paciente y tranquilo; espera los larguísimos amaneceres venusianos con una sonrisa y un buen libro."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Girasol, y tengo una pregunta para ti."
+      },
+      "questionId": "venus-q-02"
+    },
+    {
+      "id": "venus-npc-03",
+      "planetId": "venus",
+      "name": {
+        "es": "Lucero"
+      },
+      "description": {
+        "es": "Un robot astrónomo con un telescopio plegado que casi nunca puede usar desde el suelo."
+      },
+      "personality": {
+        "es": "Soñador y algo melancólico; suspira porque las nubes le impiden ver las estrellas con su telescopio óptico desde el suelo."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Lucero, y tengo una pregunta para ti."
+      },
+      "questionId": "venus-q-03"
+    },
+    {
+      "id": "venus-npc-04",
+      "planetId": "venus",
+      "name": {
+        "es": "Bitácora"
+      },
+      "description": {
+        "es": "Una robot historiadora que guarda en su memoria el diario de las naves que han visitado Venus."
+      },
+      "personality": {
+        "es": "Conversadora y detallista; cuenta las hazañas de las sondas como si fueran cuentos de aventuras."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Bitácora, y tengo una pregunta para ti."
+      },
+      "questionId": "venus-q-04"
+    },
+    {
+      "id": "venus-npc-05",
+      "planetId": "venus",
+      "name": {
+        "es": "Radarín"
+      },
+      "description": {
+        "es": "Un robot cartógrafo con una antena de radar en la cabeza que dibuja mapas del suelo que las nubes esconden."
+      },
+      "personality": {
+        "es": "Meticuloso y entusiasta; no hay roca ni montaña venusiana que no quiera poner en su mapa."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Radarín, y tengo una pregunta para ti."
+      },
+      "questionId": "venus-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "venus-q-01",
+      "planetId": "venus",
+      "npcId": "venus-npc-01",
+      "category": "atmosphere-temperature",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Por qué la superficie de Venus es la más caliente de todos los planetas?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Porque Venus está más cerca del Sol que Mercurio"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Porque gira muy deprisa y el roce del aire la calienta"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Porque su atmósfera espesa de dióxido de carbono atrapa el calor"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "La atmósfera de Venus es muy densa y está hecha casi toda de dióxido de carbono, que atrapa el calor como una manta gigante: es un efecto invernadero desbocado. Por eso su superficie ronda los 465 °C, suficiente para fundir el plomo, y casi no se enfría por la noche. Mercurio está más cerca del Sol (a unos 58 millones de km, frente a los unos 108 de Venus), pero sin una atmósfera que guarde el calor sus noches bajan a unos −180 °C; y Venus, lejos de girar deprisa, tarda unos 243 días terrestres en dar una vuelta sobre sí mismo."
+      },
+      "sources": [
+        {
+          "title": "Venus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/venus/venus-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01b-R"
+      }
+    },
+    {
+      "id": "venus-q-02",
+      "planetId": "venus",
+      "npcId": "venus-npc-02",
+      "category": "physical",
+      "difficulty": 3,
+      "text": {
+        "es": "¿Cuánto tarda Venus en dar una vuelta completa sobre sí mismo, medida respecto a las estrellas (rotación sideral)?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Unos 243 días terrestres, más que su año"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Unas 24 horas, casi lo mismo que la Tierra"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Unos 60 días terrestres, menos que su año"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Venus gira tan despacio que tarda unos 243 días terrestres en dar una vuelta respecto a las estrellas, más que los unos 225 días que tarda en dar la vuelta al Sol. Además gira al revés que la mayoría de los planetas, así que allí el Sol sale por el oeste y se pone por el este. De un mediodía al siguiente pasan unos 117 días terrestres: ese es el día solar, más corto que la rotación sideral porque el giro hacia atrás y la órbita se combinan."
+      },
+      "sources": [
+        {
+          "title": "Venus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Notes on the Fact Sheets",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus vs. Earth",
+          "publisher": "ESA",
+          "url": "https://sci.esa.int/web/venus-express/-/34067-venus-vs-earth",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01b-R"
+      }
+    },
+    {
+      "id": "venus-q-03",
+      "planetId": "venus",
+      "npcId": "venus-npc-03",
+      "category": "moons-rings",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Cuántas lunas conocidas tiene Venus?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Una, igual que la Tierra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Ninguna, no tiene lunas"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Dos, igual que Marte"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Venus y Mercurio son los dos únicos planetas del sistema solar sin ninguna luna conocida, y Venus tampoco tiene anillos. Eso sí, tiene una compañera curiosa: Zoozve, un pequeño asteroide «cuasisatélite». Zoozve tarda casi lo mismo que Venus en dar una vuelta al Sol, pero sigue una órbita distinta y no es una luna. Su nombre surgió cuando un ilustrador leyó como “Zoozve” el “2002 VE” que había anotado."
+      },
+      "sources": [
+        {
+          "title": "Venus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/venus/venus-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Moons of Mars",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mars/moons/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "(524522) Zoozve = 2002 VE68",
+          "publisher": "IAU Minor Planet Center",
+          "url": "https://www.minorplanetcenter.net/db_search/show_object?object_id=524522",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "timeContext": {
+        "asOf": "2026-12-10",
+        "note": {
+          "es": "Lunas conocidas según la NASA a 10 de diciembre de 2026. Zoozve es un cuasisatélite (un asteroide que orbita el Sol), no una luna."
+        }
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01b-R"
+      }
+    },
+    {
+      "id": "venus-q-04",
+      "planetId": "venus",
+      "npcId": "venus-npc-04",
+      "category": "exploration",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué nave fue la primera misión en enviar datos desde la superficie de otro planeta, tras posarse en Venus?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Mariner 2, de Estados Unidos"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Magellan, de Estados Unidos"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Venera 7, de la Unión Soviética"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "En 1970, Venera 7 envió datos después de posarse en Venus: fue la primera misión que lo consiguió desde la superficie de otro planeta. Algunas Venera anteriores ya habían medido su atmósfera durante el descenso. Mariner 2 solo pasó cerca de Venus en 1962, y Magellan cartografió su superficie con radar desde la órbita entre 1990 y 1994, sin posarse en ella."
+      },
+      "sources": [
+        {
+          "title": "Venera 7 (Instrument Host Information)",
+          "publisher": "NASA Planetary Data System",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.v7&version=1.0",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus Exploration",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/venus/exploration/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/venus/venus-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mariner 2",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/mariner-2/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Magellan",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/magellan/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01b-R"
+      }
+    },
+    {
+      "id": "venus-q-05",
+      "planetId": "venus",
+      "npcId": "venus-npc-05",
+      "category": "geology-composition",
+      "difficulty": 2,
+      "text": {
+        "es": "Según el radar de la nave Magellan, ¿qué cubre la mayor parte de la superficie de Venus?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Océanos de agua muy caliente"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Coladas de lava de sus volcanes"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Glaciares de hielo muy antiguo"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Los mapas de radar de Magellan indican que al menos el 85 % de la superficie está cubierto por coladas de lava solidificada. El radar permitió cartografiar el terreno a través de las nubes. Aunque no hay ríos ni mares que desgasten las rocas, el viento también puede modificar el relieve."
+      },
+      "sources": [
+        {
+          "title": "Magellan",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/magellan/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/venus/venus-facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01b-R"
+      }
+    }
+  ]
+}

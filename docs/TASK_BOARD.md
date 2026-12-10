@@ -74,7 +74,7 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
 | F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) — HECHA (registrada; Júpiter jugable) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra (una instancia por planeta, por oleadas) | environment-artist ×3 | F3-02 |
-| F6-01 | Contenido de los 7 planetas restantes + revisión (F6-01a Júpiter HECHA: 5/5 aprobadas tras 2 rondas) | science-author ×N → science-reviewer | esquema |
+| F6-01 | Contenido de los 7 planetas restantes + revisión (Júpiter y Venus HECHOS: 5/5 aprobadas cada uno; Venus no se habilita hasta tener escena) | science-author ×N → science-reviewer | esquema |
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
 | F8-01 | Música de los 7 planetas restantes — HECHA (14/14 PASS, determinista) | audio-designer | F1-03 |
 | D-015 | Overlay de depuración | game-engineer | — |
