@@ -1,0 +1,554 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "mercury",
+    "order": 1,
+    "name": {
+      "es": "Mercurio"
+    },
+    "classification": "terrestrial",
+    "summary": {
+      "es": "El planeta más pequeño y el más cercano al Sol: un mundo rocoso lleno de cráteres, con días abrasadores y noches heladas."
+    },
+    "description": {
+      "es": "Mercurio es el primer planeta desde el Sol y el más pequeño del Sistema Solar: es solo un poco más grande que la Luna. También es el planeta que recorre su órbita más deprisa, a unos 47 km por segundo de media, y da una vuelta al Sol en unos 88 días terrestres. Desde su superficie, el Sol se vería entre unas 2,1 y 3,3 veces más ancho que desde la Tierra, según lo cerca que esté Mercurio de él. Aunque está tan cerca del Sol, no es el planeta más caliente (ese récord es de Venus): Mercurio casi no tiene atmósfera, así que de día el suelo llega a unos 430 °C y de noche baja a unos −180 °C. En el juego exploras una simulación: en el Mercurio real, esas temperaturas extremas, la intensa radiación del Sol y la falta de aire respirable (solo hay una exosfera finísima, casi un vacío) harían imposible sobrevivir sin protección especializada. Su superficie gris, llena de cráteres, se parece a la de la Luna, y esconde un enorme núcleo de metal."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 4880 km, alrededor del 38 % del de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Gravedad en la superficie"
+        },
+        "value": {
+          "es": "Unos 3,7 m/s², cerca del 38 % de la de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 58 millones de km (0,39 veces la distancia Tierra-Sol); según el punto de su órbita, entre unos 46 y 70 millones de km. La luz del Sol tarda unos 3 minutos en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Rotación sideral (una vuelta respecto a las estrellas)"
+        },
+        "value": {
+          "es": "Unos 58,6 días terrestres; gira 3 veces sobre sí mismo por cada 2 vueltas al Sol"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día solar (un ciclo completo de día y noche)"
+        },
+        "value": {
+          "es": "Unos 176 días terrestres, el doble de su año"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 88 días terrestres"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura en la superficie"
+        },
+        "value": {
+          "es": "Hasta unos 430 °C de día y hasta unos −180 °C de noche"
+        }
+      },
+      {
+        "label": {
+          "es": "Inclinación del eje"
+        },
+        "value": {
+          "es": "Casi nula (unos 0,03°), así que apenas tiene estaciones como las de la Tierra, aunque su distancia al Sol cambia mucho a lo largo de su órbita"
+        }
+      },
+      {
+        "label": {
+          "es": "Densidad media"
+        },
+        "value": {
+          "es": "Unos 5430 kg/m³, la segunda mayor entre los planetas, después de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas y anillos"
+        },
+        "value": {
+          "es": "Ninguna luna ni anillos conocidos (consulta: 10 de diciembre de 2026)"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Mercurio no tiene una atmósfera como la de la Tierra, sino una exosfera finísima: la presión en la superficie es menor de unas 5 milbillonésimas de bar, casi un vacío. Contiene, entre otros, sodio, magnesio, oxígeno, hidrógeno y helio. Sus átomos proceden de la superficie, arrancados por el viento solar y por el choque de micrometeoroides, y también del propio viento solar. No se puede respirar y no retiene el calor, por eso las noches son heladas."
+    },
+    "topics": [
+      {
+        "es": "El planeta más pequeño y el más cercano al Sol"
+      },
+      {
+        "es": "El planeta más rápido en su órbita: un año de unos 88 días terrestres"
+      },
+      {
+        "es": "Temperaturas extremas: de unos 430 °C de día a unos −180 °C de noche"
+      },
+      {
+        "es": "Una resonancia 3:2: un día solar dura dos años de Mercurio"
+      },
+      {
+        "es": "Un núcleo metálico enorme, de cerca del 85 % del radio del planeta"
+      },
+      {
+        "es": "Cráteres, la gran cuenca Caloris y acantilados formados al encogerse el planeta"
+      },
+      {
+        "es": "Hielo de agua en cráteres polares en sombra permanente, según los datos de MESSENGER"
+      },
+      {
+        "es": "Las sondas Mariner 10 y MESSENGER y la misión BepiColombo, con dos orbitadores"
+      }
+    ],
+    "environment": {
+      "type": "surface",
+      "sceneModule": "mercury"
+    },
+    "audio": {
+      "music": "music-mercury",
+      "ambience": []
+    },
+    "npcIds": [
+      "mercury-npc-01",
+      "mercury-npc-02",
+      "mercury-npc-03",
+      "mercury-npc-04",
+      "mercury-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "mercury-npc-01",
+      "planetId": "mercury",
+      "name": {
+        "es": "Pulguita"
+      },
+      "description": {
+        "es": "Una robot exploradora diminuta, con ruedas de carreras y una banderita con el número uno."
+      },
+      "personality": {
+        "es": "Rápida y presumida; siempre quiere llegar la primera a todas partes y reta a carreras a cualquier explorador que pase."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Pulguita, y tengo una pregunta para ti."
+      },
+      "questionId": "mercury-q-01"
+    },
+    {
+      "id": "mercury-npc-02",
+      "planetId": "mercury",
+      "name": {
+        "es": "Tiritón"
+      },
+      "description": {
+        "es": "Un robot meteorólogo con un escudo solar en una mano y una bufanda térmica en la otra."
+      },
+      "personality": {
+        "es": "Algo quejica pero muy simpático; se protege del sol abrasador de día y se pone la bufanda en cuanto llega la larguísima noche."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Tiritón, y tengo una pregunta para ti."
+      },
+      "questionId": "mercury-q-02"
+    },
+    {
+      "id": "mercury-npc-03",
+      "planetId": "mercury",
+      "name": {
+        "es": "Relojín"
+      },
+      "description": {
+        "es": "Un robot astrónomo con un reloj de arena en el pecho y un calendario enrollado bajo el brazo."
+      },
+      "personality": {
+        "es": "Ordenado y algo despistado a la vez; siempre está ajustando relojes y calendarios, y nunca sabe muy bien cuándo celebrar su cumpleaños."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Relojín, y tengo una pregunta para ti."
+      },
+      "questionId": "mercury-q-03"
+    },
+    {
+      "id": "mercury-npc-04",
+      "planetId": "mercury",
+      "name": {
+        "es": "Hierrito"
+      },
+      "description": {
+        "es": "Un robot geólogo robusto, con un martillo de muestras y un imán colgado del cuello."
+      },
+      "personality": {
+        "es": "Tranquilo y orgulloso; presume de que Mercurio tiene mucha masa para su tamaño y le encanta golpear rocas con su martillo."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Hierrito, y tengo una pregunta para ti."
+      },
+      "questionId": "mercury-q-04"
+    },
+    {
+      "id": "mercury-npc-05",
+      "planetId": "mercury",
+      "name": {
+        "es": "Sombrita"
+      },
+      "description": {
+        "es": "Una robot exploradora polar con una linterna en la cabeza y una antena para hablar con las sondas."
+      },
+      "personality": {
+        "es": "Curiosa y aventurera; busca zonas de los cráteres polares donde nunca da el Sol y sigue con emoción las noticias de cada sonda que llega a Mercurio."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Sombrita, y tengo una pregunta para ti."
+      },
+      "questionId": "mercury-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mercury-q-01",
+      "planetId": "mercury",
+      "npcId": "mercury-npc-01",
+      "category": "physical",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Qué dos récords tiene Mercurio entre los planetas del Sistema Solar?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Tiene la superficie más caliente y la órbita más circular"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Es el más cercano al Sol y el más pequeño de todos"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Tiene la mayor densidad media y el año más largo"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Mercurio orbita a unos 58 millones de km del Sol y mide unos 4880 km de diámetro, poco más que la Luna. No tiene la superficie más caliente (ese récord es de Venus, cuya atmósfera espesa atrapa el calor) y su órbita es la menos circular de los ocho planetas. Tampoco tiene la mayor densidad media: con unos 5430 kg/m³ es el segundo, por detrás de la Tierra (unos 5510 kg/m³), y su año, de unos 88 días terrestres, es el más corto de todos."
+      },
+      "sources": [
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01e-R"
+      }
+    },
+    {
+      "id": "mercury-q-02",
+      "planetId": "mercury",
+      "npcId": "mercury-npc-02",
+      "category": "atmosphere-temperature",
+      "difficulty": 1,
+      "text": {
+        "es": "Mercurio está muy cerca del Sol. ¿Por qué sus noches pueden bajar a unos −180 °C?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Porque casi no tiene atmósfera que guarde el calor del día"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Porque su núcleo de hielo enfría la superficie desde dentro"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Porque una capa de nubes blancas le tapa la luz del Sol"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Sin una atmósfera densa que conserve el calor, el suelo pierde energía hacia el espacio durante la noche. En gran parte del planeta, la noche dura muchas semanas: el suelo iluminado puede alcanzar unos 430 °C y, en el lado nocturno, bajar a unos −180 °C. Su núcleo es de metal, no de hielo, y no tiene nubes que lo tapen."
+      },
+      "sources": [
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01e-R"
+      }
+    },
+    {
+      "id": "mercury-q-03",
+      "planetId": "mercury",
+      "npcId": "mercury-npc-03",
+      "category": "phenomena",
+      "difficulty": 3,
+      "text": {
+        "es": "Mercurio tarda unos 58,6 días terrestres en girar una vez sobre sí mismo respecto a las estrellas. ¿Cuánto dura allí un ciclo completo de día y noche (un día solar)?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Unos 176 días terrestres, el doble de su año"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Unos 58,6 días terrestres, lo mismo que su giro"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Unos 88 días terrestres, lo mismo que su año"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Mercurio gira 3 veces sobre sí mismo respecto a las estrellas por cada 2 vueltas al Sol (una resonancia 3:2). En esas dos vueltas, como también avanza por su órbita, esos tres giros equivalen a un solo giro respecto al Sol: por eso un ciclo completo de día y noche dura unos 176 días terrestres, ¡dos años de Mercurio! Y cuando pasa más cerca del Sol, desde algunos lugares se ve el Sol salir, volver a ponerse un momento y salir otra vez."
+      },
+      "sources": [
+        {
+          "title": "Mercury Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury's spin–orbit resonance explained by initial retrograde and subsequent synchronous rotation (Wieczorek et al., 2012)",
+          "publisher": "Nature Geoscience",
+          "url": "https://www.nature.com/articles/ngeo1350",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01e-R"
+      }
+    },
+    {
+      "id": "mercury-q-04",
+      "planetId": "mercury",
+      "npcId": "mercury-npc-04",
+      "category": "geology-composition",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué hay en el centro de Mercurio y ocupa gran parte de su interior?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Un océano global de agua líquida, bajo la corteza"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Gases ligeros como hidrógeno y helio, igual que en Júpiter"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Un núcleo metálico enorme, de cerca del 85 % de su radio"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "El núcleo metálico de Mercurio tiene unos 2070 km de radio, cerca del 85 % del radio del planeta; las pequeñas oscilaciones de su giro medidas por radar indican que al menos una parte está fundida. El manto y la corteza juntos solo miden unos 400 km de grosor, y ese corazón de metal explica que sea el segundo planeta más denso. Al enfriarse y encogerse el interior, la corteza se rompió y se levantó a lo largo de fallas, formando grandes escalones llamados escarpes. Algunos se extienden cientos de kilómetros y superan el kilómetro y medio de altura."
+      },
+      "sources": [
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Large Longitude Libration of Mercury Reveals a Molten Core (Margot et al., 2007)",
+          "publisher": "Science",
+          "url": "https://doi.org/10.1126/science.1140514",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01e-R"
+      }
+    },
+    {
+      "id": "mercury-q-05",
+      "planetId": "mercury",
+      "npcId": "mercury-npc-05",
+      "category": "exploration",
+      "difficulty": 2,
+      "text": {
+        "es": "Cerca de los polos de Mercurio hay cráteres cuyo fondo nunca recibe la luz del Sol. ¿Qué indican los datos de MESSENGER que hay en algunos de esos cráteres?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Que contienen lagos de lava todavía caliente"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Que guardan depósitos de hielo de agua"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Que esconden géiseres de agua líquida"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Como el eje de Mercurio casi no está inclinado, el fondo de algunos cráteres polares queda siempre en sombra y está helado. Los datos de MESSENGER, la primera sonda que orbitó Mercurio (de 2011 a 2015), indican que esos depósitos son sobre todo hielo de agua, en muchos sitios cubierto por un material oscuro. La misión BepiColombo, de la ESA y la JAXA, ha llegado con dos orbitadores para seguir estudiando el planeta."
+      },
+      "sources": [
+        {
+          "title": "MESSENGER",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/messenger/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "MESSENGER Finds New Evidence for Water Ice at Mercury's Poles",
+          "publisher": "Johns Hopkins University Applied Physics Laboratory",
+          "url": "https://www.jhuapl.edu/news/news-releases/121129-messenger-finds-new-evidence-water-ice-mercurys-poles",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mercury Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+          "publisher": "ESA",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Latest updates: BepiColombo's arrival at Mercury",
+          "publisher": "ESA",
+          "url": "https://www.esa.int/cs/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "timeContext": {
+        "asOf": "2026-12-10",
+        "note": {
+          "es": "BepiColombo es una sola misión con dos orbitadores: MPO, de la ESA, y Mio, de la JAXA. Entró en órbita de Mercurio el 21 de noviembre de 2026 (a partir de las 18:24 UTC) y los dos orbitadores se separaron el 9 de diciembre de 2026 (hacia las 22:47 UTC). Su fase científica está prevista para abril de 2027."
+        }
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01e-R"
+      }
+    }
+  ]
+}
