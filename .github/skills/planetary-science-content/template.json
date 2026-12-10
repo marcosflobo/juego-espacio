@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "draft",
+  "planet": {
+    "id": "mars",
+    "order": 4,
+    "name": { "es": "Marte" },
+    "classification": "terrestrial",
+    "summary": { "es": "…" },
+    "description": { "es": "…" },
+    "physicalFacts": [{ "label": { "es": "Duración del día" }, "value": { "es": "…" } }],
+    "atmosphere": { "es": "…" },
+    "topics": [{ "es": "…" }],
+    "environment": { "type": "surface", "sceneModule": "mars" },
+    "audio": { "music": "music-mars", "ambience": [] },
+    "npcIds": ["mars-npc-01"]
+  },
+  "npcs": [
+    {
+      "id": "mars-npc-01",
+      "planetId": "mars",
+      "name": { "es": "…" },
+      "description": { "es": "…" },
+      "personality": { "es": "…" },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-1",
+      "greeting": { "es": "Hola, soy …, y tengo una pregunta para ti." },
+      "questionId": "mars-q-01"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mars-q-01",
+      "planetId": "mars",
+      "npcId": "mars-npc-01",
+      "category": "physical",
+      "difficulty": 1,
+      "text": { "es": "…?" },
+      "answers": [
+        { "id": "a", "text": { "es": "…" } },
+        { "id": "b", "text": { "es": "…" } },
+        { "id": "c", "text": { "es": "…" } }
+      ],
+      "correctAnswerId": "b",
+      "explanation": { "es": "…" },
+      "sources": [{ "title": "…", "publisher": "NASA", "url": "https://…", "accessed": "2026-12-10" }],
+      "verifiedAt": "2026-12-10",
+      "review": { "status": "pending" }
+    }
+  ]
+}

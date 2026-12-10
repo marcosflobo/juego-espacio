@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/dialogue.schema.json",
+  "correct": [
+    { "es": "¡Enhorabuena! Has acertado. Puedes seguir explorando." },
+    { "es": "¡Muy bien! Veo que has estado prestando atención a los detalles." },
+    { "es": "Científicamente hablando, tu razonamiento es impecable. Te concedo el punto." },
+    { "es": "¡Has dado en el clavo! Un clavo metafórico, por supuesto, pero un clavo al fin y al cabo." },
+    { "es": "Es un argumento sólido. De hecho, es justo lo que habría dicho yo... si hubiera pensado tres segundos más." }
+  ],
+  "incorrect": [
+    { "es": "Mmm... no es esa. ¿Quieres intentarlo de nuevo?" },
+    { "es": "¡Buena tentativa! Puede que se te haya escapado alguna pista." },
+    { "es": "Interesante teoría, aunque los hechos apuntan a otra respuesta." },
+    { "es": "¡Vaya! Esa no me la esperaba. Pero no es la correcta. ¡Vamos otra vez!" },
+    { "es": "No exactamente. Piensa en lo que sabes de este planeta y vuelve a intentarlo." }
+  ],
+  "alreadySolved": { "es": "Ya hemos hablado, continúa tu camino para encontrar nuevo conocimiento." },
+  "greetingTemplate": { "es": "Hola, soy {name}, y tengo una pregunta para ti." }
+}

@@ -1,0 +1,11 @@
+[project]
+name = "solar-system-explorer-audio"
+version = "0.1.0"
+description = "Generación determinista de música y efectos de sonido para Solar System Explorer"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy==2.5.5",
+]
+
+[tool.uv]
+package = false

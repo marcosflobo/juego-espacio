@@ -1,0 +1,17 @@
+# Registro de recursos y licencias
+
+Todo recurso incluido en el juego (modelo, textura, sonido, música, tipografía, imagen) debe figurar aquí **antes** de integrarse. La licencia del proyecto es MIT; solo se aceptan recursos originales o con licencia compatible (CC0, CC-BY con atribución, OFL para tipografías, MIT/BSD).
+
+| Recurso | Ruta | Tipo | Origen | Autor | Licencia | Fecha | Notas |
+|---|---|---|---|---|---|---|---|
+| Avatar de prueba A | `public/assets/test/avatar-a.glb` | Modelo 3D | Generado por `blender/common/build_test_assets.py` | asset-pipeline | MIT (proyecto) | 2026-12-10 | Solo para validar el pipeline; no se distribuye en la versión final |
+| Avatar de prueba B | `public/assets/test/avatar-b.glb` | Modelo 3D | Ídem | asset-pipeline | MIT (proyecto) | 2026-12-10 | Ídem |
+| Animaciones humanoides de prueba | `public/assets/test/animations.glb` | Animación | Ídem | asset-pipeline | MIT (proyecto) | 2026-12-10 | Ídem |
+| Bucle ambiental de prueba | `public/assets/audio/test/ambient-test.ogg` | Música | Generado por `tools/audio/gen_ambient.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Síntesis original, sin muestras externas |
+| Efecto `ui-confirm` | `public/assets/audio/test/ui-confirm.ogg` | Efecto | Generado por `tools/audio/gen_sfx.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Ídem |
+
+## Dependencias de software incluidas en el bundle
+
+| Paquete | Versión | Licencia |
+|---|---|---|
+| three | 0.187.0 | MIT |

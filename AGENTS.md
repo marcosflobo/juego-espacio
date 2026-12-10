@@ -44,6 +44,7 @@ Cada ruta tiene **un único agente propietario**. Para tocar una ruta ajena hay 
 | `blender/common/**`, `tools/validate/**`, `docs/art/**` | asset-pipeline |
 | `blender/characters/**`, `public/assets/characters/**` | character-artist |
 | `data/content/**` | science-author (el science-reviewer no edita: emite informes) |
+| `data/common/**` (textos de interfaz y frases genéricas de diálogo) | ui-engineer |
 | `data/schema/**`, `tools/content/**` | orchestrator |
 | `tests/**` | qa-engineer |
 
@@ -71,7 +72,7 @@ Resumen · archivos creados/modificados · decisiones · interfaces implementada
 
 - Código y nombres de identificadores en inglés; textos visibles al jugador en español, **siempre en `data/`**, nunca en el código.
 - Identificadores de contenido en `kebab-case` (`mars`, `mars-npc-01`, `mars-q-01`).
-- Unidades: 1 unidad = 1 metro, eje Y hacia arriba, 1 vóxel = 0,25 m salvo que `docs/art/PIPELINE.md` diga otra cosa.
+- Unidades: 1 unidad = 1 metro, eje Y hacia arriba. Tamaños de vóxel, esqueleto y nombres de clips: `docs/art/PIPELINE.md`.
 - La lógica de reglas (`src/core/`) es TypeScript puro sin dependencias de Three.js ni del DOM.
 - Ningún módulo depende de un planeta concreto: todo se resuelve por datos e id.
 - Sin URLs externas en tiempo de ejecución (CDN, fuentes web, APIs). Todo recurso vive en el repo.

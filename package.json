@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "validate:assets": "node tools/validate/validate-glb.mjs public/assets"
+    "validate:assets": "node tools/validate/validate-glb.mjs public/assets",
+    "validate:content": "node tools/content/validate-content.ts"
   },
   "dependencies": {
     "three": "0.187.0"
@@ -25,6 +26,7 @@
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/functions": "4.5.1",
     "@playwright/test": "1.65.2",
+    "@types/node": "26.6.12",
     "@types/three": "0.187.0",
     "ajv": "8.20.0",
     "typescript": "7.0.2",

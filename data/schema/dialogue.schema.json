@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://solar-system-explorer.local/schema/dialogue.schema.json",
+  "title": "Shared dialogue pools (data/common/dialogue.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["correct", "incorrect", "alreadySolved", "greetingTemplate"],
+  "definitions": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["es"],
+      "properties": { "es": { "type": "string", "minLength": 1 } }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "correct": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+    "incorrect": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+    "alreadySolved": { "$ref": "#/definitions/text" },
+    "greetingTemplate": { "$ref": "#/definitions/text" }
+  }
+}

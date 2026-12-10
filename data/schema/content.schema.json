@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://solar-system-explorer.local/schema/content.schema.json",
+  "title": "Planet content file (data/content/<planetId>/content.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "planet", "npcs", "questions"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "status": { "enum": ["draft", "complete"] },
+    "planet": { "$ref": "#/definitions/planet" },
+    "npcs": { "type": "array", "maxItems": 5, "items": { "$ref": "#/definitions/npc" } },
+    "questions": { "type": "array", "maxItems": 5, "items": { "$ref": "#/definitions/question" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "planetId": { "enum": ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"] },
+    "isoDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["es"],
+      "properties": { "es": { "type": "string", "minLength": 1 } }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "publisher", "url", "accessed"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "accessed": { "$ref": "#/definitions/isoDate" }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value"],
+      "properties": { "label": { "$ref": "#/definitions/text" }, "value": { "$ref": "#/definitions/text" } }
+    },
+    "planet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "name", "classification", "summary", "description", "physicalFacts", "atmosphere", "topics", "environment", "audio", "npcIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/planetId" },
+        "order": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "name": { "$ref": "#/definitions/text" },
+        "classification": { "enum": ["terrestrial", "gas-giant", "ice-giant"] },
+        "summary": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "physicalFacts": { "type": "array", "items": { "$ref": "#/definitions/fact" } },
+        "atmosphere": { "$ref": "#/definitions/text" },
+        "topics": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "sceneModule"],
+          "properties": {
+            "type": { "enum": ["surface", "atmospheric-platform"] },
+            "sceneModule": { "$ref": "#/definitions/id" }
+          }
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["music", "ambience"],
+          "properties": {
+            "music": { "$ref": "#/definitions/id" },
+            "ambience": { "type": "array", "items": { "$ref": "#/definitions/id" } }
+          }
+        },
+        "npcIds": { "type": "array", "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/definitions/id" } }
+      }
+    },
+    "npc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "planetId", "name", "description", "personality", "appearanceVariant", "spawnId", "greeting", "questionId"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "planetId": { "$ref": "#/definitions/planetId" },
+        "name": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "personality": { "$ref": "#/definitions/text" },
+        "appearanceVariant": { "$ref": "#/definitions/id" },
+        "spawnId": { "$ref": "#/definitions/id" },
+        "greeting": { "$ref": "#/definitions/text" },
+        "questionId": { "$ref": "#/definitions/id" },
+        "extraLines": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "correct": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+            "incorrect": { "type": "array", "items": { "$ref": "#/definitions/text" } }
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": { "id": { "enum": ["a", "b", "c"] }, "text": { "$ref": "#/definitions/text" } }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "planetId", "npcId", "category", "difficulty", "text", "answers", "correctAnswerId", "explanation", "sources", "verifiedAt", "review"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "planetId": { "$ref": "#/definitions/planetId" },
+        "npcId": { "$ref": "#/definitions/id" },
+        "category": { "enum": ["physical", "atmosphere-temperature", "geology-composition", "moons-rings", "phenomena", "exploration"] },
+        "difficulty": { "enum": [1, 2, 3] },
+        "text": { "$ref": "#/definitions/text" },
+        "answers": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/definitions/answer" } },
+        "correctAnswerId": { "enum": ["a", "b", "c"] },
+        "explanation": { "$ref": "#/definitions/text" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/source" } },
+        "verifiedAt": { "$ref": "#/definitions/isoDate" },
+        "timeContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["asOf", "note"],
+          "properties": { "asOf": { "$ref": "#/definitions/isoDate" }, "note": { "$ref": "#/definitions/text" } }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["pending", "approved", "changes-requested", "rejected"] },
+            "reviewer": { "type": "string" },
+            "date": { "$ref": "#/definitions/isoDate" },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
