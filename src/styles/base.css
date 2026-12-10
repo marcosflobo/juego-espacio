@@ -1,0 +1,114 @@
+/* Base UI tokens and layout for overlay + canvas */
+:root {
+  color-scheme: dark;
+
+  /* Palette: warm-friendly voxel space */
+  --color-space-950: #080b1f;
+  --color-space-900: #111735;
+  --color-space-800: #1b2451;
+  --color-voxel-sun: #f4b65b;
+  --color-voxel-planet: #5da7d8;
+  --color-voxel-planet-2: #86d4a9;
+  --color-ink-100: #f7fbff;
+  --color-ink-200: #dce8f4;
+  --color-ink-300: #c3d1e0;
+  --color-overlay: rgba(8, 11, 31, 0.78);
+  --color-overlay-soft: rgba(13, 19, 47, 0.56);
+  --color-border: rgba(134, 212, 169, 0.75);
+  --color-focus: #ffd37f;
+
+  /* Typography */
+  --font-family-base:
+    'Trebuchet MS', 'Avenir Next', 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-size-body: 1.125rem; /* 18px */
+  --font-size-answer: 1.25rem; /* 20px */
+  --line-height-body: 1.5;
+  --line-height-answer: 1.4;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Shape */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-focus) 85%, white 15%);
+
+  /* Motion */
+  --motion-fast: 140ms;
+  --motion-normal: 220ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink-100);
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-voxel-sun) 20%, transparent), transparent 40%),
+    linear-gradient(165deg, var(--color-space-900) 0%, var(--color-space-950) 65%);
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#ui-root .interactive {
+  pointer-events: auto;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -30,14 +30,14 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F1-02 | Contenido completo de Marte (3 NPC y 3 preguntas más) y revisión | science-author → science-reviewer | esquema | HECHA (5/5 aprobadas tras 2 rondas de revisión) |
 | F1-03 | Música de Marte y efectos de juego | audio-designer | ADR-004 | HECHA (analyze PASS ×7, determinista) |
 | F1-04 | Robot NPC base, piezas y `robot-animations.glb` (`idle`, `turn`, `talk`) | asset-pipeline → character-artist | PIPELINE | F1-04a HECHA (rig, sockets, 4 slots de color, clips; validador 5/5). F1-04b recoloreado en motor + diseño final → Fase 4 |
-| F1-05 | Favicon e `index.html` base de la UI | ui-engineer | — | EN CURSO |
+| F1-05 | Favicon e `index.html` base de la UI | ui-engineer | — | HECHA (cierra D-001) |
 | F1-06 | Tests independientes (caja negra) del core | qa-engineer | F1-01a | HECHA (10 tests, sin defectos) |
 
 ## Defectos abiertos
 
 | ID | Severidad | Descripción | Propietario | Estado |
 |---|---|---|---|---|
-| D-001 | Bajo | `GET /favicon.ico` 404 genera un error de consola en Chrome con interfaz (no se reproduce en headless) | ui-engineer | Abierto (F1-05) |
+| D-001 | Bajo | `GET /favicon.ico` 404 genera un error de consola en Chrome con interfaz (no se reproduce en headless) | ui-engineer | Cerrado (F1-05) |
 | D-002 | Bajo | Retroceder reproduce `walk` hacia delante | game-engineer | Abierto |
 | D-003 | Bajo | En esquinas con dos escalones de 0,5 m el avatar puede subir antes de tiempo | game-engineer | Abierto |
 | D-004 | Bajo | La cámara sube, pero no se acerca, cuando el terreno tapa al avatar | game-engineer | Abierto |
