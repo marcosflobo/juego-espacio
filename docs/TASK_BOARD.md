@@ -78,5 +78,6 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
 | F8-01 | Música de los 7 planetas restantes — HECHA (14/14 PASS, determinista) | audio-designer | F1-03 |
 | D-015 | Overlay de depuración | game-engineer | — |
-| D-016 | Alto | En Júpiter el encuadre de conversación falla para los 5 NPC (`framingReport.passes=false`; solape 0,6–1 o NPC fuera del 60 % superior): los props de la plataforma y el avatar tapan al robot | game-engineer | EN CURSO (wt/f5-framing-giants) |
-| D-017 | Medio | Júpiter: frame medio ≫ p95 (58 ms frente a 17,7 ms en el navegador integrado) → picos puntuales; medir en Chrome real y eliminar los tirones | game-engineer | EN CURSO |
+| D-016 | Alto | En Júpiter el encuadre de conversación falla para los 5 NPC (`framingReport.passes=false`; solape 0,6–1 o NPC fuera del 60 % superior): los props de la plataforma y el avatar tapan al robot | game-engineer | Cerrado en motor (framing 20/20 Marte+Júpiter, 2 resoluciones); E2E multi-planeta pendiente (D-018) |
+| D-017 | Medio | Júpiter: frame medio ≫ p95 (58 ms frente a 17,7 ms en el navegador integrado) → picos puntuales; medir en Chrome real y eliminar los tirones | game-engineer | Cerrado (Chrome: media 16,67 ms, máx 17,8 ms en Júpiter y Marte) |
+| D-018 | Alto | `main` en rojo (14 E2E): (1) el escaneo de URLs trata como externas las URLs de fuentes citadas en el contenido; (2) `vertical-slice.spec.ts` asume que solo Marte está habilitado; (3) el test de encuadre multi-planeta agota el tiempo en `quickStart` | qa-engineer (+ game-engineer si (3) es del motor) | EN CURSO |
