@@ -161,33 +161,71 @@
   left: var(--space-3);
   right: var(--space-3);
   display: grid;
-  gap: var(--space-3);
-  grid-template-columns: auto auto auto 1fr;
-  align-items: start;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.5rem;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(8, 11, 31, 0.82);
-  padding: var(--space-3);
+  background: rgba(8, 11, 31, 0.88);
+  padding: 0.35rem var(--space-3);
+}
+
+.ui-hud-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
 }
 
 .ui-hud-planet,
 .ui-hud-score {
   margin: 0;
-  align-self: center;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.ui-hud .ui-btn {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+.ui-hud-end {
+  white-space: nowrap;
+}
+
+.ui-audio-wrap {
+  position: relative;
+  justify-self: end;
+}
+
+.ui-audio-trigger {
+  white-space: nowrap;
 }
 
 .ui-audio {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: min(320px, 90vw);
   margin: 0;
   border: 1px solid rgba(151, 210, 180, 0.55);
   border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: rgba(8, 11, 31, 0.97);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  z-index: 4;
+}
+
+.ui-audio legend {
+  padding: 0 var(--space-1);
+  font-weight: 700;
 }
 
 .ui-audio-row {
   display: grid;
-  grid-template-columns: auto auto 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-2);
-  align-items: center;
   margin-top: var(--space-2);
 }
 
@@ -195,6 +233,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+}
+
+.ui-audio-row input[type='range'] {
+  width: min(160px, 100%);
 }
 
 .ui-conversation {
@@ -359,6 +401,14 @@
 @media (max-width: 860px) {
   .ui-hud {
     grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .ui-audio-wrap {
+    justify-self: start;
+  }
+  .ui-audio {
+    left: 0;
+    right: auto;
   }
   .ui-planet-list {
     grid-template-columns: 1fr;

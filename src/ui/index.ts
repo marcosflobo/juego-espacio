@@ -36,6 +36,8 @@ class UiRuntime {
   private restoreFocusTarget: HTMLElement | null = null;
   private focusTrapDisposer: (() => void) | null = null;
   private bubbleRafId: number | null = null;
+  private audioPanelOpen = false;
+  private focusAudioToggleOnRender = false;
 
   constructor(ctx: UiContext) {
     this.ctx = ctx;
@@ -72,6 +74,7 @@ class UiRuntime {
       }),
       this.ctx.bus.on('conversation/opened', ({ npcId, alreadySolved, answerOrder }) => {
         this.restoreFocusTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        this.audioPanelOpen = false;
         this.conversation = {
           npcId,
           alreadySolved,
@@ -93,6 +96,7 @@ class UiRuntime {
         this.clearConversation();
         this.render();
       }),
+      this.createGlobalKeyHandlers(),
     );
 
     this.render();
@@ -151,6 +155,11 @@ class UiRuntime {
     if (this.snapshot.screen === 'results') this.renderResults();
     this.renderConversation();
     this.renderBubble();
+    if (this.focusAudioToggleOnRender) {
+      const toggle = this.layer.querySelector<HTMLElement>('[data-testid="ui-audio-toggle"]');
+      if (toggle) toggle.focus();
+      this.focusAudioToggleOnRender = false;
+    }
   }
 
   private createPanel(title: string): HTMLElement {
@@ -340,6 +349,9 @@ class UiRuntime {
     hud.className = 'ui-hud interactive';
     const planetData = this.activePlanetData();
 
+    const details = document.createElement('div');
+    details.className = 'ui-hud-details';
+
     const title = document.createElement('h2');
     title.className = 'ui-hud-planet';
     title.textContent = planetData ? this.localized(planetData.planet.planet.name) : '';
@@ -347,31 +359,49 @@ class UiRuntime {
     const score = document.createElement('p');
     score.className = 'ui-hud-score';
     score.textContent = this.uiText('hud.score') + ': ' + String(this.snapshot.stats.score);
+    details.append(title, score);
 
     const endButton = document.createElement('button');
     endButton.type = 'button';
-    endButton.className = 'ui-btn ui-btn-danger interactive';
+    endButton.className = 'ui-btn ui-btn-danger interactive ui-hud-end';
     endButton.dataset.testid = 'ui-end-game';
     endButton.textContent = this.uiText('hud.endGame');
     endButton.addEventListener('click', () => this.ctx.bus.emit('cmd/end-game', {}));
 
-    hud.append(title, score, endButton, this.renderAudioControls());
+    hud.append(details, this.renderAudioControls(), endButton);
     this.layer.append(hud);
   }
 
   private renderAudioControls(): HTMLElement {
-    const box = document.createElement('fieldset');
-    box.className = 'ui-audio';
+    const wrap = document.createElement('div');
+    wrap.className = 'ui-audio-wrap';
+
+    const toggleButton = document.createElement('button');
+    toggleButton.type = 'button';
+    toggleButton.className = 'ui-btn interactive ui-audio-trigger';
+    toggleButton.dataset.testid = 'ui-audio-toggle';
+    toggleButton.setAttribute('aria-expanded', this.audioPanelOpen ? 'true' : 'false');
+    const panelId = 'ui-audio-panel';
+    toggleButton.setAttribute('aria-controls', panelId);
+    toggleButton.textContent = '🔊 ' + this.uiText('audio.toggle');
+    toggleButton.addEventListener('click', () => this.setAudioPanelOpen(!this.audioPanelOpen));
+
+    const panel = document.createElement('fieldset');
+    panel.className = 'ui-audio';
+    panel.id = panelId;
+    panel.hidden = !this.audioPanelOpen;
+
     const legend = document.createElement('legend');
     legend.textContent = this.uiText('audio.title');
-    box.append(legend);
+    panel.append(legend);
 
     if (!this.ctx.audio) {
       const text = document.createElement('p');
       text.className = 'ui-audio-unavailable';
       text.textContent = this.uiText('audio.unavailable');
-      box.append(text);
-      return box;
+      panel.append(text);
+      wrap.append(toggleButton, panel);
+      return wrap;
     }
 
     const settings = this.ctx.audio.getSettings();
@@ -393,14 +423,11 @@ class UiRuntime {
         if (!this.ctx.audio) return;
         if (channel.key === 'music') this.ctx.audio.updateSettings({ musicEnabled: toggle.checked });
         if (channel.key === 'sfx') this.ctx.audio.updateSettings({ sfxEnabled: toggle.checked });
+        slider.disabled = !toggle.checked;
       });
       const toggleText = document.createElement('span');
       toggleText.textContent = channel.label;
       toggleLabel.append(toggle, toggleText);
-
-      const volumeLabel = document.createElement('label');
-      volumeLabel.className = 'ui-audio-volume';
-      volumeLabel.textContent = this.uiText('audio.volume');
 
       const slider = document.createElement('input');
       slider.type = 'range';
@@ -409,6 +436,7 @@ class UiRuntime {
       slider.step = '0.01';
       slider.value = String(channel.volume);
       slider.disabled = !channel.enabled;
+      slider.setAttribute('aria-label', this.uiText('audio.volume') + ' ' + channel.label);
       slider.addEventListener('input', () => {
         const value = Number(slider.value);
         if (!this.ctx.audio) return;
@@ -416,11 +444,12 @@ class UiRuntime {
         if (channel.key === 'sfx') this.ctx.audio.updateSettings({ sfxVolume: value });
       });
 
-      row.append(toggleLabel, volumeLabel, slider);
-      box.append(row);
+      row.append(toggleLabel, slider);
+      panel.append(row);
     }
 
-    return box;
+    wrap.append(toggleButton, panel);
+    return wrap;
   }
 
   private renderConversation(): void {
@@ -514,6 +543,26 @@ class UiRuntime {
   private closeConversation(): void {
     if (!this.conversation) return;
     this.ctx.bus.emit('cmd/close-conversation', { npcId: this.conversation.npcId });
+  }
+
+  private createGlobalKeyHandlers(): () => void {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape') return;
+      if (this.conversation || !this.audioPanelOpen) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.setAudioPanelOpen(false, true);
+    };
+
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }
+
+  private setAudioPanelOpen(open: boolean, focusToggleAfterClose = false): void {
+    if (this.audioPanelOpen === open) return;
+    this.audioPanelOpen = open;
+    if (!open && focusToggleAfterClose) this.focusAudioToggleOnRender = true;
+    this.render();
   }
 
   private createConversationKeyHandlers(container: HTMLElement): () => void {

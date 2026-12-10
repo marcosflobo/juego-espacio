@@ -18,7 +18,7 @@
     "es": "Elige un planeta"
   },
   "planet.hint": {
-    "es": "Solo Marte está disponible en esta versión del vertical slice."
+    "es": "Por ahora puedes explorar Marte. ¡Pronto llegarán más planetas!"
   },
   "planet.soon": {
     "es": "Próximamente"
@@ -27,7 +27,7 @@
     "es": "Pasa el cursor o usa Tab para ver información del planeta."
   },
   "planet.unavailableSummary": {
-    "es": "Este planeta estará disponible en próximas fases."
+    "es": "Este planeta llegará pronto."
   },
   "planet.mercury.name": {
     "es": "Mercurio"
@@ -60,10 +60,10 @@
     "es": "Terminar partida"
   },
   "audio.title": {
-    "es": "Audio"
+    "es": "Sonido"
   },
   "audio.unavailable": {
-    "es": "Audio no disponible en este entorno."
+    "es": "Sonido no disponible en este entorno."
   },
   "audio.music": {
     "es": "Música"
@@ -96,7 +96,7 @@
     "es": "Temas del planeta"
   },
   "results.discoveredNpcs": {
-    "es": "NPC descubiertos"
+    "es": "Robots descubiertos"
   },
   "results.passedQuestions": {
     "es": "Preguntas superadas"
@@ -114,10 +114,10 @@
     "es": "Puntuación total"
   },
   "stats.npcsEncountered": {
-    "es": "NPC encontrados"
+    "es": "Robots encontrados"
   },
   "stats.npcsDiscovered": {
-    "es": "NPC descubiertos"
+    "es": "Robots descubiertos"
   },
   "stats.questionsPassed": {
     "es": "Preguntas superadas"
@@ -133,5 +133,8 @@
   },
   "stats.noAnswers": {
     "es": "Sin respuestas"
+  },
+  "audio.toggle": {
+    "es": "Sonido"
   }
 }

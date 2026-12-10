@@ -46,8 +46,8 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Cerrado (F3-01: portada real) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Cerrado (F3-03: solo con build de depuración y `?devinput`) |
 | D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Causa probable encontrada: worktrees paralelos compartían el puerto 4173 con `reuseExistingServer`. Corregido con `E2E_PORT`; QA confirma en F3-06 |
-| D-010 | Bajo | Texto para el jugador con jerga interna: «Solo Marte está disponible en esta versión del vertical slice.» | ui-engineer | Abierto |
-| D-011 | Bajo | El panel de audio del HUD es muy grande (sliders a todo el ancho); compactarlo (iconos + desplegable) | ui-engineer | Abierto |
+| D-010 | Bajo | Texto para el jugador con jerga interna: «Solo Marte está disponible en esta versión del vertical slice.» | ui-engineer | Cerrado (textos para 12+; «Robots encontrados/descubiertos») |
+| D-011 | Bajo | El panel de audio del HUD es muy grande (sliders a todo el ancho); compactarlo (iconos + desplegable) | ui-engineer | Cerrado (HUD de 59 px; panel «Sonido» desplegable con `aria-expanded`) |
 | D-012 | Bajo | Portada y miniaturas de avatar provisionales (formas planas); falta estética voxel | ui-engineer | Abierto (Fase 7) |
 | D-013 | Info | `ui-flow.spec.ts` depende de un servidor de desarrollo aparte (solo con `UI_HARNESS=1`); sustituir por el E2E real de F3-06 | qa-engineer | Abierto |
 
