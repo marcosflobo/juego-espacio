@@ -53,7 +53,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-01 | UI del vertical slice: portada, selección de avatar (2 de prueba), selección de planeta provisional, HUD con «Terminar partida», bocadillo, ventana de preguntas (1/2/3, ESC, botón de cierre), pantalla de resultados | ui-engineer (worktree) | F1 | EN CURSO (wt/f3-ui) |
 | F3-02 | Escenario de referencia de Marte (`src/scenes/planets/mars`) que sustituye a `dev-terrain` | environment-artist (worktree) | F1, PIPELINE | HECHA (merge; 23 draw calls, 60 FPS) |
 | F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | HECHA (manifiesto, variantes de color, puente, D-008); D-006 reabierto → F3-03b EN CURSO (wt/f3-framing) |
-| F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | EN CURSO |
+| F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | PENDIENTE |
 

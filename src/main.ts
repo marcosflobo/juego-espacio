@@ -3,6 +3,8 @@ import type { AnswerId, DialogueFile, PlanetContentFile, PlanetId } from './cont
 import type { FrameStats, GameDebugApi } from './contracts/debug.ts';
 import type { GameSessionSnapshot } from './contracts/session.ts';
 import type { ScreenPoint } from './contracts/ui-bridge.ts';
+import { connectAudioToBus } from './audio/autoCues.ts';
+import { createAudioService } from './audio/index.ts';
 import { createGameCore } from './core/index.ts';
 import { mountDevConversationInput } from './engine/devConversationInput.ts';
 import { createGameEngine } from './engine/index.ts';
@@ -47,6 +49,9 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
   const devInput = isDebugBuild && hasDevInputFlag ? mountDevConversationInput(core.bus, () => core.snapshot()) : null;
 
   const uiRoot = ensureUiRoot();
+
+  const audio = createAudioService({ manifest, baseUrl: import.meta.env.BASE_URL });
+  const disconnectAudio = connectAudioToBus(core.bus, audio, planets);
 
   // UI_INTEGRATION_INSERTION_POINT (orchestrator):
   // 1) load data/common/ui.json
@@ -111,6 +116,7 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
   }
 
   window.addEventListener('beforeunload', () => {
+    disconnectAudio();
     devInput?.dispose();
     engine.dispose();
     core.dispose();
@@ -118,6 +124,8 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
 }
 
 function ensureUiRoot(): HTMLElement {
+  const existing = document.getElementById('ui-root');
+  if (existing) return existing;
   const root = document.createElement('div');
   root.id = 'ui-root';
   Object.assign(root.style, {
