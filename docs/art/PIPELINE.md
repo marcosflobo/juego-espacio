@@ -34,6 +34,53 @@ root
 - Las proporciones de cada avatar pueden variar (anchura, pelo, accesorios) sin mover las articulaciones.
 - **Skinning rígido**: cada pieza voxel pesa 100 % en un único hueso (grupo de vértices con el nombre del hueso). Sin deformaciones.
 
+## Robot NPC canónico (base técnica)
+
+`blender/common/robot.py` define el rig independiente del humanoide. Base flotante: evita locomoción de ruedas específica del terreno y permite desplazamiento por código; el origen es el punto del suelo bajo el centro. Altura de prueba 18 vóxeles = 1,125 m, incluyendo antena. El modelo mira a −Y en Blender (+Z en glTF), izquierda +X, vóxel 0,0625 m, piezas cerradas con peso rígido 1.0; una malla, un material y sin texturas. Es una maqueta técnica, no el diseño final.
+
+```
+root
+├─ body ─┬─ head ─ antenna
+│        ├─ arm_L ─ hand_L
+│        └─ arm_R ─ hand_R
+└─ base
+```
+
+Articulaciones en reposo, cabezas en unidades de vóxel Blender `(x,y,z)`: root `(0,0,0)`, body `(0,0,5)`, head `(0,0,11)`, antenna `(0,0,16)`, arm_L `(4,0,10)`, hand_L `(4,0,7)`, arm_R `(-4,0,10)`, hand_R `(-4,0,7)`, base `(0,0,2)`. Colas y orientaciones exactas: `BONES` en `robot.py`. No modificar las articulaciones en variantes; animaciones por nombre como en humanoides.
+
+### Sockets y piezas
+
+Nodos vacíos únicos, exportados como hijos de huesos, con posiciones **de reposo en espacio Blender del rig**:
+
+| Nodo | Hueso padre | Posición (vóxeles) | Uso |
+|---|---|---|---|
+| `socket_head` | `head` | `(0,0,11)` | cabeza alternativa |
+| `socket_screen` | `head` | `(0,-3,14)` | pantalla frontal |
+| `socket_accessory` | `body` | `(0,3,9)` | accesorio trasero |
+
+Adjuntar la raíz de la pieza al nodo con identidad local; la transformación del socket exportado (incluida su rotación local respecto al hueso) es la fuente de verdad: autorar la pieza en ese espacio. Los sockets siguen a los huesos animados. La maqueta incluye cabeza, antena y pantalla integradas: sustituirlos requiere retirar de una **copia** de la geometría los triángulos rígidamente asignados a `head`/`antenna` para la cabeza, o los triángulos del slot `screen` para la pantalla, antes de adjuntar el reemplazo. El artista puede diseñar una base sin esas piezas en futuras variantes; no hay ocultación automática por socket. Piezas adicionales implican sus propios draw calls.
+
+### Slots de paleta
+
+Un único material y `COLOR_0`: cada cara usa exactamente uno de estos colores sRGB de la paleta común, como identificador de slot y color inicial. Sin sombras horneadas ni otros colores en el robot base; los cuatro valores deben seguir siendo distintos.
+
+| Slot `RobotVariantEntry.palette` | Paleta | sRGB hex |
+|---|---|---|
+| `primary` | `suit_white` | `#E8ECEF` |
+| `secondary` | `suit_grey` | `#8A949C` |
+| `accent` | `accent_yellow` | `#F2C230` |
+| `screen` | `suit_teal` | `#2A9D8F` |
+
+En runtime, clonar la geometría por variante, identificar una sola vez cada vértice por su color **original** y guardar el índice de slot antes de sobrescribir `COLOR_0`; nunca clasificar a partir de colores ya modificados. Los valores glTF/Three.js son RGB lineales: convertir los hex sRGB a lineal con `THREE.Color` (gestión de color habilitada) y comparar con tolerancia de cuantización `1/65535` por canal; convertir también el hex del override con `THREE.Color` y escribir RGB lineal. Conservar alfa. Sin override se usa el valor original. Marcar el atributo modificado (`needsUpdate`); no modificar geometría compartida entre variantes. El código de recoloreado corresponde al motor y aún no está implementado. Este método conserva un draw call para la base, pero exige colores identificadores únicos y copia de geometría por paleta; no permite sombreado arbitrario por vértice sin cambiar el contrato.
+
+### Clips y ficheros de robot
+
+`robot-animations.glb` contiene solo nodos del rig y clips `idle` (2 s), `turn` (1 s), `talk` (1 s), in-place, bucle cerrado, 24 fps. El juego aplica traslación y giro al objeto raíz. `robot-base.glb` contiene rig, skin y sockets sin animaciones. Límites: robot ≤ 3.000 triángulos y ≤ 200 KiB; animaciones ≤ 200 KiB. La regla de robot se aplica a skins con huesos distintivos `body`, `base` o `antenna`, y al nombre `robot-base.glb`; el archivo de animaciones se identifica por nombre exacto.
+
+```sh
+blender -b --factory-startup -P blender/common/build_robot_test_assets.py -- --out public/assets/test
+```
+
 ## Animaciones
 
 - Clips `idle` (2 s), `walk` (ciclo de 1 s) y `turn` (1 s, en el sitio, sin girar la raíz). Todos en bucle (último fotograma = primero), **24 fps**, definidos en `blender/common/anim.py`.

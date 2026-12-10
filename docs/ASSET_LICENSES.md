@@ -7,6 +7,8 @@ Todo recurso incluido en el juego (modelo, textura, sonido, música, tipografía
 | Avatar de prueba A | `public/assets/test/avatar-a.glb` | Modelo 3D | Generado por `blender/common/build_test_assets.py` | asset-pipeline | MIT (proyecto) | 2026-12-10 | Solo para validar el pipeline; no se distribuye en la versión final |
 | Avatar de prueba B | `public/assets/test/avatar-b.glb` | Modelo 3D | Ídem | asset-pipeline | MIT (proyecto) | 2026-12-10 | Ídem |
 | Animaciones humanoides de prueba | `public/assets/test/animations.glb` | Animación | Ídem | asset-pipeline | MIT (proyecto) | 2026-12-10 | Ídem |
+| Robot NPC base de prueba | `public/assets/test/robot-base.glb` | Modelo 3D | Generado por `blender/common/build_robot_test_assets.py` | asset-pipeline | MIT (proyecto) | 2026-12-10 | Base técnica; el diseño final es de character-artist |
+| Animaciones de robot de prueba | `public/assets/test/robot-animations.glb` | Animación | Ídem | asset-pipeline | MIT (proyecto) | 2026-12-10 | `idle`, `turn`, `talk` |
 | Bucle ambiental de prueba | `public/assets/audio/test/ambient-test.ogg` | Música | Generado por `tools/audio/gen_ambient.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Síntesis original, sin muestras externas |
 | Efecto `ui-confirm` | `public/assets/audio/test/ui-confirm.ogg` | Efecto | Generado por `tools/audio/gen_sfx.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Ídem |
 | Música de Marte | `public/assets/audio/mars/music.ogg` | Música | Síntesis original de `tools/audio/music.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Sin muestras externas |

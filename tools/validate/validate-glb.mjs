@@ -12,6 +12,13 @@ const RULES = {
     'upperarm_L', 'forearm_L', 'hand_L', 'upperarm_R', 'forearm_R', 'hand_R',
     'thigh_L', 'shin_L', 'foot_L', 'thigh_R', 'shin_R', 'foot_R',
   ],
+  robot: {
+    joints: ["root", "body", "head", "antenna", "arm_L", "hand_L", "arm_R", "hand_R", "base"],
+    sockets: { socket_head: "head", socket_screen: "head", socket_accessory: "body" },
+    clips: ["idle", "turn", "talk"],
+    maxTriangles: 3000, maxBytes: 200 * 1024,
+    animationsFileName: "robot-animations.glb",
+  },
   requiredClips: ['idle', 'walk', 'turn'],
   // Applies to every file containing a skin (except the animations file).
   character: { maxTriangles: 5000, maxBytes: 300 * 1024 },
@@ -58,10 +65,10 @@ function sameSet(a, b) {
   return a.length === b.length && sa.size === b.length && b.every((x) => sa.has(x));
 }
 
-function describeJointDiff(names) {
-  const expected = new Set(RULES.canonicalJoints);
+function describeJointDiff(names, joints = RULES.canonicalJoints) {
+  const expected = new Set(joints);
   const got = new Set(names);
-  const missing = RULES.canonicalJoints.filter((n) => !got.has(n));
+  const missing = joints.filter((n) => !got.has(n));
   const extra = names.filter((n) => !expected.has(n));
   const parts = [];
   if (missing.length) parts.push(`missing [${missing.join(', ')}]`);
@@ -106,13 +113,59 @@ async function inspect(io, file) {
     clips: animations.map((a) => a.getName()),
   });
 
-  const isAnimations = path.basename(file) === RULES.animations.fileName;
-  const isCharacter = skins.length > 0 && !isAnimations;
-  report.kind = isAnimations ? 'animations' : isCharacter ? 'character' : 'static';
+  const basename = path.basename(file);
+  const isRobotAnimations = basename === RULES.robot.animationsFileName;
+  const isAnimations = basename === RULES.animations.fileName;
+  // Distinctive joints identify renamed robot files, including incomplete rigs.
+  const isRobot = !isRobotAnimations && (basename === "robot-base.glb" ||
+    report.joints.some((names) => names.some((n) => ["body", "base", "antenna"].includes(n))));
+  const isCharacter = skins.length > 0 && !isAnimations && !isRobotAnimations && !isRobot;
+  report.kind = isRobotAnimations ? "robot-animations" : isRobot ? "robot" : isAnimations ? "animations" : isCharacter ? "character" : "static";
 
+  const jointSet = isRobot || isRobotAnimations ? RULES.robot.joints : RULES.canonicalJoints;
   report.joints.forEach((names, i) => {
-    if (!sameSet(names, RULES.canonicalJoints)) report.errors.push(`skin ${i}: joints ${describeJointDiff(names)}`);
+    if (!sameSet(names, jointSet)) report.errors.push(`skin ${i}: joints ${describeJointDiff(names, jointSet)}`);
   });
+
+  if (isRobot) {
+    const r = RULES.robot;
+    if (!skins.length) report.errors.push("robot must contain a skin");
+    if (!primitives) report.errors.push("robot must contain mesh primitives");
+    if (animations.length) report.errors.push(`robot must not contain animations (found ${report.clips.join(", ")})`);
+    if (triangles > r.maxTriangles) report.errors.push(`triangles ${triangles} > ${r.maxTriangles}`);
+    if (bytes > r.maxBytes) report.errors.push(`size ${kb(bytes)} > ${kb(r.maxBytes)}`);
+    if (!hasColor0) report.errors.push("robot primitive without COLOR_0");
+    if (report.materials !== 1) report.errors.push(`robot must have 1 material (found ${report.materials})`);
+    if (report.textures) report.errors.push(`robot must not have textures (found ${report.textures})`);
+    for (const [name, parent] of Object.entries(r.sockets)) {
+      const nodes = root.listNodes().filter((n) => n.getName() === name);
+      if (nodes.length !== 1) report.errors.push(`socket ${name}: expected exactly one, found ${nodes.length}`);
+      else if (nodes[0].getMesh() || nodes[0].getSkin() || nodes[0].getCamera() || nodes[0].getParentNode()?.getName() !== parent)
+        report.errors.push(`socket ${name}: expected empty node parented to ${parent}`);
+    }
+  }
+
+  if (isRobotAnimations) {
+    const r = RULES.robot;
+    const roots = root.listNodes().filter((n) => n.getName() === "root");
+    if (roots.length !== 1) report.errors.push(`expected one root joint, found ${roots.length}`);
+    else {
+      const descendants = [];
+      const visit = (n) => { descendants.push(n.getName()); n.listChildren().forEach(visit); };
+      visit(roots[0]);
+      if (!sameSet(descendants, r.joints)) report.errors.push(`joint nodes ${describeJointDiff(descendants, r.joints)}`);
+    }
+    if (!sameSet(report.clips, r.clips)) report.errors.push(`expected clips [${r.clips.join(", ")}], found [${report.clips.join(", ")}]`);
+    const canonical = new Set(r.joints);
+    const strayTargets = new Set();
+    for (const animation of animations) for (const channel of animation.listChannels()) {
+      const name = channel.getTargetNode()?.getName();
+      if (!canonical.has(name)) strayTargets.add(`${animation.getName()}:${name}`);
+    }
+    if (strayTargets.size) report.errors.push(`channels target non-canonical nodes [${[...strayTargets].join(", ")}]`);
+    if (root.listMeshes().length) report.errors.push(`must not contain meshes (found ${root.listMeshes().length})`);
+    if (bytes > r.maxBytes) report.errors.push(`size ${kb(bytes)} > ${kb(r.maxBytes)}`);
+  }
 
   if (isCharacter) {
     const r = RULES.character;
