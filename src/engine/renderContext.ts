@@ -13,12 +13,11 @@ export interface RenderContext {
   renderer: WebGLRenderer;
   scene: Scene;
   camera: PerspectiveCamera;
+  ambientLight: HemisphereLight;
+  sunLight: DirectionalLight;
   dispose(): void;
 }
 
-const SKY_COLOR = 0xd8a47f;
-
-/** WebGL2 renderer, camera, Mars-like sky/fog and a hemisphere + sun rig (no shadows). */
 export function createRenderContext(container: HTMLElement): RenderContext {
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -28,17 +27,16 @@ export function createRenderContext(container: HTMLElement): RenderContext {
   container.appendChild(renderer.domElement);
 
   const scene = new Scene();
-  scene.background = new Color(SKY_COLOR);
-  scene.fog = new Fog(SKY_COLOR, 22, 60);
+  scene.background = new Color(0x15151b);
+  scene.fog = new Fog(0x15151b, 30, 70);
 
   const camera = new PerspectiveCamera(60, 1, 0.1, 150);
 
-  const hemi = new HemisphereLight(0xffe2c4, 0x4a2216, 1.6);
-  scene.add(hemi);
-  const sun = new DirectionalLight(0xfff0dc, 2.2);
-  sun.position.set(18, 30, 12);
-  sun.castShadow = false;
-  scene.add(sun);
+  const ambientLight = new HemisphereLight(0xffe2c4, 0x4a2216, 1.6);
+  scene.add(ambientLight);
+  const sunLight = new DirectionalLight(0xfff0dc, 2.2);
+  sunLight.position.set(18, 30, 12);
+  scene.add(sunLight);
 
   const resize = (): void => {
     const width = container.clientWidth || window.innerWidth;
@@ -47,6 +45,7 @@ export function createRenderContext(container: HTMLElement): RenderContext {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
   };
+
   resize();
   window.addEventListener('resize', resize);
 
@@ -54,7 +53,9 @@ export function createRenderContext(container: HTMLElement): RenderContext {
     renderer,
     scene,
     camera,
-    dispose() {
+    ambientLight,
+    sunLight,
+    dispose(): void {
       window.removeEventListener('resize', resize);
       renderer.setAnimationLoop(null);
       renderer.dispose();

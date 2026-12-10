@@ -1,18 +1,13 @@
 import type { PerspectiveCamera } from 'three';
-import type { VoxelTerrain } from './terrain';
-import { CriticallyDamped } from './math';
+import type { CollisionProvider } from '../contracts/planet-scene.ts';
+import { CriticallyDamped } from './math.ts';
 
 export interface CameraTuning {
-  /** Horizontal distance behind the target (m). */
   distance: number;
-  /** Height above the target's feet (m). */
   height: number;
-  /** Look-at height above the feet: roughly the chest (m). */
   lookHeight: number;
-  /** Critically damped smoothing times (s). */
   yawSmoothTime: number;
   positionSmoothTime: number;
-  /** Minimum clearance between the camera and the terrain (m). */
   groundClearance: number;
 }
 
@@ -25,6 +20,14 @@ export const DEFAULT_CAMERA_TUNING: CameraTuning = {
   groundClearance: 0.4,
 };
 
+const GROUND_SAMPLE_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0],
+  [0.3, 0],
+  [-0.3, 0],
+  [0, 0.3],
+  [0, -0.3],
+];
+
 export interface FollowTarget {
   x: number;
   y: number;
@@ -32,12 +35,6 @@ export interface FollowTarget {
   yaw: number;
 }
 
-/**
- * Third-person follow camera. The orbit yaw lags behind the avatar yaw so the
- * profile is visible while turning; position and look target are smoothed with
- * critically damped springs (no overshoot, no jumps). The desired position is
- * raised so the camera never goes below the terrain and keeps line of sight.
- */
 export class ThirdPersonCamera {
   private readonly yaw = new CriticallyDamped(0);
   private readonly px = new CriticallyDamped(0);
@@ -47,7 +44,7 @@ export class ThirdPersonCamera {
 
   constructor(
     readonly camera: PerspectiveCamera,
-    private readonly terrain: VoxelTerrain,
+    private readonly collision: CollisionProvider,
     readonly tuning: CameraTuning = DEFAULT_CAMERA_TUNING,
   ) {}
 
@@ -72,29 +69,41 @@ export class ThirdPersonCamera {
     this.apply(target);
   }
 
+  private sampleGround(x: number, z: number): number {
+    let max = -Infinity;
+    for (const [ox, oz] of GROUND_SAMPLE_OFFSETS) {
+      const h = this.collision.groundHeight(x + ox, z + oz);
+      if (h != null && h > max) max = h;
+    }
+    return max == -Infinity ? 0 : max;
+  }
+
   private desired(target: FollowTarget, yaw: number): { x: number; y: number; z: number } {
     const t = this.tuning;
     const x = target.x - Math.sin(yaw) * t.distance;
     const z = target.z - Math.cos(yaw) * t.distance;
     const lookY = target.y + t.lookHeight;
-    let y = target.y + t.height;
-    y = Math.max(y, this.terrain.maxHeightAround(x, z, 0.5) + t.groundClearance);
-    // Raise the camera until the segment camera→chest clears intermediate terrain.
-    for (let k = 1; k <= 6; k++) {
-      const f = k / 7;
+    let y = Math.max(target.y + t.height, this.sampleGround(x, z) + t.groundClearance);
+
+    // Keep distance and raise the camera if terrain occludes the avatar (D-004).
+    for (let i = 1; i <= 8; i += 1) {
+      const f = i / 8;
       const sx = target.x + (x - target.x) * f;
       const sz = target.z + (z - target.z) * f;
-      const needed = this.terrain.maxHeightAround(sx, sz, 0.25) + 0.3;
-      if (needed > lookY) y = Math.max(y, lookY + (needed - lookY) / f);
+      const terrainY = this.sampleGround(sx, sz) + 0.3;
+      const lineY = lookY + (y - lookY) * f;
+      if (lineY < terrainY && f > 0) {
+        const required = lookY + (terrainY - lookY) / f;
+        if (required > y) y = required;
+      }
     }
+
     return { x, y: Math.min(y, lookY + 8), z };
   }
 
   private apply(target: FollowTarget): void {
-    const cam = this.camera;
-    // Hard floor in case smoothing lags behind a sudden rise in terrain.
-    const floor = this.terrain.maxHeightAround(this.px.value, this.pz.value, 0.3) + cam.near + 0.15;
-    cam.position.set(this.px.value, Math.max(this.py.value, floor), this.pz.value);
-    cam.lookAt(target.x, this.lookY.value, target.z);
+    const floor = this.sampleGround(this.px.value, this.pz.value) + this.camera.near + 0.15;
+    this.camera.position.set(this.px.value, Math.max(this.py.value, floor), this.pz.value);
+    this.camera.lookAt(target.x, this.lookY.value, target.z);
   }
 }

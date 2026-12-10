@@ -1,5 +1,5 @@
-import { fbm, hash2 } from './random';
-import { lerp, smoothstep } from './math';
+import { fbm, hash2 } from './random.ts';
+import { clamp, lerp } from './math.ts';
 
 /** Read-only view of a column grid used by collision and camera code. */
 export interface HeightGrid {
@@ -29,8 +29,13 @@ export const DEFAULT_TERRAIN_OPTIONS: TerrainOptions = {
   rows: 96,
   voxelSize: 0.5,
   seed: 1977,
-  spawnFlatRadius: 4,
+  spawnFlatRadius: 9,
 };
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
 
 /**
  * Column heightmap measured in voxel levels. World is centred on the origin,
@@ -100,33 +105,9 @@ export class VoxelTerrain implements HeightGrid {
     return Math.floor((z - this.originZ) / this.cellSize);
   }
 
-  cellCenterX(i: number): number {
-    return this.originX + (i + 0.5) * this.cellSize;
-  }
-
-  cellCenterZ(j: number): number {
-    return this.originZ + (j + 0.5) * this.cellSize;
-  }
-
   /** Column top height (m) under a world point; 0 outside the map. */
   heightAt(x: number, z: number): number {
     return this.heightAtCell(this.cellX(x), this.cellZ(z));
-  }
-
-  /** Highest column top inside a square of half-size `radius` around a point. */
-  maxHeightAround(x: number, z: number, radius: number): number {
-    const i0 = this.cellX(x - radius);
-    const i1 = this.cellX(x + radius);
-    const j0 = this.cellZ(z - radius);
-    const j1 = this.cellZ(z + radius);
-    let max = 0;
-    for (let j = j0; j <= j1; j++) {
-      for (let i = i0; i <= i1; i++) {
-        const h = this.heightAtCell(i, j);
-        if (h > max) max = h;
-      }
-    }
-    return max;
   }
 
   private generate(spawnFlatRadius: number): void {
@@ -137,10 +118,8 @@ export class VoxelTerrain implements HeightGrid {
       const base = fbm(u * 3.2, v * 3.2, seed, 4);
       const detail = fbm(u * 11, v * 11, seed + 7, 2);
       let h = 2 + base * 10 + detail * 1.5;
-      // Mesas: raised plateaus with sharp cliffs where the low-frequency noise peaks.
       const mesa = fbm(u * 2.1 + 10, v * 2.1 + 3, seed + 31, 3);
       if (mesa > 0.6) h += 4;
-      // Shallow craters.
       const crater = fbm(u * 4 + 5, v * 4 + 9, seed + 53, 2);
       if (crater < 0.28) h -= 2;
       return h;

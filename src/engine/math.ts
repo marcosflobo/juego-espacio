@@ -8,17 +8,16 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-export function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
 /** Wraps an angle to the range (-PI, PI]. */
 export function wrapAngle(angle: number): number {
   let a = angle % TAU;
   if (a <= -Math.PI) a += TAU;
   else if (a > Math.PI) a -= TAU;
   return a;
+}
+
+export function shortestAngle(from: number, to: number): number {
+  return wrapAngle(to - from);
 }
 
 /** Frame-rate independent exponential approach: `rate` is in 1/s. */
@@ -52,10 +51,9 @@ export class CriticallyDamped {
     return next;
   }
 
-  /** Same as `update` but takes the shortest path around the circle. */
   updateAngle(target: number, smoothTime: number, dt: number): number {
-    const unwrappedTarget = this.value + wrapAngle(target - this.value);
-    const next = this.update(unwrappedTarget, smoothTime, dt);
+    const unwrapped = this.value + shortestAngle(this.value, target);
+    const next = this.update(unwrapped, smoothTime, dt);
     this.value = wrapAngle(next);
     return this.value;
   }
