@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>F4-01 Exploradores</title><style>
+body { margin: 0; background:#182235; color:#f8f6e8; font: 20px system-ui; } canvas { display:block } #label { position:absolute; top:12px; left:22px; } #names { display:flex; position:absolute; top:420px; width:100%; text-align:center; } #names span {flex:1} </style></head>
+<body><div id="label">Exploradores · <span id="side"></span> · animación compartida walk</div><div id="names"></div><script type="module">
+import * as THREE from "three";
+import {CharacterLoader} from "/src/engine/characterLoader.ts";
+const back = new URLSearchParams(location.search).has("back");
+document.querySelector("#side").textContent = back ? "espalda" : "frente";
+const entries = await fetch("/assets/characters/avatars.json").then(r => r.json());
+document.querySelector("#names").innerHTML=entries.map(e=>`<span>${e.name.es}</span>`).join("");
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#182235");
+const renderer = new THREE.WebGLRenderer({antialias:true}); renderer.setSize(1440,480); renderer.setPixelRatio(1); document.body.appendChild(renderer.domElement);
+const camera = new THREE.OrthographicCamera(-4.3,4.3,1.43,-1.43,0.1,100); camera.position.set(0,1.15,back?-9:9); camera.lookAt(0,0.9,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8294aa,2.2)); const light = new THREE.DirectionalLight(0xffffff,2.3); light.position.set(-3,6,6); scene.add(light);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x344259})); floor.rotation.x=-Math.PI/2; floor.position.y=-0.02; scene.add(floor);
+const loader = new CharacterLoader("/assets/test/animations.glb");
+const chars = await Promise.all(entries.map(e=>loader.createCharacter("/"+e.model)));
+chars.forEach((c,i)=> { c.object.position.x=(back ? -1 : 1)*(i-2.5)*1.38; scene.add(c.object); const bone=c.object.getObjectByName("thigh_L"); const before=bone.quaternion.clone(); c.update(0.25,{forwardSpeed:1.6,turnRate:0}); if (before.angleTo(bone.quaternion)<0.001) throw Error(`Animation did not move ${entries[i].id}`); });
+renderer.render(scene,camera); window.viewerReady=true;
+</script></body></html>

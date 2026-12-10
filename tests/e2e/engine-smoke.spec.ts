@@ -34,7 +34,7 @@ async function openGame(page: Page): Promise<void> {
   await page.goto('/?devinput=1');
   await expect(page.locator('#app canvas')).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window.__game ? 'ready' : 'missing')), { timeout: BOOT_TIMEOUT }).toBe('ready');
-  await page.evaluate(() => window.__game!.quickStart('avatar-a', 'mars'));
+  await page.evaluate(() => window.__game!.quickStart('explorer-1', 'mars'));
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
 }
 

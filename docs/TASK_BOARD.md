@@ -70,7 +70,7 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 
 | ID | Tarea | Responsable | Depende de |
 |---|---|---|---|
-| F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — EN CURSO | character-artist | PIPELINE |
+| F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — HECHA (6 pieles, 6 trajes; ≤554 tris; en el manifiesto) | character-artist | PIPELINE |
 | F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
 | F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) — EN CURSO (wt/f5-giants) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra (una instancia por planeta, por oleadas) | environment-artist ×3 | F3-02 |

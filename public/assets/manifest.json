@@ -2,18 +2,52 @@
   "version": 1,
   "avatars": [
     {
-      "id": "avatar-a",
+      "id": "explorer-1",
       "name": {
-        "es": "Exploradora de pruebas A"
+        "es": "Luna"
       },
-      "model": "assets/test/avatar-a.glb"
+      "model": "assets/characters/explorer-1.glb",
+      "thumbnail": "assets/characters/explorer-1.png"
     },
     {
-      "id": "avatar-b",
+      "id": "explorer-2",
       "name": {
-        "es": "Explorador de pruebas B"
+        "es": "Sol"
       },
-      "model": "assets/test/avatar-b.glb"
+      "model": "assets/characters/explorer-2.glb",
+      "thumbnail": "assets/characters/explorer-2.png"
+    },
+    {
+      "id": "explorer-3",
+      "name": {
+        "es": "Ariel"
+      },
+      "model": "assets/characters/explorer-3.glb",
+      "thumbnail": "assets/characters/explorer-3.png"
+    },
+    {
+      "id": "explorer-4",
+      "name": {
+        "es": "Noa"
+      },
+      "model": "assets/characters/explorer-4.glb",
+      "thumbnail": "assets/characters/explorer-4.png"
+    },
+    {
+      "id": "explorer-5",
+      "name": {
+        "es": "Vega"
+      },
+      "model": "assets/characters/explorer-5.glb",
+      "thumbnail": "assets/characters/explorer-5.png"
+    },
+    {
+      "id": "explorer-6",
+      "name": {
+        "es": "Kai"
+      },
+      "model": "assets/characters/explorer-6.glb",
+      "thumbnail": "assets/characters/explorer-6.png"
     }
   ],
   "humanoidAnimations": "assets/test/animations.glb",

@@ -34,12 +34,12 @@ async function openLanding(page: Page): Promise<void> {
 async function chooseAvatarBByKeyboard(page: Page): Promise<void> {
   await page.getByRole("button", { name: uiText("landing.start") }).click();
   await expect(page.getByRole("heading", { name: uiText("avatar.title") })).toBeVisible();
-  const avatarB = page.locator("[data-avatar-id=avatar-b]");
+  const avatarB = page.locator("[data-avatar-id=explorer-2]");
   await expect(avatarB).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.avatarId ?? "")).toBe("avatar-a");
+  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.avatarId ?? "")).toBe("explorer-1");
   await page.keyboard.press("Tab");
-  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.avatarId ?? "")).toBe("avatar-b");
+  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.avatarId ?? "")).toBe("explorer-2");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: uiText("planet.title") })).toBeVisible();
 }
@@ -49,7 +49,7 @@ async function startMars(page: Page, keyboardAvatar = false): Promise<void> {
   else {
     await page.getByRole("button", { name: uiText("landing.start") }).click();
     await expect(page.getByRole("heading", { name: uiText("avatar.title") })).toBeVisible();
-    await page.locator("[data-avatar-id=avatar-b]").click();
+    await page.locator("[data-avatar-id=explorer-2]").click();
     await expect(page.getByRole("heading", { name: uiText("planet.title") })).toBeVisible();
   }
   const planets = page.locator(".ui-planet-list button");
@@ -167,7 +167,7 @@ test("player completes the Mars vertical slice through the real UI", async ({ pa
   await page.getByRole("button", { name: uiText("results.newGame") }).click();
   await expect(page.getByRole("heading", { name: uiText("avatar.title") })).toBeVisible();
   expect((await snapshot(page)).stats).toMatchObject({ score: 0, npcsEncountered: 0, npcsDiscovered: 0, questionsPassed: 0, firstTryCorrect: 0, wrongAnswers: 0, totalAnswers: 0, accuracyPercent: null });
-  await page.locator("[data-avatar-id=avatar-a]").click();
+  await page.locator("[data-avatar-id=explorer-1]").click();
   await page.getByRole("button", { name: uiText("planet.mars.name") }).click();
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen)).toBe("exploring");
   await page.getByRole("button", { name: uiText("hud.endGame") }).click();
