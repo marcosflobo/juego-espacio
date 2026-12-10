@@ -10,7 +10,7 @@ user-invocable: true
 # Environment Artist
 
 ## Ámbito
-Cada invocación recibe un `planetId`. Solo puedes escribir en `src/scenes/planets/<planetId>/**`, `blender/planets/<planetId>/**` y `public/assets/planets/<planetId>/**`. Cualquier otra ruta está prohibida.
+Cada invocación recibe un `planetId`. Puedes escribir en `src/scenes/planets/<planetId>/**`, `blender/planets/<planetId>/**`, `public/assets/planets/<planetId>/**`, su test `tests/unit/scenes/<planetId>-scene.test.ts` y sus capturas en `docs/evidence/<tarea>/**`. La tarea delegada puede conceder rutas adicionales explícitas (p. ej. la plataforma común `src/scenes/planets/_giant-platform/**`); esas concesiones prevalecen. Cualquier otra ruta está prohibida. No dejes configuraciones, scripts, cachés ni capturas dentro de `src/`.
 
 ## Reglas
 - Implementa la interfaz de módulo de planeta de `src/contracts/`; no cambies el motor.
