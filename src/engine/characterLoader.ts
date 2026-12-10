@@ -3,44 +3,36 @@ import type { AnimationAction, Object3D } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import type { CharacterInstance, CharacterMotion } from './character';
-import { ProceduralAvatar } from './proceduralAvatar';
+import type { CharacterInstance, CharacterMotion } from './character.ts';
+import { ProceduralAvatar } from './proceduralAvatar.ts';
 
-export type ClipName = 'idle' | 'walk' | 'turn';
-const CLIP_NAMES: readonly ClipName[] = ['idle', 'walk', 'turn'];
+export type HumanoidClipName = 'idle' | 'walk' | 'turn';
+const CLIP_NAMES: readonly HumanoidClipName[] = ['idle', 'walk', 'turn'];
 
 export interface AnimationThresholds {
-  /** Speed (m/s) above which the walk clip plays. */
   walkSpeed: number;
-  /** Angular speed (rad/s) above which the turn clip plays while standing. */
   turnRate: number;
-  /** Speed at which the walk clip plays at timeScale 1. */
   walkReferenceSpeed: number;
   crossFade: number;
 }
 
 export const DEFAULT_ANIMATION_THRESHOLDS: AnimationThresholds = {
-  walkSpeed: 0.15,
+  walkSpeed: 0.1,
   turnRate: 0.6,
   walkReferenceSpeed: 3.2,
-  crossFade: 0.25,
+  crossFade: 0.2,
 };
 
-/**
- * Loads character GLBs (mesh + armature, no clips) and one shared animation
- * GLB (armature + `idle`/`walk`/`turn`). Every character is a SkeletonUtils
- * clone with its own AnimationMixer; shared clips bind by bone name.
- */
 export class CharacterLoader {
   private readonly loader = new GLTFLoader();
   private readonly gltfCache = new Map<string, Promise<GLTF>>();
-  private clipsPromise: Promise<Map<ClipName, AnimationClip>> | null = null;
+  private clipsPromise: Promise<Map<HumanoidClipName, AnimationClip>> | null = null;
 
   constructor(private readonly animationsUrl: string) {}
 
-  loadClips(): Promise<Map<ClipName, AnimationClip>> {
+  loadClips(): Promise<Map<HumanoidClipName, AnimationClip>> {
     this.clipsPromise ??= this.loadGltf(this.animationsUrl).then((gltf) => {
-      const clips = new Map<ClipName, AnimationClip>();
+      const clips = new Map<HumanoidClipName, AnimationClip>();
       for (const name of CLIP_NAMES) {
         const clip = AnimationClip.findByName(gltf.animations, name);
         if (clip) clips.set(name, clip);
@@ -65,7 +57,6 @@ export class CharacterLoader {
     let promise = this.gltfCache.get(url);
     if (!promise) {
       promise = this.loader.loadAsync(url).then((gltf) => {
-        // Unlit-black guard for exports without normals (shared by every clone).
         gltf.scene.traverse((node) => {
           if (node instanceof Mesh && !node.geometry.hasAttribute('normal')) node.geometry.computeVertexNormals();
         });
@@ -77,30 +68,20 @@ export class CharacterLoader {
   }
 }
 
-export interface CharacterSpec {
-  url: string;
-  /** Body colour of the procedural stand-in used when the GLB cannot be loaded. */
-  fallbackColor: number;
-}
-
-/**
- * Loads every character; if any asset (character or shared clips) fails, all
- * characters fall back to procedural avatars and a single console.info is logged.
- */
-export async function loadCharactersWithFallback(
+export async function createCharacterWithFallback(
   loader: CharacterLoader,
-  specs: readonly CharacterSpec[],
-): Promise<CharacterInstance[]> {
+  modelUrl: string,
+  fallbackColor: number,
+): Promise<CharacterInstance> {
   try {
-    return await Promise.all(specs.map((spec) => loader.createCharacter(spec.url)));
+    return await loader.createCharacter(modelUrl);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    console.info(`[spike] Character GLBs unavailable (${reason}); using procedural voxel avatars.`);
-    return specs.map((spec) => new ProceduralAvatar(spec.fallbackColor));
+    console.info(`[engine] Character GLB unavailable (${reason}); using procedural avatar.`);
+    return new ProceduralAvatar(fallbackColor);
   }
 }
 
-/** Only rescale when an asset is clearly authored in the wrong unit. */
 function normaliseHeight(root: Object3D): void {
   const box = new Box3().setFromObject(root);
   const height = box.max.y - box.min.y;
@@ -109,7 +90,6 @@ function normaliseHeight(root: Object3D): void {
   }
 }
 
-/** Returns the shared clip, or a filtered copy if some tracks target missing bones. */
 function bindableClip(clip: AnimationClip, nodeNames: ReadonlySet<string>): AnimationClip {
   const tracks = clip.tracks.filter((track) => nodeNames.has(PropertyBinding.parseTrackName(track.name).nodeName));
   return tracks.length === clip.tracks.length ? clip : new AnimationClip(clip.name, clip.duration, tracks);
@@ -118,12 +98,12 @@ function bindableClip(clip: AnimationClip, nodeNames: ReadonlySet<string>): Anim
 class GltfCharacter implements CharacterInstance {
   readonly source = 'glb' as const;
   private readonly mixer: AnimationMixer;
-  private readonly actions = new Map<ClipName, AnimationAction>();
-  private current: ClipName = 'idle';
+  private readonly actions = new Map<HumanoidClipName, AnimationAction>();
+  private current: HumanoidClipName = 'idle';
 
   constructor(
     readonly object: Object3D,
-    clips: ReadonlyMap<ClipName, AnimationClip>,
+    clips: ReadonlyMap<HumanoidClipName, AnimationClip>,
     private readonly thresholds: AnimationThresholds,
   ) {
     this.mixer = new AnimationMixer(object);
@@ -141,10 +121,12 @@ class GltfCharacter implements CharacterInstance {
 
   update(dt: number, motion: CharacterMotion): void {
     const t = this.thresholds;
-    let next: ClipName = 'idle';
-    if (motion.speed > t.walkSpeed) next = 'walk';
+    const absSpeed = Math.abs(motion.forwardSpeed);
+    let next: HumanoidClipName = 'idle';
+    if (absSpeed > t.walkSpeed) next = 'walk';
     else if (Math.abs(motion.turnRate) > t.turnRate && this.actions.has('turn')) next = 'turn';
-    if (next !== this.current) {
+
+    if (next != this.current) {
       const from = this.actions.get(this.current);
       const to = this.actions.get(next);
       if (to) {
@@ -153,8 +135,21 @@ class GltfCharacter implements CharacterInstance {
         this.current = next;
       }
     }
+
     const walk = this.actions.get('walk');
-    if (walk) walk.timeScale = Math.max(0.5, motion.speed / t.walkReferenceSpeed);
+    if (walk) {
+      const sign = motion.forwardSpeed < -1e-3 ? -1 : 1;
+      const scale = Math.max(0.5, absSpeed / t.walkReferenceSpeed);
+      walk.setEffectiveTimeScale(sign * scale);
+      if (sign < 0 && walk.time <= 0.001) {
+        walk.time = walk.getClip().duration;
+      }
+    }
+
     this.mixer.update(dt);
+  }
+
+  dispose(): void {
+    this.mixer.stopAllAction();
   }
 }

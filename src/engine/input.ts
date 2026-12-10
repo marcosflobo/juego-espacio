@@ -1,7 +1,7 @@
 export interface MoveIntent {
   /** -1 backward … 1 forward. */
   forward: number;
-  /** -1 turn right … 1 turn left (positive yaw is counter-clockwise from above). */
+  /** -1 turn right … 1 turn left. */
   turn: number;
 }
 
@@ -10,17 +10,21 @@ const BACKWARD = new Set(['ArrowDown', 'KeyS']);
 const LEFT = new Set(['ArrowLeft', 'KeyA']);
 const RIGHT = new Set(['ArrowRight', 'KeyD']);
 
-/** Keyboard state tracker using physical key codes (layout independent). */
+export const NO_MOVE_INTENT: MoveIntent = Object.freeze({ forward: 0, turn: 0 });
+
 export class KeyboardInput {
   private readonly pressed = new Set<string>();
-  private readonly onDown = (e: KeyboardEvent): void => {
-    if (!this.handles(e.code)) return;
-    e.preventDefault();
-    this.pressed.add(e.code);
+
+  private readonly onDown = (event: KeyboardEvent): void => {
+    if (!this.handles(event.code)) return;
+    event.preventDefault();
+    this.pressed.add(event.code);
   };
-  private readonly onUp = (e: KeyboardEvent): void => {
-    this.pressed.delete(e.code);
+
+  private readonly onUp = (event: KeyboardEvent): void => {
+    this.pressed.delete(event.code);
   };
+
   private readonly onBlur = (): void => {
     this.pressed.clear();
   };
@@ -32,7 +36,13 @@ export class KeyboardInput {
   }
 
   intent(): MoveIntent {
-    const any = (keys: Set<string>): boolean => [...keys].some((k) => this.pressed.has(k));
+    const any = (keys: ReadonlySet<string>): boolean => {
+      for (const key of keys) {
+        if (this.pressed.has(key)) return true;
+      }
+      return false;
+    };
+
     return {
       forward: (any(FORWARD) ? 1 : 0) - (any(BACKWARD) ? 1 : 0),
       turn: (any(LEFT) ? 1 : 0) - (any(RIGHT) ? 1 : 0),

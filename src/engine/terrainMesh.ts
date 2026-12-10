@@ -1,15 +1,7 @@
-import {
-  BufferAttribute,
-  BufferGeometry,
-  Color,
-  Group,
-  Mesh,
-  MeshLambertMaterial,
-} from 'three';
-import type { VoxelTerrain } from './terrain';
-import { hash2 } from './random';
+import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshLambertMaterial } from 'three';
+import type { VoxelTerrain } from './voxelTerrain.ts';
+import { hash2 } from './random.ts';
 
-/** Mars-like palette (sRGB hex), converted to linear by `Color`. */
 const PALETTE = {
   low: new Color(0x7a3520),
   mid: new Color(0xb5552f),
@@ -43,8 +35,7 @@ class ChunkBuilder {
     geometry.setAttribute('position', new BufferAttribute(new Float32Array(this.positions), 3));
     geometry.setAttribute('normal', new BufferAttribute(new Float32Array(this.normals), 3));
     geometry.setAttribute('color', new BufferAttribute(new Float32Array(this.colors), 3));
-    const index =
-      this.vertexCount > 65535 ? new Uint32Array(this.indices) : new Uint16Array(this.indices);
+    const index = this.vertexCount > 65535 ? new Uint32Array(this.indices) : new Uint16Array(this.indices);
     geometry.setIndex(new BufferAttribute(index, 1));
     geometry.computeBoundingBox();
     geometry.computeBoundingSphere();
@@ -66,11 +57,6 @@ function sideColor(terrain: VoxelTerrain, i: number, j: number, level: number, o
   return out.multiplyScalar(0.9 + hash2(i * 7 + level, j, terrain.seed + 17) * 0.2);
 }
 
-/**
- * Builds merged voxel geometry per chunk with hidden-face culling: only the
- * top face of each column and the side faces exposed above a lower neighbour
- * are emitted. Bottom faces are never visible and are skipped.
- */
 export function buildTerrainMeshes(terrain: VoxelTerrain, chunkSize = 32): Group {
   const group = new Group();
   group.name = 'voxel-terrain';

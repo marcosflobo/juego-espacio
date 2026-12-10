@@ -1,21 +1,11 @@
-import {
-  Color,
-  IcosahedronGeometry,
-  InstancedMesh,
-  MeshLambertMaterial,
-  Object3D,
-  StaticDrawUsage,
-} from 'three';
-import type { VoxelTerrain } from './terrain';
-import { createRng } from './random';
+import { Color, IcosahedronGeometry, InstancedMesh, MeshLambertMaterial, Object3D, StaticDrawUsage } from 'three';
+import type { VoxelTerrain } from './voxelTerrain.ts';
+import { createRng } from './random.ts';
 
 export interface RockInfo {
-  /** Footprint centre in world space. */
   x: number;
   z: number;
-  /** Half-size of the blocked square footprint (m). */
   halfSize: number;
-  /** Top of the ground the rock stands on (m). */
   baseY: number;
 }
 
@@ -27,14 +17,9 @@ export interface RockField {
 export interface RockOptions {
   count: number;
   seed: number;
-  /** Keep this radius (m) around each point free of rocks. */
   keepClear: ReadonlyArray<{ x: number; z: number; radius: number }>;
 }
 
-/**
- * Scatters rocks on flat footprints (1x1 or 2x2 columns), marks those columns
- * as solid in the terrain and draws every rock with a single InstancedMesh.
- */
 export function createRockField(terrain: VoxelTerrain, options: RockOptions): RockField {
   const rng = createRng(options.seed);
   const rocks: RockInfo[] = [];
@@ -51,7 +36,7 @@ export function createRockField(terrain: VoxelTerrain, options: RockOptions): Ro
       for (let di = -1; di <= n && ok; di++) {
         if (terrain.isSolidCell(i0 + di, j0 + dj)) ok = false;
         const inside = di >= 0 && dj >= 0 && di < n && dj < n;
-        if (inside && terrain.levelAt(i0 + di, j0 + dj) !== level) ok = false;
+        if (inside && terrain.levelAt(i0 + di, j0 + dj) != level) ok = false;
       }
     }
     if (!ok) continue;
