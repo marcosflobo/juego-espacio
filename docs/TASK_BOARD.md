@@ -72,7 +72,7 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 |---|---|---|---|
 | F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — HECHA (6 pieles, 6 trajes; ≤554 tris; en el manifiesto) | character-artist | PIPELINE |
 | F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
-| F5-01 | Plataforma atmosférica común para gigantes — HECHA; Júpiter y Saturno registrados (framing 5/5) | environment-artist | F3-02 |
+| F5-01 | Plataforma atmosférica común para gigantes — HECHA; Júpiter, Saturno, Urano y Neptuno registrados (framing 5/5 cada uno) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra (Mercurio, Venus y Tierra HECHOS y registrados; framing 5/5 cada uno) | environment-artist ×3 | F3-02 |
 | F6-01 | Contenido de los 7 planetas restantes + revisión — HECHA: 8/8 planetas, 40 NPC, 40 preguntas aprobadas por revisión independiente | science-author ×N → science-reviewer | esquema |
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
@@ -84,3 +84,5 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | D-019 | Medio | Encuadre de conversación en plataformas: cumple las métricas pero elige vistas casi cenitales (solo cubierta, sin cielo/anillos; avatar bajo la ventana de preguntas). Añadir criterio estético: inclinación máxima de cámara y horizonte/cielo visible | game-engineer | Abierto |
 | D-020 | Bajo | Propuestas de parámetros para `_giant-platform`: `moons`, opacidad por banda de anillos, inclinación de cámara | environment-artist | Abierto |
 | D-021 | Medio | Encuadre en Venus `venus-npc-04` a 1920×1080 (Chromium): `lineOfSightClear:false`, solape 0,24 en 2 de 3 ejecuciones | game-engineer | EN CURSO (con D-019) |
+| D-022 | Bajo | `tests/unit/scenes/mercury-scene.test.ts`: la primera carga tarda ~5 s y agota el tiempo bajo carga | qa-engineer | Abierto |
+| D-023 | Bajo | `_giant-platform`: desactivar `raycast` de los decorativos en la propia fábrica, exportar `bowlMaterial`, parámetros `moons`, `storm.height` y vetas blancas (sustituye a D-020) | environment-artist | Abierto |
