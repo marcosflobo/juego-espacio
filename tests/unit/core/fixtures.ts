@@ -1,0 +1,92 @@
+import type { DialogueFile, PlanetContentFile } from '../../../src/contracts/content.ts';
+
+export const dialogueFixture: DialogueFile = {
+  correct: [{ es: 'correct-1' }, { es: 'correct-2' }],
+  incorrect: [{ es: 'incorrect-1' }, { es: 'incorrect-2' }],
+  alreadySolved: { es: 'already-solved' },
+  greetingTemplate: { es: 'Hola, soy {name}, y tengo una pregunta para ti.' },
+};
+
+export const marsFixture: PlanetContentFile = {
+  status: 'draft',
+  planet: {
+    id: 'mars',
+    order: 4,
+    name: { es: 'Marte' },
+    classification: 'terrestrial',
+    summary: { es: 'summary' },
+    description: { es: 'description' },
+    physicalFacts: [{ label: { es: 'fact' }, value: { es: 'value' } }],
+    atmosphere: { es: 'atm' },
+    topics: [{ es: 'topic' }],
+    environment: { type: 'surface', sceneModule: 'mars' },
+    audio: { music: 'music-mars', ambience: [] },
+    npcIds: ['mars-npc-01', 'mars-npc-02'],
+  },
+  npcs: [
+    {
+      id: 'mars-npc-01',
+      planetId: 'mars',
+      name: { es: 'Óxido' },
+      description: { es: 'npc 1' },
+      personality: { es: 'friendly' },
+      appearanceVariant: 'robot-red',
+      spawnId: 'npc-1',
+      greeting: { es: 'legacy greeting' },
+      questionId: 'mars-q-01',
+      extraLines: {
+        correct: [{ es: 'npc-correct' }],
+        incorrect: [{ es: 'npc-incorrect' }],
+      },
+    },
+    {
+      id: 'mars-npc-02',
+      planetId: 'mars',
+      name: { es: 'Brisa' },
+      description: { es: 'npc 2' },
+      personality: { es: 'calm' },
+      appearanceVariant: 'robot-blue',
+      spawnId: 'npc-2',
+      greeting: { es: 'legacy greeting 2' },
+      questionId: 'mars-q-02',
+    },
+  ],
+  questions: [
+    {
+      id: 'mars-q-01',
+      planetId: 'mars',
+      npcId: 'mars-npc-01',
+      category: 'geology-composition',
+      difficulty: 1,
+      text: { es: 'question 1' },
+      answers: [
+        { id: 'a', text: { es: 'a1' } },
+        { id: 'b', text: { es: 'b1' } },
+        { id: 'c', text: { es: 'c1' } },
+      ],
+      correctAnswerId: 'b',
+      explanation: { es: 'explanation 1' },
+      sources: [{ title: 'source', publisher: 'pub', url: 'https://example.test', accessed: '2026-01-01' }],
+      verifiedAt: '2026-01-01',
+      review: { status: 'approved' },
+    },
+    {
+      id: 'mars-q-02',
+      planetId: 'mars',
+      npcId: 'mars-npc-02',
+      category: 'physical',
+      difficulty: 2,
+      text: { es: 'question 2' },
+      answers: [
+        { id: 'a', text: { es: 'a2' } },
+        { id: 'b', text: { es: 'b2' } },
+        { id: 'c', text: { es: 'c2' } },
+      ],
+      correctAnswerId: 'a',
+      explanation: { es: 'explanation 2' },
+      sources: [{ title: 'source', publisher: 'pub', url: 'https://example.test', accessed: '2026-01-01' }],
+      verifiedAt: '2026-01-01',
+      review: { status: 'approved' },
+    },
+  ],
+};
