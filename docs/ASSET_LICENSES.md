@@ -14,6 +14,7 @@ Todo recurso incluido en el juego (modelo, textura, sonido, música, tipografía
 | Bucle ambiental de prueba | `public/assets/audio/test/ambient-test.ogg` | Música | Generado por `tools/audio/gen_ambient.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Síntesis original, sin muestras externas |
 | Efecto `ui-confirm` | `public/assets/audio/test/ui-confirm.ogg` | Efecto | Generado por `tools/audio/gen_sfx.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Ídem |
 | Música de Marte | `public/assets/audio/mars/music.ogg` | Música | Síntesis original de `tools/audio/music.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Sin muestras externas |
+| Música de Mercurio, Venus, Tierra, Júpiter, Saturno, Urano y Neptuno | `public/assets/audio/<planeta>/music.ogg` | Música | Síntesis original de `tools/audio/music.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Sin muestras externas; un bucle por planeta |
 | Efectos de juego (`ui-confirm`, `ui-back`, `answer-correct`, `answer-wrong`, `npc-greet`, `game-end`) | `public/assets/audio/sfx/*.ogg` | Efectos | Síntesis original de `tools/audio/gen_sfx.py` | audio-designer | MIT (proyecto) | 2026-12-10 | Sin muestras externas |
 
 ## Dependencias de software incluidas en el bundle

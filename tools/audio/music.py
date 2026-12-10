@@ -13,6 +13,9 @@ class TrackSpec:
     timbre_mix: tuple[tuple[str, float], ...]
     density: float
     seed: int
+    register: int = 0  # semitone transposition for the full voicing
+    lead_pattern: str = "random"
+    seam_fade_seconds: float = 0.03
     bars: int = 16
     beats_per_bar: int = 4
     @property
@@ -21,14 +24,15 @@ class TrackSpec:
 
 # Eight distinct identities rendered by the same data-driven synthesizer.
 TRACKS: dict[str, TrackSpec] = {
-    "mercury": TrackSpec("mercury", 80, (0,2,4,7,9), 48, (("glass",.65),("sine",.35)), .20, 1101),
-    "venus": TrackSpec("venus", 68, (0,3,5,7,10), 43, (("reed",.62),("sine",.38)), .16, 1102),
-    "earth": TrackSpec("earth", 80, (0,2,4,7,9), 50, (("plucked",.55),("glass",.45)), .34, 1103),
+    # Distinct tempo, scale, register, timbre and event density per planetary identity.
+    "mercury": TrackSpec("mercury", 80, (0,2,4,7,9), 64, (("glass",.72),("sine",.28)), .16, 1101, register=12),
+    "venus": TrackSpec("venus", 60, (0,1,3,5,7,8,10), 43, (("reed",.70),("sine",.30)), .26, 1102, register=-5),
+    "earth": TrackSpec("earth", 72, (0,2,4,7,9), 53, (("plucked",.60),("sine",.40)), .34, 1103),
     "mars": TrackSpec("mars", 75, (0,2,3,7,9), 45, (("glass",.68),("sine",.32)), .13, 1104),
-    "jupiter": TrackSpec("jupiter", 72, (0,2,4,7,9), 41, (("reed",.48),("glass",.52)), .30, 1105),
-    "saturn": TrackSpec("saturn", 80, (0,2,5,7,9), 46, (("glass",.72),("plucked",.28)), .22, 1106),
-    "uranus": TrackSpec("uranus", 66, (0,1,5,7,8), 44, (("sine",.58),("glass",.42)), .14, 1107),
-    "neptune": TrackSpec("neptune", 60, (0,2,5,7,10), 40, (("sine",.52),("reed",.48)), .18, 1108),
+    "jupiter": TrackSpec("jupiter", 60, (0,2,3,5,7,8,10), 41, (("reed",.58),("sine",.42)), .24, 1105, register=-2),
+    "saturn": TrackSpec("saturn", 80, (0,2,4,7,9), 55, (("glass",.72),("plucked",.28)), .38, 1106, register=12, lead_pattern="arpeggio"),
+    "uranus": TrackSpec("uranus", 68, (0,1,4,6,7,10), 48, (("sine",.62),("glass",.38)), .18, 1107, register=5, lead_pattern="tilted"),
+    "neptune": TrackSpec("neptune", 64, (0,3,5,7,10), 39, (("sine",.56),("reed",.44)), .12, 1108, register=-2, seam_fade_seconds=0.08),
 }
 
 def midi_hz(note: float) -> float:
@@ -68,7 +72,7 @@ def render_track(spec: TrackSpec) -> np.ndarray:
     beat_frames = round(SAMPLE_RATE*60/spec.tempo); t = np.arange(frames)/SAMPLE_RATE
     mix = np.zeros((frames,2), dtype=np.float64)
     # Musical sub-root: no environmental or recorded planetary sound.
-    base_hz = round(midi_hz(spec.root-12)*loop_s)/loop_s
+    base_hz = round(midi_hz(spec.root+spec.register-12)*loop_s)/loop_s
     mix += _pan(.075*(np.sin(2*np.pi*base_hz*t)+.12*np.sin(4*np.pi*base_hz*t)), 0)
     chord_degrees = (0,3,4,1); chord_bars = max(1,spec.bars//4); weights = dict(spec.timbre_mix)
     for chord_index, degree in enumerate(chord_degrees):
@@ -78,14 +82,20 @@ def render_track(spec: TrackSpec) -> np.ndarray:
         env = np.minimum(1,local_t/2.2)*np.clip((duration/SAMPLE_RATE+.7-local_t)/.7,0,1)
         env = env*env*(3-2*env); chord = np.zeros(n)
         for interval in (degree,degree+2,degree+4):
-            note = spec.root+spec.mode[interval%len(spec.mode)]+12*(interval//len(spec.mode))
+            note = spec.root+spec.register+spec.mode[interval%len(spec.mode)]+12*(interval//len(spec.mode))
             for timbre,weight in weights.items(): chord += weight*_partials(local_t,midi_hz(note),timbre)/3
         _mix_wrapped(mix,start_frame,_pan(chord*env*.115,-.22 if chord_index%2 else .22))
     subdivisions = spec.bars*spec.beats_per_bar*2
     for step in range(subdivisions):
         if rng.random()>spec.density: continue
-        start = step*beat_frames//2; note_index = int(rng.integers(0,len(spec.mode)))
-        note = spec.root+12+spec.mode[note_index]
+        start = step*beat_frames//2
+        if spec.lead_pattern == "arpeggio":
+            note_index = (0,2,4,2)[(step//2)%4] % len(spec.mode)
+        else:
+            note_index = int(rng.integers(0,len(spec.mode)))
+        if spec.lead_pattern == "tilted" and step%2:
+            start += beat_frames//4
+        note = spec.root+spec.register+12+spec.mode[note_index]
         if rng.random()<.22: note += 12
         duration = .85 if rng.random()<.7 else 1.25; n = int(duration*SAMPLE_RATE)
         local_t = np.arange(n)/SAMPLE_RATE; env = np.minimum(1,local_t/.012)*np.exp(-local_t/(duration*.42))
@@ -96,7 +106,7 @@ def render_track(spec: TrackSpec) -> np.ndarray:
     mix += .34*_circular_reverb(mix.copy(),spec.seed)
     mix -= mix.mean(axis=0)
     # Tiny symmetric edge taper keeps codec ringing below the loop-seam threshold.
-    fade_frames = int(.03*SAMPLE_RATE)
+    fade_frames = int(spec.seam_fade_seconds*SAMPLE_RATE)
     fade = np.sin(np.linspace(0,np.pi/2,fade_frames))
     mix[:fade_frames] *= fade[:,None]
     mix[-fade_frames:] *= fade[::-1,None]

@@ -25,7 +25,7 @@ import numpy as np
 
 from audiolib import OUT_DIR, REPO_ROOT, read_meta
 
-NAMES = ("music-mars", "sfx-ui-confirm", "sfx-ui-back", "sfx-answer-correct", "sfx-answer-wrong", "sfx-npc-greet", "sfx-game-end")
+NAMES = ("music-mercury", "music-venus", "music-earth", "music-mars", "music-jupiter", "music-saturn", "music-uranus", "music-neptune", "sfx-ui-confirm", "sfx-ui-back", "sfx-answer-correct", "sfx-answer-wrong", "sfx-npc-greet", "sfx-game-end")
 TARGETS_LUFS = {"music": -18.0, "sfx": -16.0}
 LUFS_TOLERANCE = 0.5
 TRUE_PEAK_MAX = -1.0

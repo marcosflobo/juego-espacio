@@ -20,13 +20,13 @@ Pasos (también ejecutables por separado desde `tools/audio/`):
 
 | Script | Función |
 |---|---|
-| `music.py` | Ocho especificaciones por planeta (tempo, modo, raíz, timbre, densidad y semilla) consumen un renderizador compartido; el build actual produce Marte (16 compases a 75 BPM = 51,2 s). |
+| `music.py` | Ocho identidades planetarias usan especificaciones independientes (tempo, modo, raíz, registro, mezcla tímbrica, densidad, patrón y semilla) en un renderizador compartido. |
 | `gen_sfx.py` | Seis efectos tonales sintetizados a partir de eventos parametrizados; conserva la función de test `render(seed)`. |
 | `master.py` | Pasada 1: `loudnorm` mide LUFS y pico real. Pasada 2: ganancia lineal estática (equivale a `loudnorm linear=true`, sin modo dinámico ni remuestreo a 192 kHz que romperían el bucle). Objetivos: música −18 LUFS, efectos −16 LUFS, pico real ≤ −1,5 dBTP antes de codificar. Codifica con `oggenc -q 4` y número de serie fijo. |
 | `analyze.py` | Informe: duración, frecuencia, canales, LUFS integrado y pico real (`ebur128`), longitud decodificada (oggdec y ffmpeg) y costura del bucle. Sale con código 1 si algo falla. |
 | `build.py` | Ejecuta todo, imprime los SHA-256 de los WAV y el análisis. `--keep` no borra `out/`. |
 
-Salidas de producción: `public/assets/audio/mars/music.ogg`, seis archivos en `public/assets/audio/sfx/` y `public/assets/audio/cues.json`. El build no modifica `public/assets/audio/test/`.
+Salidas de producción: `public/assets/audio/<planeta>/music.ogg` para los ocho planetas y seis archivos en `public/assets/audio/sfx/`; los cues de producción están en `public/assets/audio/cues.json`. El build no modifica `public/assets/audio/test/`.
 Intermedios (WAV 24 bit, metadatos `.json`, `report.json`) en `tools/audio/out/` (ignorado por Git).
 
 ## Criterios del análisis

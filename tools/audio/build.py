@@ -30,7 +30,7 @@ def main() -> int:
         shutil.rmtree(OUT_DIR)
 
     print("== generate")
-    names = [music.build_track("mars"), *gen_sfx.build_all()]
+    names = [*(music.build_track(planet) for planet in music.TRACKS), *gen_sfx.build_all()]
 
     print("== master + encode")
     for name in names:

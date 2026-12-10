@@ -146,6 +146,48 @@
       "src": "assets/audio/sfx/game-end.ogg",
       "channel": "sfx",
       "loop": false
+    },
+    {
+      "id": "music-mercury",
+      "src": "assets/audio/mercury/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "music-venus",
+      "src": "assets/audio/venus/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "music-earth",
+      "src": "assets/audio/earth/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "music-jupiter",
+      "src": "assets/audio/jupiter/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "music-saturn",
+      "src": "assets/audio/saturn/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "music-uranus",
+      "src": "assets/audio/uranus/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "music-neptune",
+      "src": "assets/audio/neptune/music.ogg",
+      "channel": "music",
+      "loop": true
     }
   ]
 }
