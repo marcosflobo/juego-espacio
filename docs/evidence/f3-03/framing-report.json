@@ -1,0 +1,250 @@
+{
+  "issues": [],
+  "reports": {
+    "mars-npc-01": {
+      "npcId": "mars-npc-01",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "npcHead": {
+        "x": 966.2698765915447,
+        "y": 492.97040833000517,
+        "visible": true
+      },
+      "npcBodyCenter": {
+        "x": 966.0253365419178,
+        "y": 602.0488846974736,
+        "visible": true
+      },
+      "avatarCenter": {
+        "x": 1193.7002152564974,
+        "y": 741.2667864112367,
+        "visible": true
+      },
+      "npcBodyBox": {
+        "left": 882.1415373867122,
+        "top": 498.64355145785316,
+        "right": 1051.0399297296744,
+        "bottom": 717.0235549146054,
+        "width": 168.8983923429622,
+        "height": 218.3800034567522,
+        "area": 36884.03150369598
+      },
+      "avatarBox": {
+        "left": 1029.6636112593253,
+        "top": 491.4711791627421,
+        "right": 1382.9794617789726,
+        "bottom": 1035.8098990813317,
+        "width": 353.31585051964726,
+        "height": 544.3387199185895,
+        "area": 192323.49779881252
+      },
+      "overlapArea": 4668.16050144748,
+      "overlapRatio": 0.1265631849647375,
+      "cameraGroundClearance": 2.7690333415670274,
+      "cameraAboveGround": true,
+      "lineOfSightClear": true,
+      "npcInUpper60": true,
+      "npcOnScreen": true,
+      "avatarOnScreen": true,
+      "passes": true
+    },
+    "mars-npc-02": {
+      "npcId": "mars-npc-02",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "npcHead": {
+        "x": 1003.4950201352744,
+        "y": 525.3003842989868,
+        "visible": true
+      },
+      "npcBodyCenter": {
+        "x": 1001.4563637480758,
+        "y": 639.3489391276269,
+        "visible": true
+      },
+      "avatarCenter": {
+        "x": 1292.7411908882693,
+        "y": 835.8863579234602,
+        "visible": true
+      },
+      "npcBodyBox": {
+        "left": 933.1640825301484,
+        "top": 533.5982655586872,
+        "right": 1075.4136928995176,
+        "bottom": 749.3261572519667,
+        "width": 142.24961036936918,
+        "height": 215.7278916932795,
+        "area": 30687.208539174484
+      },
+      "avatarBox": {
+        "left": 1113.5886153163733,
+        "top": 562.5639642387497,
+        "right": 1530.339918602953,
+        "bottom": 1132.2757134188546,
+        "width": 416.75130328657974,
+        "height": 569.7117491801049,
+        "area": 237428.11396848573
+      },
+      "overlapArea": 0,
+      "overlapRatio": 0,
+      "cameraGroundClearance": 2.9962777107336525,
+      "cameraAboveGround": true,
+      "lineOfSightClear": true,
+      "npcInUpper60": true,
+      "npcOnScreen": true,
+      "avatarOnScreen": true,
+      "passes": true
+    },
+    "mars-npc-03": {
+      "npcId": "mars-npc-03",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "npcHead": {
+        "x": 1001.8714126178523,
+        "y": 532.1028417509904,
+        "visible": true
+      },
+      "npcBodyCenter": {
+        "x": 999.9057428719102,
+        "y": 646.3480319482911,
+        "visible": true
+      },
+      "avatarCenter": {
+        "x": 1296.391008277758,
+        "y": 854.2266705260603,
+        "visible": true
+      },
+      "npcBodyBox": {
+        "left": 911.9449747647374,
+        "top": 526.8066562093769,
+        "right": 1084.4109440827058,
+        "bottom": 778.5521428645378,
+        "width": 172.46596931796842,
+        "height": 251.7454866551609,
+        "area": 43417.529377406005
+      },
+      "avatarBox": {
+        "left": 1099.9181202351613,
+        "top": 551.8409466164758,
+        "right": 1535.1452326340504,
+        "bottom": 1225.0235964167498,
+        "width": 435.2271123988892,
+        "height": 673.182649800274,
+        "area": 292987.3407896059
+      },
+      "overlapArea": 0,
+      "overlapRatio": 0,
+      "cameraGroundClearance": 2.9963027357769008,
+      "cameraAboveGround": true,
+      "lineOfSightClear": true,
+      "npcInUpper60": true,
+      "npcOnScreen": true,
+      "avatarOnScreen": true,
+      "passes": true
+    },
+    "mars-npc-04": {
+      "npcId": "mars-npc-04",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "npcHead": {
+        "x": 1470.9289228717644,
+        "y": 509.0931944339485,
+        "visible": true
+      },
+      "npcBodyCenter": {
+        "x": 1441.4980177718912,
+        "y": 601.9951148502771,
+        "visible": true
+      },
+      "avatarCenter": {
+        "x": 1883.9586490184317,
+        "y": 792.0554973295344,
+        "visible": true
+      },
+      "npcBodyBox": {
+        "left": 1353.7183627131687,
+        "top": 508.87937264822136,
+        "right": 1545.6548512323075,
+        "bottom": 694.4190143158814,
+        "width": 191.93648851913872,
+        "height": 185.53964166766008,
+        "area": 35611.82730278995
+      },
+      "avatarBox": {
+        "left": 1634.2593384354166,
+        "top": 573.5079201378019,
+        "right": 2262.211270117084,
+        "bottom": 1010.5844047004014,
+        "width": 627.9519316816675,
+        "height": 437.0764845625995,
+        "area": 274463.0227737169
+      },
+      "overlapArea": 0,
+      "overlapRatio": 0,
+      "cameraGroundClearance": 2.451510804923563,
+      "cameraAboveGround": true,
+      "lineOfSightClear": true,
+      "npcInUpper60": true,
+      "npcOnScreen": true,
+      "avatarOnScreen": true,
+      "passes": true
+    },
+    "mars-npc-05": {
+      "npcId": "mars-npc-05",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "npcHead": {
+        "x": 954.190927474231,
+        "y": 558.8857850678113,
+        "visible": true
+      },
+      "npcBodyCenter": {
+        "x": 954.5728104472906,
+        "y": 639.3465908601219,
+        "visible": true
+      },
+      "avatarCenter": {
+        "x": 1172.5638397004566,
+        "y": 743.4198609866725,
+        "visible": true
+      },
+      "npcBodyBox": {
+        "left": 889.555515679201,
+        "top": 544.7213814393172,
+        "right": 1020.3742342348611,
+        "bottom": 733.4742869359634,
+        "width": 130.8187185556601,
+        "height": 188.75290549664624,
+        "area": 24692.41322072887
+      },
+      "avatarBox": {
+        "left": 1035.7434678498462,
+        "top": 514.3812864415682,
+        "right": 1356.392481442128,
+        "bottom": 954.9756060130038,
+        "width": 320.6490135922818,
+        "height": 440.59431957143556,
+        "area": 141276.13396494338
+      },
+      "overlapArea": 0,
+      "overlapRatio": 0,
+      "cameraGroundClearance": 2.8346640672529393,
+      "cameraAboveGround": true,
+      "lineOfSightClear": true,
+      "npcInUpper60": true,
+      "npcOnScreen": true,
+      "avatarOnScreen": true,
+      "passes": true
+    }
+  }
+}

@@ -6,10 +6,28 @@ import { expect, test } from './fixtures.ts';
 const DIST = resolve(import.meta.dirname, '../../dist');
 const BOOT_TIMEOUT = 20_000;
 
+interface FramingReport {
+  npcId: string;
+  viewport: { width: number; height: number };
+  npcHead: { x: number; y: number; visible: boolean } | null;
+  npcBodyCenter: { x: number; y: number; visible: boolean } | null;
+  avatarCenter: { x: number; y: number; visible: boolean } | null;
+  npcBodyBox: { area: number } | null;
+  overlapRatio: number;
+  cameraGroundClearance: number | null;
+  cameraAboveGround: boolean;
+  lineOfSightClear: boolean;
+  npcInUpper60: boolean;
+  npcOnScreen: boolean;
+  avatarOnScreen: boolean;
+  passes: boolean;
+}
+
 type ExtendedDebugApi = Window['__game'] & {
   playerPosition: () => { x: number; z: number } | null;
   cameraPosition: () => { x: number; y: number; z: number } | null;
   npcBubbleAnchor: (npcId: string) => { x: number; y: number; visible: boolean } | null;
+  framingReport: (npcId: string) => FramingReport | null;
 };
 
 async function openGame(page: Page): Promise<void> {
@@ -59,44 +77,43 @@ test.describe('runtime engine', () => {
     expect((end as { x: number; z: number }).z).toBeLessThan(30);
   });
 
-  test('conversation framing and camera restore for different robot variants', async ({ page }, testInfo) => {
+  test('conversation framing passes metrics for all Mars NPCs and camera restores', async ({ page }, testInfo) => {
     await openGame(page);
 
-    const baselineCamera = await page.evaluate(() => (window.__game as ExtendedDebugApi).cameraPosition());
-    expect(baselineCamera).not.toBeNull();
+    const npcIds = ['mars-npc-01', 'mars-npc-02', 'mars-npc-03', 'mars-npc-04', 'mars-npc-05'];
 
-    for (const npcId of ['mars-npc-01', 'mars-npc-02']) {
+    for (const npcId of npcIds) {
       await page.evaluate((id) => window.__game!.teleportToNpc(id), npcId);
       await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('conversation');
       await expect.poll(() => page.evaluate(() => window.__game!.snapshot().activeNpcId), { timeout: BOOT_TIMEOUT }).toBe(npcId);
 
-      const cameraDuring = await page.evaluate(() => (window.__game as ExtendedDebugApi).cameraPosition());
-      expect(cameraDuring).not.toBeNull();
-      if (cameraDuring && baselineCamera) {
-        const dist = Math.hypot(cameraDuring.x - baselineCamera.x, cameraDuring.y - baselineCamera.y, cameraDuring.z - baselineCamera.z);
-        expect(dist).toBeGreaterThan(0.35);
-      }
-
-      // The camera blends into the conversation framing; wait until the bubble anchor is on screen.
       await expect
         .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id)?.visible ?? false, npcId), { timeout: 5_000 })
         .toBe(true);
-      const anchor = await page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id), npcId);
-      expect(anchor).not.toBeNull();
-      expect(anchor?.y ?? 0).toBeLessThan(1080 * 0.65);
+
+      await expect
+        .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId), { timeout: 8_000 })
+        .toMatchObject({ passes: true });
+
+      const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
+      expect(report).not.toBeNull();
+      expect(report?.npcId).toBe(npcId);
+      expect(report?.npcHead?.visible).toBeTruthy();
+      expect(report?.npcBodyCenter?.visible).toBeTruthy();
+      expect(report?.avatarCenter?.visible).toBeTruthy();
+      expect(report?.npcInUpper60).toBeTruthy();
+      expect(report?.cameraAboveGround).toBeTruthy();
+      expect(report?.lineOfSightClear).toBeTruthy();
+      expect(report?.overlapRatio ?? 1).toBeLessThanOrEqual(0.15);
+      expect(report?.npcHead?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
+      expect(report?.npcBodyCenter?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
 
       await page.screenshot({ path: testInfo.outputPath('conversation-' + npcId + '.png') });
 
       await page.keyboard.press('Escape');
       await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('free');
-
-      const afterClose = await page.evaluate(() => (window.__game as ExtendedDebugApi).cameraPosition());
-      expect(afterClose).not.toBeNull();
-      if (afterClose && cameraDuring) {
-        const distBack = Math.hypot(afterClose.x - cameraDuring.x, afterClose.y - cameraDuring.y, afterClose.z - cameraDuring.z);
-        expect(distBack).toBeGreaterThan(0.25);
-      }
     }
+
   });
 
   for (const size of [

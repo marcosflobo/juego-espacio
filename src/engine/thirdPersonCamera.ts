@@ -1,6 +1,6 @@
 import type { PerspectiveCamera } from 'three';
 import type { CollisionProvider } from '../contracts/planet-scene.ts';
-import { clamp, CriticallyDamped } from './math.ts';
+import { CriticallyDamped } from './math.ts';
 
 export interface CameraTuning {
   distance: number;
@@ -9,6 +9,11 @@ export interface CameraTuning {
   yawSmoothTime: number;
   positionSmoothTime: number;
   groundClearance: number;
+}
+
+export interface CameraPose {
+  camera: { x: number; y: number; z: number };
+  look: { x: number; y: number; z: number };
 }
 
 export const DEFAULT_CAMERA_TUNING: CameraTuning = {
@@ -37,12 +42,6 @@ export interface FollowTarget {
   yaw: number;
 }
 
-export interface ConversationTarget {
-  x: number;
-  y: number;
-  z: number;
-}
-
 export class ThirdPersonCamera {
   private readonly yaw = new CriticallyDamped(0);
   private readonly px = new CriticallyDamped(0);
@@ -51,7 +50,7 @@ export class ThirdPersonCamera {
   private readonly lookX = new CriticallyDamped(0);
   private readonly lookY = new CriticallyDamped(0);
   private readonly lookZ = new CriticallyDamped(0);
-  private conversationTarget: ConversationTarget | null = null;
+  private framingPose: CameraPose | null = null;
 
   constructor(
     readonly camera: PerspectiveCamera,
@@ -59,15 +58,13 @@ export class ThirdPersonCamera {
     readonly tuning: CameraTuning = DEFAULT_CAMERA_TUNING,
   ) {}
 
-  setConversationTarget(target: ConversationTarget | null): void {
-    this.conversationTarget = target ? { x: target.x, y: target.y, z: target.z } : null;
+  setFramingPose(pose: CameraPose | null): void {
+    this.framingPose = pose ? { camera: { ...pose.camera }, look: { ...pose.look } } : null;
   }
 
   snap(target: FollowTarget): void {
     this.yaw.snap(target.yaw);
-    const desired = this.conversationTarget
-      ? this.desiredConversation(target, this.conversationTarget)
-      : this.desiredFollow(target, target.yaw);
+    const desired = this.framingPose ?? this.desiredFollow(target, target.yaw);
     this.px.snap(desired.camera.x);
     this.py.snap(desired.camera.y);
     this.pz.snap(desired.camera.z);
@@ -79,9 +76,7 @@ export class ThirdPersonCamera {
 
   update(dt: number, target: FollowTarget): void {
     const t = this.tuning;
-    const desired = this.conversationTarget
-      ? this.desiredConversation(target, this.conversationTarget)
-      : this.desiredFollow(target, this.yaw.updateAngle(target.yaw, t.yawSmoothTime, dt));
+    const desired = this.framingPose ?? this.desiredFollow(target, this.yaw.updateAngle(target.yaw, t.yawSmoothTime, dt));
     this.px.update(desired.camera.x, t.positionSmoothTime, dt);
     this.py.update(desired.camera.y, t.positionSmoothTime, dt);
     this.pz.update(desired.camera.z, t.positionSmoothTime, dt);
@@ -93,64 +88,23 @@ export class ThirdPersonCamera {
 
   private sampleGround(x: number, z: number): number {
     let max = -Infinity;
-    for (const pair of GROUND_SAMPLE_OFFSETS) {
-      const h = this.collision.groundHeight(x + pair[0], z + pair[1]);
+    for (const [ox, oz] of GROUND_SAMPLE_OFFSETS) {
+      const h = this.collision.groundHeight(x + ox, z + oz);
       if (h != null && h > max) max = h;
     }
     return max == -Infinity ? 0 : max;
   }
 
-  private desiredFollow(target: FollowTarget, yaw: number): { camera: ConversationTarget; look: ConversationTarget } {
+  private desiredFollow(target: FollowTarget, yaw: number): CameraPose {
     const t = this.tuning;
     const x = target.x - Math.sin(yaw) * t.distance;
     const z = target.z - Math.cos(yaw) * t.distance;
     const look = { x: target.x, y: target.y + t.lookHeight, z: target.z };
     const y = this.enforceGroundAndSight(x, z, Math.max(target.y + t.height, this.sampleGround(x, z) + t.groundClearance), look);
-
-    return {
-      camera: { x, y, z },
-      look,
-    };
+    return { camera: { x, y, z }, look };
   }
 
-  private desiredConversation(player: FollowTarget, npc: ConversationTarget): { camera: ConversationTarget; look: ConversationTarget } {
-    const dx = npc.x - player.x;
-    const dz = npc.z - player.z;
-    const dist = Math.hypot(dx, dz);
-    const inv = dist > 1e-4 ? 1 / dist : 0;
-    const dirX = dist > 1e-4 ? dx * inv : Math.sin(player.yaw);
-    const dirZ = dist > 1e-4 ? dz * inv : Math.cos(player.yaw);
-    const sideX = dirZ;
-    const sideZ = -dirX;
-
-    const focus = {
-      x: player.x + dx * 0.62,
-      y: Math.max(player.y + this.tuning.lookHeight, npc.y + 1.05) + 0.25,
-      z: player.z + dz * 0.62,
-    };
-    const cameraDistance = clamp(2.8 + dist * 0.6, 3.2, 5.2);
-    const camera = {
-      x: focus.x - dirX * cameraDistance + sideX * 1.1,
-      y: focus.y + 0.65,
-      z: focus.z - dirZ * cameraDistance + sideZ * 1.1,
-    };
-
-    camera.y = this.enforceGroundAndSight(
-      camera.x,
-      camera.z,
-      Math.max(camera.y, Math.max(player.y, npc.y) + 1.8),
-      focus,
-    );
-
-    return { camera, look: focus };
-  }
-
-  private enforceGroundAndSight(
-    cameraX: number,
-    cameraZ: number,
-    cameraY: number,
-    look: ConversationTarget,
-  ): number {
+  private enforceGroundAndSight(cameraX: number, cameraZ: number, cameraY: number, look: { x: number; y: number; z: number }): number {
     const floor = this.sampleGround(cameraX, cameraZ) + this.tuning.groundClearance;
     let y = Math.max(cameraY, floor);
 
@@ -170,7 +124,7 @@ export class ThirdPersonCamera {
   }
 
   private apply(): void {
-    const floor = this.sampleGround(this.px.value, this.pz.value) + this.camera.near + 0.15;
+    const floor = this.sampleGround(this.px.value, this.pz.value) + this.tuning.groundClearance;
     this.camera.position.set(this.px.value, Math.max(this.py.value, floor), this.pz.value);
     this.camera.lookAt(this.lookX.value, this.lookY.value, this.lookZ.value);
   }
