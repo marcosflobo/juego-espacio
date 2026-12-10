@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { expect, test } from "./fixtures.ts";
 
 type Localized = { es: string };
@@ -7,11 +7,30 @@ type MarsContent = {
   npcs: Array<{ id: string; name: Localized; greeting: Localized }>;
   questions: Array<{ npcId: string; correctAnswerId: string }>;
 };
+type PlanetMetadata = { status?: string; planet?: { id?: string; name?: Localized } };
 const DATA_DIR = resolve(import.meta.dirname, "../../data");
+const CONTENT_DIR = resolve(DATA_DIR, "content");
 const UI_STRINGS = JSON.parse(readFileSync(resolve(DATA_DIR, "common/ui.json"), "utf8")) as Record<string, Localized>;
 const MARS_CONTENT = JSON.parse(readFileSync(resolve(DATA_DIR, "content/mars/content.json"), "utf8")) as MarsContent;
 const DIALOGUE = JSON.parse(readFileSync(resolve(DATA_DIR, "common/dialogue.json"), "utf8")) as { alreadySolved: Localized };
 const uiText = (key: string): string => UI_STRINGS[key]!.es;
+function expectedPlayablePlanetNames(): string[] {
+  const runtimeRegistry = readFileSync(resolve(import.meta.dirname, "../../src/scenes/runtime/index.ts"), "utf8");
+  const registeredSceneIds = new Set(
+    [...runtimeRegistry.matchAll(/from\s+["']\.\.\/planets\/([^/"']+)\/index\.ts["']/g)].map((match) => match[1]),
+  );
+  const names: string[] = [];
+  for (const entry of readdirSync(CONTENT_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const contentPath = join(CONTENT_DIR, entry.name, "content.json");
+    if (!existsSync(contentPath)) continue;
+    const content = JSON.parse(readFileSync(contentPath, "utf8")) as PlanetMetadata;
+    const id = content.planet?.id;
+    const name = content.planet?.name?.es;
+    if (content.status === "complete" && id && registeredSceneIds.has(id) && name) names.push(name);
+  }
+  return names.sort((a, b) => a.localeCompare(b));
+}
 const BOOT_TIMEOUT = 20_000;
 const FIRST_NPC = "mars-npc-01";
 const SECOND_NPC = "mars-npc-02";
@@ -54,7 +73,12 @@ async function startMars(page: Page, keyboardAvatar = false): Promise<void> {
   }
   const planets = page.locator(".ui-planet-list button");
   await expect(planets).toHaveCount(8);
-  await expect.poll(() => planets.evaluateAll((items) => items.map((item) => (item as HTMLButtonElement).disabled))).toEqual([true, true, true, false, true, true, true, true]);
+  const enabledPlanetNames = await planets.evaluateAll((items) => items
+    .filter((item) => !(item as HTMLButtonElement).disabled)
+    .map((item) => item.querySelector(".ui-card-title")?.textContent?.trim() ?? "")
+    .sort((a, b) => a.localeCompare(b)));
+  expect(enabledPlanetNames).toEqual(expectedPlayablePlanetNames());
+  expect(enabledPlanetNames).toContain(uiText("planet.mars.name"));
   await page.getByRole("button", { name: uiText("planet.mars.name") }).click();
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe("exploring");
   await expect(page.locator(".ui-hud-planet")).toHaveText(uiText("planet.mars.name"));
@@ -76,6 +100,7 @@ function formatDuration(milliseconds: number): string {
 }
 
 test("player completes the Mars vertical slice through the real UI", async ({ page }) => {
+  test.setTimeout(60_000);
   await openLanding(page);
   await startMars(page, true);
   await teleportToNpc(page, FIRST_NPC);

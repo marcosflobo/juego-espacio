@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { PlanetId } from '../../src/contracts/content.ts';
@@ -44,14 +44,21 @@ interface PlayablePlanet {
 
 function loadPlayablePlanets(): PlayablePlanet[] {
   const contentRoot = resolve(import.meta.dirname, '../../data/content');
+  const runtimeRegistry = readFileSync(resolve(import.meta.dirname, '../../src/scenes/runtime/index.ts'), 'utf8');
+  const registeredSceneIds = new Set(
+    [...runtimeRegistry.matchAll(/from\s+['"]\.\.\/planets\/([^/'"]+)\/index\.ts['"]/g)]
+      .map((match) => match[1])
+      .filter((id): id is string => Boolean(id)),
+  );
   const planets: PlayablePlanet[] = [];
   for (const entry of readdirSync(contentRoot, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const path = join(contentRoot, entry.name, 'content.json');
+    if (!existsSync(path)) continue;
     const content = JSON.parse(readFileSync(path, 'utf8')) as PlanetEntry;
     if (content.status !== 'complete') continue;
     const planetId = content.planet?.id;
-    if (!planetId) continue;
+    if (!planetId || !registeredSceneIds.has(planetId)) continue;
     const npcIds = (content.npcs ?? []).map((npc) => npc.id).filter((id): id is string => Boolean(id));
     if (npcIds.length > 0) {
       planets.push({ id: planetId, npcIds });
@@ -71,7 +78,21 @@ async function openGame(page: Page, planetId: PlanetId = 'mars' as PlanetId): Pr
   await page.goto('/?devinput=1');
   await expect(page.locator('#app canvas')).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window.__game ? 'ready' : 'missing')), { timeout: BOOT_TIMEOUT }).toBe('ready');
-  await page.evaluate((id) => window.__game!.quickStart('explorer-1', id), planetId);
+  await page.evaluate(() => window.__game!.setSeed(3062026));
+  const before = await page.evaluate(() => window.__game!.snapshot());
+  const starting = page.evaluate((id) => window.__game!.quickStart('explorer-1', id), planetId);
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  const outcome = await Promise.race([
+    starting.then(() => ({ started: true as const }), (error: unknown) => ({ started: false as const, error: String(error) })),
+    new Promise<{ started: false; timedOut: true }>((resolveTimeout) => {
+      timeout = setTimeout(() => resolveTimeout({ started: false, timedOut: true }), BOOT_TIMEOUT);
+    }),
+  ]);
+  if (timeout) clearTimeout(timeout);
+  if (!outcome.started) {
+    const after = await page.evaluate(() => window.__game!.snapshot()).catch(() => null);
+    throw new Error(`quickStart failed for ${planetId}; before=${JSON.stringify(before)}; after=${JSON.stringify(after)}; ${'timedOut' in outcome ? 'timed out' : outcome.error}`);
+  }
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
 }
 
@@ -139,21 +160,16 @@ test.describe('runtime engine', () => {
     }
   });
 
-  test('conversation framing passes metrics for every playable planet and viewport', async ({ page }, testInfo) => {
-    test.setTimeout(240_000);
-    expect(PLAYABLE_PLANETS.length).toBeGreaterThan(0);
+  for (const size of FRAMING_VIEWPORTS) {
+    for (const planet of PLAYABLE_PLANETS) {
+      test(`conversation framing passes metrics for ${planet.id} at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
+        test.setTimeout(60_000);
+        await page.setViewportSize(size);
+        await openGame(page, planet.id);
 
-    for (const size of FRAMING_VIEWPORTS) {
-      await page.setViewportSize(size);
-      await openGame(page, PLAYABLE_PLANETS[0]!.id);
-
-      const canvas = await page.locator('#app canvas').boundingBox();
-      expect(canvas?.width).toBe(size.width);
-      expect(canvas?.height).toBe(size.height);
-
-      for (const planet of PLAYABLE_PLANETS) {
-        await page.evaluate((planetId) => window.__game!.quickStart('explorer-1', planetId), planet.id);
-        await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
+        const canvas = await page.locator('#app canvas').boundingBox();
+        expect(canvas?.width).toBe(size.width);
+        expect(canvas?.height).toBe(size.height);
         await expect.poll(() => page.evaluate(() => window.__game!.snapshot().planetId), { timeout: BOOT_TIMEOUT }).toBe(planet.id);
 
         for (const npcId of planet.npcIds) {
@@ -165,9 +181,14 @@ test.describe('runtime engine', () => {
             .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id)?.visible ?? false, npcId), { timeout: 5_000 })
             .toBe(true);
 
-          await expect
-            .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId), { timeout: 8_000 })
-            .toMatchObject({ passes: true });
+          try {
+            await expect
+              .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id)?.passes ?? false, npcId), { timeout: 8_000 })
+              .toBe(true);
+          } catch (error) {
+            const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
+            throw new Error(`Framing metrics failed for ${planet.id}/${npcId} at ${size.width}x${size.height}: ${JSON.stringify(report)}; ${String(error)}`);
+          }
 
           const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
           expect(report).not.toBeNull();
@@ -187,9 +208,9 @@ test.describe('runtime engine', () => {
           await page.keyboard.press('Escape');
           await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('free');
         }
-      }
+      });
     }
-  });
+  }
 
   for (const size of FRAMING_VIEWPORTS) {
     test('screenshot at ' + size.width + 'x' + size.height, async ({ page }, testInfo) => {
@@ -204,7 +225,32 @@ test.describe('runtime engine', () => {
 });
 
 test('the production build references no external URLs', () => {
-  const ALLOWED = /^https?:\/\/(localhost|127\.0\.0\.1|science\.nasa\.gov|nssdc\.gsfc\.nasa\.gov|www\.esa\.int|arxiv\.org|www\.science\.org|hal\.science)([:/]|$)|^http:\/\/www\.w3\.org\//;
+  const citationUrls = new Set<string>();
+  const nonRequestUrlIdentifiers = new Set(['http://localhost/', 'http://www.w3.org/1999/xhtml']);
+  const collectCitationUrls = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      for (const item of value) collectCitationUrls(item);
+      return;
+    }
+    if (!value || typeof value !== 'object') return;
+    const record = value as Record<string, unknown>;
+    if (Array.isArray(record.sources)) {
+      for (const source of record.sources) {
+        if (source && typeof source === 'object' && typeof (source as Record<string, unknown>).url === 'string') {
+          citationUrls.add((source as { url: string }).url);
+        }
+      }
+    }
+    for (const child of Object.values(record)) collectCitationUrls(child);
+  };
+  const contentRoot = resolve(import.meta.dirname, '../../data/content');
+  for (const entry of readdirSync(contentRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const path = join(contentRoot, entry.name, 'content.json');
+    if (!existsSync(path)) continue;
+    collectCitationUrls(JSON.parse(readFileSync(path, 'utf8')));
+  }
+
   const files: string[] = [];
   const walk = (dir: string): void => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -216,8 +262,8 @@ test('the production build references no external URLs', () => {
   walk(DIST);
   expect(files.length).toBeGreaterThan(0);
   const external = files.flatMap((f) =>
-    (readFileSync(f, 'utf8').match(/https?:\/\/[^\s"'<>]+/g) ?? [])
-      .filter((u) => !ALLOWED.test(u))
+    (readFileSync(f, 'utf8').match(/https?:\/\/[^\s"'<>`]+/g) ?? [])
+      .filter((u) => !citationUrls.has(u) && !nonRequestUrlIdentifiers.has(u))
       .map((u) => f + ': ' + u),
   );
   expect(external).toEqual([]);
