@@ -69,12 +69,37 @@ test.describe('runtime engine', () => {
     await page.evaluate(() => window.__game!.teleport(0, 26));
 
     await page.keyboard.down('ArrowUp');
-    await page.waitForTimeout(2500);
+    const start = await playerPos(page);
+    expect(start).not.toBeNull();
+    await expect.poll(async () => {
+      const current = await playerPos(page);
+      return current && start ? current.z - start.z : -1;
+    }, { timeout: 10_000 }).toBeGreaterThan(2);
     await page.keyboard.up('ArrowUp');
 
     const end = await playerPos(page);
     expect(end).not.toBeNull();
     expect((end as { x: number; z: number }).z).toBeLessThan(30);
+  });
+
+  test("conversation blocks player movement", async ({ page }) => {
+    await openGame(page);
+    await page.evaluate(() => window.__game!.teleportToNpc("mars-npc-01"));
+    await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe("conversation");
+    const start = await playerPos(page);
+    expect(start).not.toBeNull();
+    const samples: Array<{ x: number; z: number }> = [];
+    await page.keyboard.down("ArrowUp");
+    try {
+      await expect.poll(async () => {
+        const current = await playerPos(page);
+        if (current) samples.push(current);
+        if (!start || samples.length < 4) return false;
+        return samples.slice(-4).every((sample) => Math.hypot(sample.x - start.x, sample.z - start.z) < 0.001);
+      }, { intervals: [100, 150, 200, 250], timeout: 3_000 }).toBe(true);
+    } finally {
+      await page.keyboard.up("ArrowUp");
+    }
   });
 
   test('conversation framing passes metrics for all Mars NPCs and camera restores', async ({ page }, testInfo) => {

@@ -45,11 +45,12 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-006 | Medio | Durante una conversación, el NPC puede quedar entre la cámara y el avatar y taparlo; falta un encuadre de conversación (avatar y NPC visibles) | game-engineer | Cerrado (F3-03b; `framingReport` verificado en E2E para los 5 NPC) |
 | D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Cerrado (F3-01: portada real) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Cerrado (F3-03: solo con build de depuración y `?devinput`) |
-| D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Causa probable encontrada: worktrees paralelos compartían el puerto 4173 con `reuseExistingServer`. Corregido con `E2E_PORT`; QA confirma en F3-06 |
+| D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Cerrado (F3-06: puertos aislados y sin esperas fijas; 3 ejecuciones estables) |
 | D-010 | Bajo | Texto para el jugador con jerga interna: «Solo Marte está disponible en esta versión del vertical slice.» | ui-engineer | Cerrado (textos para 12+; «Robots encontrados/descubiertos») |
 | D-011 | Bajo | El panel de audio del HUD es muy grande (sliders a todo el ancho); compactarlo (iconos + desplegable) | ui-engineer | Cerrado (HUD de 59 px; panel «Sonido» desplegable con `aria-expanded`) |
 | D-012 | Bajo | Portada y miniaturas de avatar provisionales (formas planas); falta estética voxel | ui-engineer | Abierto (Fase 7) |
-| D-013 | Info | `ui-flow.spec.ts` depende de un servidor de desarrollo aparte (solo con `UI_HARNESS=1`); sustituir por el E2E real de F3-06 | qa-engineer | Abierto |
+| D-013 | Info | `ui-flow.spec.ts` depende de un servidor de desarrollo aparte (solo con `UI_HARNESS=1`); sustituir por el E2E real de F3-06 | qa-engineer | Cerrado (sustituido por `vertical-slice.spec.ts`) |
+| D-014 | Medio | Al reencontrar un NPC resuelto, la UI muestra la pregunta y las respuestas además de «Ya hemos hablado…» (plan §7.3) | ui-engineer | Abierto (E2E `vertical-slice.spec.ts` lo reproduce) |
 
 ## Fase 2–3 — Vertical slice de Marte (EN CURSO)
 
@@ -60,4 +61,4 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | HECHA (manifiesto, variantes de color, puente, D-008); F3-03b HECHA: encuadre medible, 5/5 NPC cumplen (`docs/evidence/f3-03/`) |
 | F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
-| F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | PENDIENTE |
+| F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (24/26; fallos = D-014) |
