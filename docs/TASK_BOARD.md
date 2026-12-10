@@ -64,15 +64,17 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (26/26 tras D-014) |
 
-## Siguiente: Fases 4–8 (producción paralela) — propuesta
+## Fases 4–8 — Producción paralela (EN CURSO)
+
+Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando su contenido es `complete` y su escena está registrada (`src/main.ts`, `61ce6fd`).
 
 | ID | Tarea | Responsable | Depende de |
 |---|---|---|---|
-| F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común | character-artist | PIPELINE |
+| F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — EN CURSO | character-artist | PIPELINE |
 | F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
-| F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) | environment-artist | F3-02 |
+| F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) — EN CURSO (wt/f5-giants) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra (una instancia por planeta, por oleadas) | environment-artist ×3 | F3-02 |
-| F6-01 | Contenido de los 7 planetas restantes + revisión | science-author ×N → science-reviewer | esquema |
+| F6-01 | Contenido de los 7 planetas restantes + revisión (F6-01a Júpiter EN CURSO) | science-author ×N → science-reviewer | esquema |
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
 | F8-01 | Música de los 7 planetas restantes | audio-designer | F1-03 |
 | D-015 | Overlay de depuración | game-engineer | — |
