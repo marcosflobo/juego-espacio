@@ -53,7 +53,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-014 | Medio | Al reencontrar un NPC resuelto, la UI muestra la pregunta y las respuestas además de «Ya hemos hablado…» (plan §7.3) | ui-engineer | Cerrado (ventana compacta sin pregunta; E2E 26/26) |
 | D-015 | Bajo | El overlay de depuración (solo builds dev/E2E) tapa «Sonido» y «Terminar partida» en la esquina superior derecha; moverlo abajo a la izquierda u ocultarlo tras `?debug` | game-engineer | Abierto |
 
-## Fase 2–3 — Vertical slice de Marte (EN CURSO)
+## Fase 2–3 — Vertical slice de Marte — CERRADA 2026-12-10
 
 | ID | Tarea | Responsable | Depende de | Estado |
 |---|---|---|---|---|
@@ -63,3 +63,17 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (26/26 tras D-014) |
+
+## Siguiente: Fases 4–8 (producción paralela) — propuesta
+
+| ID | Tarea | Responsable | Depende de |
+|---|---|---|---|
+| F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común | character-artist | PIPELINE |
+| F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
+| F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) | environment-artist | F3-02 |
+| F5-02 | Escenarios de Mercurio, Venus y Tierra (una instancia por planeta, por oleadas) | environment-artist ×3 | F3-02 |
+| F6-01 | Contenido de los 7 planetas restantes + revisión | science-author ×N → science-reviewer | esquema |
+| F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
+| F8-01 | Música de los 7 planetas restantes | audio-designer | F1-03 |
+| D-015 | Overlay de depuración | game-engineer | — |
+
