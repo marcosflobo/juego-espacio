@@ -45,6 +45,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-006 | Medio | Durante una conversación, el NPC puede quedar entre la cámara y el avatar y taparlo; falta un encuadre de conversación (avatar y NPC visibles) | game-engineer | Reabierto: el robot queda tapado por el avatar (F3-03b, criterios medibles) |
 | D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Abierto (F3, esperado) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Cerrado (F3-03: solo con build de depuración y `?devinput`) |
+| D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Abierto (F3-06: eliminar esperas fijas, `--repeat-each` en CI local) |
 
 ## Fase 2–3 — Vertical slice de Marte (EN CURSO)
 
@@ -56,4 +57,3 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | PENDIENTE |
-
