@@ -457,8 +457,8 @@ class UiRuntime {
 
     const planetData = this.activePlanetData();
     const npc = planetData ? planetData.npcsById.get(this.conversation.npcId) : undefined;
-    const question = this.activeQuestion();
-    if (!npc || !question) return;
+    const question = this.conversation.alreadySolved ? null : this.activeQuestion();
+    if (!npc || (!this.conversation.alreadySolved && !question)) return;
 
     const container = document.createElement('section');
     container.className = 'ui-conversation interactive';
@@ -474,43 +474,53 @@ class UiRuntime {
     npcName.className = 'ui-conversation-name';
     npcName.textContent = this.localized(npc.name);
 
-    const questionText = document.createElement('p');
-    questionText.className = 'ui-conversation-question';
-    questionText.textContent = this.localized(question.text);
-
-    const answers = document.createElement('div');
-    answers.className = 'ui-answer-list';
-    const showContinue = this.conversation.alreadySolved || this.conversation.answered?.correct === true;
-
-    this.conversation.answerOrder.forEach((answerId, index) => {
-      const answer = question.answers.find((item) => item.id === answerId);
-      if (!answer) return;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'ui-answer interactive';
-      button.dataset.answerId = answer.id;
-      button.disabled = showContinue;
-      if (this.conversation?.selectedAnswerId === answer.id) button.classList.add('is-selected');
-
-      const number = document.createElement('span');
-      number.className = 'ui-answer-number';
-      number.textContent = String(index + 1);
-
-      const text = document.createElement('span');
-      text.className = 'ui-answer-text';
-      text.textContent = this.localized(answer.text);
-
-      button.append(number, text);
-      button.addEventListener('click', () => this.answer(this.conversation!.npcId, answer.id));
-      answers.append(button);
-    });
-
-    const explanation = document.createElement('p');
-    explanation.className = 'ui-conversation-explanation';
-    explanation.textContent = this.conversation.answered?.correct ? this.localized(question.explanation) : '';
-
     const footer = document.createElement('div');
     footer.className = 'ui-conversation-footer';
+
+    const showContinue = this.conversation.alreadySolved || this.conversation.answered?.correct === true;
+
+    if (this.conversation.alreadySolved) {
+      const solvedMessage = document.createElement('p');
+      solvedMessage.className = 'ui-conversation-message';
+      solvedMessage.textContent = this.localized(this.ctx.dialogue.alreadySolved);
+      container.append(closeButton, npcName, solvedMessage);
+    } else if (question) {
+      const questionText = document.createElement('p');
+      questionText.className = 'ui-conversation-question';
+      questionText.textContent = this.localized(question.text);
+
+      const answers = document.createElement('div');
+      answers.className = 'ui-answer-list';
+
+      this.conversation.answerOrder.forEach((answerId, index) => {
+        const answer = question.answers.find((item) => item.id === answerId);
+        if (!answer) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ui-answer interactive';
+        button.dataset.answerId = answer.id;
+        button.disabled = showContinue;
+        if (this.conversation?.selectedAnswerId === answer.id) button.classList.add('is-selected');
+
+        const number = document.createElement('span');
+        number.className = 'ui-answer-number';
+        number.textContent = String(index + 1);
+
+        const text = document.createElement('span');
+        text.className = 'ui-answer-text';
+        text.textContent = this.localized(answer.text);
+
+        button.append(number, text);
+        button.addEventListener('click', () => this.answer(this.conversation!.npcId, answer.id));
+        answers.append(button);
+      });
+
+      const explanation = document.createElement('p');
+      explanation.className = 'ui-conversation-explanation';
+      explanation.textContent = this.conversation.answered?.correct ? this.localized(question.explanation) : '';
+      container.append(closeButton, npcName, questionText, answers, explanation);
+    }
+
     if (showContinue) {
       const continueButton = document.createElement('button');
       continueButton.type = 'button';
@@ -521,7 +531,7 @@ class UiRuntime {
       footer.append(continueButton);
     }
 
-    container.append(closeButton, npcName, questionText, answers, explanation, footer);
+    container.append(footer);
     this.layer.append(container);
 
     if (this.focusTrapDisposer) this.focusTrapDisposer();

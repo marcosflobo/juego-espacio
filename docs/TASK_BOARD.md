@@ -50,7 +50,8 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-011 | Bajo | El panel de audio del HUD es muy grande (sliders a todo el ancho); compactarlo (iconos + desplegable) | ui-engineer | Cerrado (HUD de 59 px; panel «Sonido» desplegable con `aria-expanded`) |
 | D-012 | Bajo | Portada y miniaturas de avatar provisionales (formas planas); falta estética voxel | ui-engineer | Abierto (Fase 7) |
 | D-013 | Info | `ui-flow.spec.ts` depende de un servidor de desarrollo aparte (solo con `UI_HARNESS=1`); sustituir por el E2E real de F3-06 | qa-engineer | Cerrado (sustituido por `vertical-slice.spec.ts`) |
-| D-014 | Medio | Al reencontrar un NPC resuelto, la UI muestra la pregunta y las respuestas además de «Ya hemos hablado…» (plan §7.3) | ui-engineer | Abierto (E2E `vertical-slice.spec.ts` lo reproduce) |
+| D-014 | Medio | Al reencontrar un NPC resuelto, la UI muestra la pregunta y las respuestas además de «Ya hemos hablado…» (plan §7.3) | ui-engineer | Cerrado (ventana compacta sin pregunta; E2E 26/26) |
+| D-015 | Bajo | El overlay de depuración (solo builds dev/E2E) tapa «Sonido» y «Terminar partida» en la esquina superior derecha; moverlo abajo a la izquierda u ocultarlo tras `?debug` | game-engineer | Abierto |
 
 ## Fase 2–3 — Vertical slice de Marte (EN CURSO)
 
@@ -61,4 +62,4 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | HECHA (manifiesto, variantes de color, puente, D-008); F3-03b HECHA: encuadre medible, 5/5 NPC cumplen (`docs/evidence/f3-03/`) |
 | F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
-| F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (24/26; fallos = D-014) |
+| F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (26/26 tras D-014) |
