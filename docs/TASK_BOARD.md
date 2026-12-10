@@ -72,10 +72,11 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 |---|---|---|---|
 | F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — HECHA (6 pieles, 6 trajes; ≤554 tris; en el manifiesto) | character-artist | PIPELINE |
 | F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
-| F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) — EN CURSO (wt/f5-giants) | environment-artist | F3-02 |
+| F5-01 | Plataforma atmosférica común para gigantes (referencia: Júpiter) — HECHA (registrada; Júpiter jugable) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra (una instancia por planeta, por oleadas) | environment-artist ×3 | F3-02 |
 | F6-01 | Contenido de los 7 planetas restantes + revisión (F6-01a Júpiter HECHA: 5/5 aprobadas tras 2 rondas) | science-author ×N → science-reviewer | esquema |
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
-| F8-01 | Música de los 7 planetas restantes (prioridad: `music-jupiter`, ya referenciada por el contenido) | audio-designer | F1-03 |
+| F8-01 | Música de los 7 planetas restantes — HECHA (14/14 PASS, determinista) | audio-designer | F1-03 |
 | D-015 | Overlay de depuración | game-engineer | — |
-
+| D-016 | Alto | En Júpiter el encuadre de conversación falla para los 5 NPC (`framingReport.passes=false`; solape 0,6–1 o NPC fuera del 60 % superior): los props de la plataforma y el avatar tapan al robot | game-engineer | EN CURSO (wt/f5-framing-giants) |
+| D-017 | Medio | Júpiter: frame medio ≫ p95 (58 ms frente a 17,7 ms en el navegador integrado) → picos puntuales; medir en Chrome real y eliminar los tirones | game-engineer | EN CURSO |
