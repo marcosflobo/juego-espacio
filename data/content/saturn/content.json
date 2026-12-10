@@ -1,0 +1,547 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "saturn",
+    "order": 6,
+    "name": {
+      "es": "Saturno"
+    },
+    "classification": "gas-giant",
+    "summary": {
+      "es": "El planeta de los anillos: un gigante de hidrógeno y helio sin suelo firme, rodeado de anillos de hielo y de muchísimas lunas."
+    },
+    "description": {
+      "es": "Saturno es el sexto planeta desde el Sol y el segundo más grande, después de Júpiter. Como él, es un gigante gaseoso formado sobre todo por hidrógeno y helio y no tiene una superficie sólida: si una nave bajara entre sus nubes, la presión y la temperatura aumentarían hasta destruirla. En el juego observas Saturno desde una plataforma flotante ficticia: no aterrizas en el planeta. Desde ella se ven sus nubes amarillentas en bandas suaves y, sobre todo, sus anillos brillantes, hechos casi por completo de hielo de agua, con pequeñas cantidades de otros materiales. Saturno es el único planeta cuya densidad media es menor que la del agua, y en su polo norte hay una enorme corriente de viento con forma de hexágono. A su alrededor giran muchísimas lunas, entre ellas Titán, con su atmósfera espesa y sus lagos de metano, y Encélado, que lanza al espacio chorros de vapor de agua y partículas de hielo. La nave Cassini lo estudió desde su órbita entre 2004 y 2017."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 120 500 km en el ecuador, unas 9 veces el de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Masa"
+        },
+        "value": {
+          "es": "Unas 95 veces la de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Densidad media"
+        },
+        "value": {
+          "es": "Unos 690 kg/m³, menor que la del agua (1000 kg/m³); es el único planeta así"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día"
+        },
+        "value": {
+          "es": "Una vuelta del interior dura unas 10 horas y 34 minutos, según un estudio de 2019 que usó ondas de los anillos; al no tener superficie, es difícil de medir"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 29,4 años terrestres (unos 10 750 días)"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 1432 millones de km (unas 9,6 veces la distancia Tierra-Sol); la luz del Sol tarda unos 80 minutos en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Inclinación del eje"
+        },
+        "value": {
+          "es": "Unos 26,7°, parecida a la de la Tierra; por eso tiene estaciones, que duran unos siete años terrestres de media"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura a 1 bar"
+        },
+        "value": {
+          "es": "Unos −139 °C a la altura en la que la presión es de 1 bar, parecida a la del nivel del mar en la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Superficie"
+        },
+        "value": {
+          "es": "No tiene superficie sólida: es sobre todo gas y, más abajo, líquido"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas"
+        },
+        "value": {
+          "es": "En agosto de 2026, la NASA registraba 293 lunas confirmadas, más que ningún otro planeta (consulta: 10 de diciembre de 2026). La mayor es Titán"
+        }
+      },
+      {
+        "label": {
+          "es": "Anillos"
+        },
+        "value": {
+          "es": "Los anillos principales están hechos casi por completo de hielo de agua, con pequeñas cantidades de otros materiales. Pese a su enorme extensión, su grosor típico es de unos 10 metros"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Formada sobre todo por hidrógeno (cerca del 96 % por volumen) y helio (cerca del 3 % por volumen), con pequeñas cantidades de metano, amoníaco y etano. Sus nubes, con hielo de amoníaco, hielo de agua e hidrosulfuro de amonio, forman bandas suaves de tonos amarillos, marrones y grises. Los vientos pueden superar los 1400 km/h cerca del ecuador, y en el polo norte una corriente de viento con forma de hexágono rodea un gran remolino. Cuanto más se baja, más aumentan la presión y la temperatura, hasta que el gas se comprime en líquido sin que haya ningún suelo en el que posarse."
+    },
+    "topics": [
+      {
+        "es": "Los anillos brillantes, hechos casi por completo de hielo de agua"
+      },
+      {
+        "es": "Un gigante de hidrógeno y helio sin superficie sólida"
+      },
+      {
+        "es": "El único planeta con una densidad media menor que la del agua"
+      },
+      {
+        "es": "La corriente de viento con forma de hexágono del polo norte"
+      },
+      {
+        "es": "Titán, la luna de la atmósfera espesa y los lagos de metano"
+      },
+      {
+        "es": "Encélado y sus chorros de vapor de agua y hielo"
+      },
+      {
+        "es": "Cassini-Huygens, la misión que exploró Saturno entre 2004 y 2017"
+      }
+    ],
+    "environment": {
+      "type": "atmospheric-platform",
+      "sceneModule": "saturn"
+    },
+    "audio": {
+      "music": "music-saturn",
+      "ambience": []
+    },
+    "npcIds": [
+      "saturn-npc-01",
+      "saturn-npc-02",
+      "saturn-npc-03",
+      "saturn-npc-04",
+      "saturn-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "saturn-npc-01",
+      "planetId": "saturn",
+      "name": {
+        "es": "Escarcha"
+      },
+      "description": {
+        "es": "Una robot recolectora con una red y una lupa enorme que estudia de cerca los trocitos brillantes que forman los anillos."
+      },
+      "personality": {
+        "es": "Detallista y alegre; clasifica cada partícula por tamaño y se emociona cuando encuentra alguna de las pocas partículas oscuras."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Escarcha, y tengo una pregunta para ti."
+      },
+      "questionId": "saturn-q-01"
+    },
+    {
+      "id": "saturn-npc-02",
+      "planetId": "saturn",
+      "name": {
+        "es": "Flotín"
+      },
+      "description": {
+        "es": "Un robot medidor con una báscula y una regla plegable que calcula cuánta masa hay en un volumen de cada cosa."
+      },
+      "personality": {
+        "es": "Juguetón y calculador; le encanta comparar planetas con cosas de casa, aunque siempre aclara que son solo formas de imaginarlo."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Flotín, y tengo una pregunta para ti."
+      },
+      "questionId": "saturn-q-02"
+    },
+    {
+      "id": "saturn-npc-03",
+      "planetId": "saturn",
+      "name": {
+        "es": "Hexa"
+      },
+      "description": {
+        "es": "Una robot meteoróloga con una cámara de infrarrojos que vigila desde lo alto los vientos que rodean el polo norte."
+      },
+      "personality": {
+        "es": "Ordenada y entusiasta; adora las formas geométricas y dibuja en su cuaderno cada remolino que observa."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Hexa, y tengo una pregunta para ti."
+      },
+      "questionId": "saturn-q-03"
+    },
+    {
+      "id": "saturn-npc-04",
+      "planetId": "saturn",
+      "name": {
+        "es": "Bruma"
+      },
+      "description": {
+        "es": "Un robot explorador con un paracaídas plegado en la espalda y unos prismáticos para mirar hacia Titán, la luna envuelta en neblina dorada."
+      },
+      "personality": {
+        "es": "Aventurero y soñador; cuenta las historias de las sondas como si fueran viajes de exploradores legendarios."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Bruma, y tengo una pregunta para ti."
+      },
+      "questionId": "saturn-q-04"
+    },
+    {
+      "id": "saturn-npc-05",
+      "planetId": "saturn",
+      "name": {
+        "es": "Chorrito"
+      },
+      "description": {
+        "es": "Una robot exploradora de lunas heladas con un sensor que recoge partículas de hielo para analizar de qué están hechas."
+      },
+      "personality": {
+        "es": "Curiosa y prudente; le encantan los misterios, pero siempre distingue lo que ya se ha observado de lo que todavía se investiga."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Chorrito, y tengo una pregunta para ti."
+      },
+      "questionId": "saturn-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "saturn-q-01",
+      "planetId": "saturn",
+      "npcId": "saturn-npc-01",
+      "category": "moons-rings",
+      "difficulty": 1,
+      "text": {
+        "es": "¿De qué están hechos principalmente los anillos de Saturno?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "De nubes de gas hidrógeno muy frío"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "De gotas de metano líquido flotando"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "De trozos de hielo de agua de muchos tamaños"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "Los anillos principales están hechos casi por completo de hielo de agua, con pequeñas cantidades de otros materiales, en trozos que van desde granos más pequeños que la arena hasta bloques del tamaño de una casa; unos pocos son tan grandes como montañas. Pese a su enorme extensión, su grosor típico es de unos 10 metros: ¡anchísimos y finísimos a la vez! Su edad todavía se debate: algunos estudios con datos de Cassini apuntan a que podrían ser mucho más jóvenes que Saturno, y otros proponen que podrían ser casi tan antiguos como el sistema solar."
+      },
+      "sources": [
+        {
+          "title": "Saturn Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/saturn/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Cassini: Saturn Rings",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/cassini/science/rings/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Micrometeoroid infall onto Saturn's rings constrains their age to no more than a few hundred million years (Kempf et al., 2023, Science Advances)",
+          "publisher": "Science Advances / PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10181170/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "A New Perspective on the Age of Saturn's Rings (sobre Hyodo et al., 2024, Nature Geoscience)",
+          "publisher": "Institut de Physique du Globe de Paris",
+          "url": "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01d-R"
+      }
+    },
+    {
+      "id": "saturn-q-02",
+      "planetId": "saturn",
+      "npcId": "saturn-npc-02",
+      "category": "physical",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué tiene de especial la densidad media de Saturno?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Es menor que la densidad del agua"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Es la mayor de todos los planetas"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Es igual que la densidad de la Tierra"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "La densidad media de Saturno es de unos 690 kg/m³, menor que la del agua (unos 1000 kg/m³): es el único planeta del sistema solar así, porque está hecho sobre todo de hidrógeno y helio, los elementos más ligeros. A veces se dice que flotaría en una bañera gigante, pero es solo una imagen para entenderlo: esa bañera no podría existir. El planeta más denso es la Tierra, con unos 5500 kg/m³, unas ocho veces la de Saturno."
+      },
+      "sources": [
+        {
+          "title": "Saturn Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Planetary Fact Sheet - Metric",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Saturn Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/saturn/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01d-R"
+      }
+    },
+    {
+      "id": "saturn-q-03",
+      "planetId": "saturn",
+      "npcId": "saturn-npc-03",
+      "category": "phenomena",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué forma tiene la gran corriente de vientos que rodea el polo norte de Saturno?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Un triángulo de tres lados"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Un hexágono de seis lados"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Un cuadrado de cuatro lados"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "En el polo norte de Saturno hay una corriente de viento con forma de hexágono de unos 30 000 km de ancho, más del doble que el diámetro de la Tierra, con un enorme remolino en su centro. El hexágono se identificó en imágenes tomadas por Voyager 2 en 1981. Años después, Cassini lo observó con más detalle. Por qué los vientos se ordenan en una figura tan geométrica todavía no se entiende del todo."
+      },
+      "sources": [
+        {
+          "title": "Cassini: Saturn's Perplexing Hexagon",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/cassini/science/saturn/hexagon-in-motion/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Saturn Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/saturn/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01d-R"
+      }
+    },
+    {
+      "id": "saturn-q-04",
+      "planetId": "saturn",
+      "npcId": "saturn-npc-04",
+      "category": "exploration",
+      "difficulty": 3,
+      "text": {
+        "es": "¿Qué consiguió en 2005 la sonda europea Huygens, que viajó hasta Saturno a bordo de la nave Cassini?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Descender hasta la superficie sólida de Saturno"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Traer a la Tierra muestras de hielo de los anillos"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Posarse en Titán, la luna más grande de Saturno"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "El 14 de enero de 2005, la sonda Huygens, de la Agencia Espacial Europea, descendió con paracaídas durante unas dos horas y media a través de la neblina de Titán y se posó en su superficie: fue la primera sonda en aterrizar en un cuerpo del sistema solar exterior. Titán tiene una atmósfera espesa, sobre todo de nitrógeno, y la nave Cassini descubrió en él mares de metano líquido; tiene ríos, lagos y mares de metano y etano. Saturno, en cambio, no tiene superficie sólida en la que posarse. Huygens envió datos a Cassini; no trajo muestras a la Tierra."
+      },
+      "sources": [
+        {
+          "title": "The Huygens probe lands on Titan",
+          "publisher": "ESA",
+          "url": "https://sci.esa.int/web/education/-/45751-the-huygens-probe-lands-on-titan",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Titan Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Cassini: The Grand Finale",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/cassini/grand-finale/overview/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01d-R"
+      }
+    },
+    {
+      "id": "saturn-q-05",
+      "planetId": "saturn",
+      "npcId": "saturn-npc-05",
+      "category": "moons-rings",
+      "difficulty": 3,
+      "text": {
+        "es": "¿Qué descubrió la nave Cassini cerca del polo sur de Encélado, una pequeña luna helada de Saturno?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Volcanes que expulsan lava de roca fundida"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Chorros de vapor de agua y partículas de hielo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Grandes lagos de metano líquido en el suelo"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Desde 2005, Cassini observó chorros de vapor de agua y partículas de hielo que salen de unas grietas del polo sur de Encélado, llamadas «rayas de tigre», y forman una columna que se eleva cientos de kilómetros sobre la luna. Parte de ese material forma el anillo E de Saturno. Las mediciones de Cassini indican que bajo su corteza de hielo hay un océano global de agua salada, por lo que Encélado es uno de los lugares más interesantes para buscar condiciones adecuadas para la vida. Tener condiciones que podrían favorecer la vida no significa que haya vida."
+      },
+      "sources": [
+        {
+          "title": "Cassini at Enceladus",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/cassini/science/enceladus/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Cassini: Saturn Rings",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/cassini/science/rings/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01d-R"
+      }
+    }
+  ]
+}
