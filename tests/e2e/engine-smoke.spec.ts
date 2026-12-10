@@ -77,9 +77,12 @@ test.describe('runtime engine', () => {
         expect(dist).toBeGreaterThan(0.35);
       }
 
+      // The camera blends into the conversation framing; wait until the bubble anchor is on screen.
+      await expect
+        .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id)?.visible ?? false, npcId), { timeout: 5_000 })
+        .toBe(true);
       const anchor = await page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id), npcId);
       expect(anchor).not.toBeNull();
-      expect(anchor?.visible).toBeTruthy();
       expect(anchor?.y ?? 0).toBeLessThan(1080 * 0.65);
 
       await page.screenshot({ path: testInfo.outputPath('conversation-' + npcId + '.png') });
