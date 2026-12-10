@@ -23,6 +23,7 @@ Responsable: `qa-engineer`. Aprobación final: orquestador. Regla: quien desarro
 - **Consola limpia:** todo E2E falla ante `console.error` o `pageerror`.
 - **Sin Internet:** toda petición a un host distinto de `localhost` hace fallar la prueba.
 - **Navegadores:** Chromium y Firefox de Playwright en cada fase; Chrome y Edge reales en la Fase 10. El navegador integrado de VS Code solo sirve para inspección manual.
+- **Validar `main` en limpio:** si hay agentes trabajando en el checkout principal, verifica el commit integrado en un worktree desechable (`git worktree add --detach ../juego-espacio-wt/verify HEAD`), no en la copia de trabajo con cambios ajenos.
 - **Puertos E2E:** cada checkout o worktree usa su propio `E2E_PORT` (por defecto 4173). `reuseExistingServer` está desactivado para que una ejecución nunca pruebe la build de otro checkout; si el puerto está ocupado, la prueba falla con un error claro.
 - **Firefox en macOS 27:** `playwright.config.ts` fija `CFFIXED_USER_HOME` a un directorio temporal (ver «Incidencias de entorno resueltas» en `docs/TECHNICAL_DECISIONS.md`). No lo quites.
 

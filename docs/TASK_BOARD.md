@@ -42,7 +42,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-003 | Bajo | En esquinas con dos escalones de 0,5 m el avatar puede subir antes de tiempo | game-engineer | Cerrado (F1-01b), pendiente de verificación de QA |
 | D-004 | Bajo | La cámara sube, pero no se acerca, cuando el terreno tapa al avatar | game-engineer | Mitigado (la cámara se eleva); revisar en pruebas de juego F2 |
 | D-005 | Info | Vite avisa de un chunk > 500 kB (Three.js); valorar code-splitting o ajustar el límite | orchestrator | Abierto |
-| D-006 | Medio | Durante una conversación, el NPC puede quedar entre la cámara y el avatar y taparlo; falta un encuadre de conversación (avatar y NPC visibles) | game-engineer | Reabierto: el robot queda tapado por el avatar (F3-03b, criterios medibles) |
+| D-006 | Medio | Durante una conversación, el NPC puede quedar entre la cámara y el avatar y taparlo; falta un encuadre de conversación (avatar y NPC visibles) | game-engineer | Cerrado (F3-03b; `framingReport` verificado en E2E para los 5 NPC) |
 | D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Cerrado (F3-01: portada real) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Cerrado (F3-03: solo con build de depuración y `?devinput`) |
 | D-009 | Medio | Suite E2E intermitente: 1 fallo de 6 ejecuciones completas tras `e97ad16` (no reproducido en las 5 siguientes); sospechosos: pruebas con esperas fijas de teclado (`world edge`, encuadre) bajo carga en paralelo | qa-engineer | Causa probable encontrada: worktrees paralelos compartían el puerto 4173 con `reuseExistingServer`. Corregido con `E2E_PORT`; QA confirma en F3-06 |
@@ -57,7 +57,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 |---|---|---|---|---|
 | F3-01 | UI del vertical slice: portada, selección de avatar (2 de prueba), selección de planeta provisional, HUD con «Terminar partida», bocadillo, ventana de preguntas (1/2/3, ESC, botón de cierre), pantalla de resultados | ui-engineer (worktree) | F1 | HECHA (merge `4dc186b`; `mountUi` conectado en `main.ts`; flujo completo verificado a mano) |
 | F3-02 | Escenario de referencia de Marte (`src/scenes/planets/mars`) que sustituye a `dev-terrain` | environment-artist (worktree) | F1, PIPELINE | HECHA (merge; 23 draw calls, 60 FPS) |
-| F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | HECHA (manifiesto, variantes de color, puente, D-008); D-006 reabierto → F3-03b EN CURSO (wt/f3-framing) |
+| F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | HECHA (manifiesto, variantes de color, puente, D-008); F3-03b HECHA: encuadre medible, 5/5 NPC cumplen (`docs/evidence/f3-03/`) |
 | F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | HECHA (conectado en `main.ts`; se desbloquea desde EMPEZAR en F3-01) |
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | PENDIENTE |
