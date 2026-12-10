@@ -19,9 +19,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
     viewport: { width: 1920, height: 1080 },
   },
-  // E2E runs against the production build, which is what players get.
+  // E2E runs against a production build with the debug API enabled (VITE_E2E=1 → window.__game).
   webServer: {
     command: 'npm run build && npm run preview',
+    env: { VITE_E2E: '1' },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
     timeout: 120_000,
