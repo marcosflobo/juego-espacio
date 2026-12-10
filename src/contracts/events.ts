@@ -2,7 +2,7 @@
  * Event bus contract. All cross-module communication (core ↔ engine ↔ UI ↔ audio) goes through
  * these typed events. Modules must not reach into each other's internals.
  */
-import type { AnswerId, PlanetId } from './content';
+import type { AnswerId, LocalizedText, PlanetId } from './content';
 import type { GameSessionSnapshot, Screen, SessionStats } from './session';
 
 /** Commands: requested by UI or input, handled by the core. */
@@ -21,11 +21,21 @@ export interface CommandMap {
 export interface EventMap {
   'screen/changed': { screen: Screen };
   'session/changed': { snapshot: GameSessionSnapshot };
+  /** Emitted by the engine when the planet scene is ready; the core then starts the play clock. */
   'world/loaded': { planetId: PlanetId };
+  /** Emitted by the engine (proximity system); consumed by the core. */
   'npc/proximity-enter': { npcId: string };
   'npc/proximity-exit': { npcId: string };
   'conversation/opened': { npcId: string; alreadySolved: boolean; answerOrder: [AnswerId, AnswerId, AnswerId] };
-  'conversation/answered': { npcId: string; answerId: AnswerId; correct: boolean; attempt: number; points: number };
+  /** `feedback` is the dialogue line chosen by the core (seeded RNG) from the shared + NPC pools. */
+  'conversation/answered': {
+    npcId: string;
+    answerId: AnswerId;
+    correct: boolean;
+    attempt: number;
+    points: number;
+    feedback: LocalizedText;
+  };
   'conversation/closed': { npcId: string; reason: 'solved' | 'cancelled' | 'game-ended' };
   'game/ended': { stats: SessionStats };
   'audio/cue': { cue: string; channel: 'music' | 'sfx' };

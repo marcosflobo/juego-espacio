@@ -44,6 +44,10 @@ Los contratos son código: `src/contracts/*.ts` (tipos y constantes) y `data/sch
 - La apariencia del NPC es un `appearanceVariant` del manifiesto de recursos.
 - Validación: `npm run validate:content` (esquema, referencias cruzadas, orden y clasificación de los planetas, gigantes con plataforma atmosférica, ids únicos globales).
 
+## API del núcleo (v1.1)
+
+`GameCore` / `createGameCore(options)` en `src/contracts/session.ts`: el comportamiento normativo está en el comentario del contrato. El núcleo consume `cmd/*`, `world/loaded` y `npc/proximity-*`, y elige la frase de respuesta (`conversation/answered.feedback`) con RNG con semilla.
+
 ## Escena planetaria
 
 Cada módulo implementa `PlanetSceneModule.load()` y devuelve raíz 3D, aparición del jugador, al menos 5 `npcSpawns`, un `CollisionProvider` (altura del suelo, bloqueo y escalón máximo) y ajustes de entorno. El motor gestiona avatar, cámara, NPC y renderizador.
