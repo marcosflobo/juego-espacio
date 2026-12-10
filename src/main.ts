@@ -10,8 +10,7 @@ import { createAudioService } from './audio/index.ts';
 import { createGameCore } from './core/index.ts';
 import { mountDevConversationInput } from './engine/devConversationInput.ts';
 import { createGameEngine } from './engine/index.ts';
-import { createRuntimeSceneManager } from './scenes/runtime/index.ts';
-import marsContent from '../data/content/mars/content.json';
+import { createRuntimeSceneManager, runtimeSceneModules } from './scenes/runtime/index.ts';
 import dialogueFile from '../data/common/dialogue.json';
 
 const app = document.getElementById('app');
@@ -28,7 +27,12 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
   const isDebugBuild = import.meta.env.DEV || import.meta.env.VITE_E2E === '1';
   const hasDevInputFlag = new URLSearchParams(window.location.search).has('devinput');
 
-  const planets: PlanetContentFile[] = [marsContent as unknown as PlanetContentFile];
+  // A planet is playable only when its content is complete (reviewed) and its scene module is registered.
+  const contentFiles = import.meta.glob<PlanetContentFile>('../data/content/*/content.json', { eager: true, import: 'default' });
+  const registeredScenes = new Set(runtimeSceneModules.map((m) => m.id));
+  const planets: PlanetContentFile[] = Object.values(contentFiles)
+    .filter((file) => file.status === 'complete' && registeredScenes.has(file.planet.environment.sceneModule))
+    .sort((a, b) => a.planet.order - b.planet.order);
   const dialogue = dialogueFile as unknown as DialogueFile;
   const manifest = await fetchJson<AssetManifest>('assets/manifest.json');
 
