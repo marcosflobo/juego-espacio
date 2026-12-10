@@ -6,15 +6,21 @@ import { expect, test } from './fixtures.ts';
 const DIST = resolve(import.meta.dirname, '../../dist');
 const BOOT_TIMEOUT = 20_000;
 
+type ExtendedDebugApi = Window['__game'] & {
+  playerPosition: () => { x: number; z: number } | null;
+  cameraPosition: () => { x: number; y: number; z: number } | null;
+  npcBubbleAnchor: (npcId: string) => { x: number; y: number; visible: boolean } | null;
+};
+
 async function openGame(page: Page): Promise<void> {
-  await page.goto('/');
+  await page.goto('/?devinput=1');
   await expect(page.locator('#app canvas')).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window.__game ? 'ready' : 'missing')), { timeout: BOOT_TIMEOUT }).toBe('ready');
   await page.evaluate(() => window.__game!.quickStart('avatar-a', 'mars'));
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
 }
 
-const playerPos = (page: Page) => page.evaluate(() => (window.__game as unknown as { playerPosition: () => { x: number; z: number } | null }).playerPosition());
+const playerPos = (page: Page) => page.evaluate(() => (window.__game as ExtendedDebugApi).playerPosition());
 
 test.describe('runtime engine', () => {
   test('loads and renders with a clean console', async ({ page }) => {
@@ -52,17 +58,54 @@ test.describe('runtime engine', () => {
     expect((end as { x: number; z: number }).z).toBeLessThan(7.7);
   });
 
+  test('conversation framing and camera restore for different robot variants', async ({ page }, testInfo) => {
+    await openGame(page);
+
+    const baselineCamera = await page.evaluate(() => (window.__game as ExtendedDebugApi).cameraPosition());
+    expect(baselineCamera).not.toBeNull();
+
+    for (const npcId of ['mars-npc-01', 'mars-npc-02']) {
+      await page.evaluate((id) => window.__game!.teleportToNpc(id), npcId);
+      await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('conversation');
+      await expect.poll(() => page.evaluate(() => window.__game!.snapshot().activeNpcId), { timeout: BOOT_TIMEOUT }).toBe(npcId);
+
+      const cameraDuring = await page.evaluate(() => (window.__game as ExtendedDebugApi).cameraPosition());
+      expect(cameraDuring).not.toBeNull();
+      if (cameraDuring && baselineCamera) {
+        const dist = Math.hypot(cameraDuring.x - baselineCamera.x, cameraDuring.y - baselineCamera.y, cameraDuring.z - baselineCamera.z);
+        expect(dist).toBeGreaterThan(0.35);
+      }
+
+      const anchor = await page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id), npcId);
+      expect(anchor).not.toBeNull();
+      expect(anchor?.visible).toBeTruthy();
+      expect(anchor?.y ?? 0).toBeLessThan(1080 * 0.65);
+
+      await page.screenshot({ path: testInfo.outputPath('conversation-' + npcId + '.png') });
+
+      await page.keyboard.press('Escape');
+      await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('free');
+
+      const afterClose = await page.evaluate(() => (window.__game as ExtendedDebugApi).cameraPosition());
+      expect(afterClose).not.toBeNull();
+      if (afterClose && cameraDuring) {
+        const distBack = Math.hypot(afterClose.x - cameraDuring.x, afterClose.y - cameraDuring.y, afterClose.z - cameraDuring.z);
+        expect(distBack).toBeGreaterThan(0.25);
+      }
+    }
+  });
+
   for (const size of [
     { width: 1366, height: 768 },
     { width: 1920, height: 1080 },
   ]) {
-    test(`screenshot at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
+    test('screenshot at ' + size.width + 'x' + size.height, async ({ page }, testInfo) => {
       await page.setViewportSize(size);
       await openGame(page);
       const canvas = await page.locator('#app canvas').boundingBox();
       expect(canvas?.width).toBe(size.width);
       expect(canvas?.height).toBe(size.height);
-      await page.screenshot({ path: testInfo.outputPath(`runtime-${size.width}x${size.height}.png`) });
+      await page.screenshot({ path: testInfo.outputPath('runtime-' + size.width + 'x' + size.height + '.png') });
     });
   }
 });
@@ -80,9 +123,9 @@ test('the production build references no external URLs', () => {
   walk(DIST);
   expect(files.length).toBeGreaterThan(0);
   const external = files.flatMap((f) =>
-    (readFileSync(f, 'utf8').match(/https?:\/\/[^\s"'`)<>]+/g) ?? [])
+    (readFileSync(f, 'utf8').match(/https?:\/\/[^\s"'<>]+/g) ?? [])
       .filter((u) => !ALLOWED.test(u))
-      .map((u) => `${f}: ${u}`),
+      .map((u) => f + ': ' + u),
   );
   expect(external).toEqual([]);
 });

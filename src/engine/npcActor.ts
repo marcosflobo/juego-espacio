@@ -1,5 +1,6 @@
 import { BoxGeometry, Color, Group, Mesh, MeshLambertMaterial, SphereGeometry } from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { RobotLoader } from './robotLoader.ts';
+import type { RobotInstance } from './robotLoader.ts';
 import { damp, shortestAngle, wrapAngle } from './math.ts';
 
 const FALLBACK_VARIANT_COLORS: Readonly<Record<string, number>> = {
@@ -9,6 +10,7 @@ const FALLBACK_VARIANT_COLORS: Readonly<Record<string, number>> = {
   'robot-teal': 0x5ab6a8,
   'robot-blue': 0x6a8ad8,
 };
+const TURN_THRESHOLD = 0.1;
 
 function buildFallbackRobot(variantId: string): Group {
   const bodyColor = FALLBACK_VARIANT_COLORS[variantId] ?? 0xa2b0c2;
@@ -36,19 +38,6 @@ function buildFallbackRobot(variantId: string): Group {
   return group;
 }
 
-async function loadOptionalRobotModel(url: string | null): Promise<Group | null> {
-  if (!url) return null;
-  try {
-    const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync(url);
-    const group = new Group();
-    group.add(gltf.scene);
-    return group;
-  } catch {
-    return null;
-  }
-}
-
 export class NpcActor {
   readonly object = new Group();
   private talkPhase = 0;
@@ -57,6 +46,7 @@ export class NpcActor {
   private constructor(
     public readonly npcId: string,
     private readonly body: Group,
+    private readonly robot: RobotInstance | null,
   ) {
     this.object.add(body);
   }
@@ -64,28 +54,42 @@ export class NpcActor {
   static async create(options: {
     npcId: string;
     variantId: string;
-    modelUrl: string | null;
+    robotLoader: RobotLoader;
   }): Promise<NpcActor> {
-    const loaded = await loadOptionalRobotModel(options.modelUrl);
-    const body = loaded ?? buildFallbackRobot(options.variantId);
-    return new NpcActor(options.npcId, body);
+    try {
+      const robot = await options.robotLoader.createRobot(options.variantId);
+      const body = new Group();
+      body.add(robot.object);
+      return new NpcActor(options.npcId, body, robot);
+    } catch {
+      const body = buildFallbackRobot(options.variantId);
+      return new NpcActor(options.npcId, body, null);
+    }
   }
 
   update(dt: number, playerX: number, playerZ: number, talking: boolean): void {
+    let turning = false;
     if (talking) {
       const dx = playerX - this.object.position.x;
       const dz = playerZ - this.object.position.z;
       this.targetYaw = Math.atan2(dx, dz);
       const delta = shortestAngle(this.object.rotation.y, this.targetYaw);
       this.object.rotation.y = wrapAngle(this.object.rotation.y + damp(0, delta, 10, dt));
+      turning = Math.abs(delta) > TURN_THRESHOLD;
       this.talkPhase += dt * 5;
-      this.body.position.y = Math.sin(this.talkPhase) * 0.03;
+      if (!this.robot) this.body.position.y = Math.sin(this.talkPhase) * 0.03;
     } else {
       this.body.position.y = damp(this.body.position.y, 0, 10, dt);
     }
+
+    this.robot?.update(dt, { talking, turning });
   }
 
   dispose(): void {
+    if (this.robot) {
+      this.robot.dispose();
+      return;
+    }
     this.object.traverse((node) => {
       if (!(node instanceof Mesh)) return;
       node.geometry.dispose();
