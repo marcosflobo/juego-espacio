@@ -1,44 +1,30 @@
-import { Color, Fog } from 'three';
+import { Color, Fog, Vector3 } from 'three';
 import type { AssetManifest } from '../contracts/assets.ts';
 import type { PlanetContentFile, PlanetId } from '../contracts/content.ts';
 import type { FrameStats } from '../contracts/debug.ts';
 import type { EventBus } from '../contracts/events.ts';
+import type { CollisionProvider, PlanetSceneInstance } from '../contracts/planet-scene.ts';
 import type { GameSessionSnapshot } from '../contracts/session.ts';
+import type { WorldScreenBridge } from '../contracts/ui-bridge.ts';
+import type { RuntimeSceneManager } from '../scenes/runtime/index.ts';
 import { createCharacterWithFallback, CharacterLoader } from './characterLoader.ts';
 import type { CharacterInstance } from './character.ts';
 import { FrameStatsCollector } from './frameStats.ts';
 import { KeyboardInput, NO_MOVE_INTENT } from './input.ts';
+import { damp, shortestAngle, wrapAngle } from './math.ts';
 import { NpcActor } from './npcActor.ts';
 import { PlayerController } from './playerController.ts';
 import { ProximitySystem } from './proximity.ts';
 import { createRenderContext } from './renderContext.ts';
+import { RobotLoader } from './robotLoader.ts';
 import { ThirdPersonCamera } from './thirdPersonCamera.ts';
-import type { RuntimeSceneManager } from '../scenes/runtime/index.ts';
-import type { PlanetSceneInstance } from '../contracts/planet-scene.ts';
 
 const MAX_DELTA_SECONDS = 0.1;
 const AVATAR_FALLBACK_COLORS: Readonly<Record<string, number>> = {
   'avatar-a': 0x3f7fbf,
   'avatar-b': 0xd9822b,
 };
-
-export const DEV_ASSET_MANIFEST: AssetManifest = {
-  version: 1,
-  avatars: [
-    { id: 'avatar-a', name: { es: 'Avatar A' }, model: 'assets/test/avatar-a.glb' },
-    { id: 'avatar-b', name: { es: 'Avatar B' }, model: 'assets/test/avatar-b.glb' },
-  ],
-  humanoidAnimations: 'assets/test/animations.glb',
-  robotAnimations: 'assets/test/animations.glb',
-  robotVariants: [
-    { id: 'robot-red', base: 'assets/test/robot-base.glb' },
-    { id: 'robot-ochre', base: 'assets/test/robot-base.glb' },
-    { id: 'robot-white', base: 'assets/test/robot-base.glb' },
-    { id: 'robot-teal', base: 'assets/test/robot-base.glb' },
-    { id: 'robot-blue', base: 'assets/test/robot-base.glb' },
-  ],
-  audio: [],
-};
+const NPC_BUBBLE_HEIGHT = 1.3;
 
 interface ActiveScene {
   readonly planetId: PlanetId;
@@ -47,10 +33,12 @@ interface ActiveScene {
 }
 
 export interface GameEngine {
+  readonly bridge: WorldScreenBridge;
   frameStats(): FrameStats;
   teleport(x: number, z: number): void;
   teleportToNpc(npcId: string): void;
   playerPosition(): { x: number; z: number } | null;
+  cameraPosition(): { x: number; y: number; z: number } | null;
   dispose(): void;
 }
 
@@ -60,20 +48,12 @@ export interface GameEngineOptions {
   getSnapshot: () => GameSessionSnapshot;
   sceneManager: RuntimeSceneManager;
   planets: readonly PlanetContentFile[];
-  manifest?: AssetManifest;
+  manifest: AssetManifest;
 }
 
-function assetUrl(path: string): string {
-  return `${import.meta.env.BASE_URL}${path}`;
-}
-
-async function optionalRobotModelUrl(path: string): Promise<string | null> {
-  try {
-    const response = await fetch(assetUrl(path), { method: 'HEAD' });
-    return response.ok ? assetUrl(path) : null;
-  } catch {
-    return null;
-  }
+function makeAssetUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path.slice(1) : path;
+  return import.meta.env.BASE_URL + normalized;
 }
 
 function applyEnvironment(scene: PlanetSceneInstance, ctx: ReturnType<typeof createRenderContext>): void {
@@ -87,8 +67,17 @@ function applyEnvironment(scene: PlanetSceneInstance, ctx: ReturnType<typeof cre
   ctx.sunLight.position.set(env.sunLight.direction.x, env.sunLight.direction.y, env.sunLight.direction.z);
 }
 
+function lookYaw(fromX: number, fromZ: number, toX: number, toZ: number): number {
+  return Math.atan2(toX - fromX, toZ - fromZ);
+}
+
+function groundAt(collision: CollisionProvider, x: number, z: number, fallback: number): number {
+  const sampled = collision.groundHeight(x, z);
+  return sampled == null ? fallback : sampled;
+}
+
 export function createGameEngine(options: GameEngineOptions): GameEngine {
-  const manifest = options.manifest ?? DEV_ASSET_MANIFEST;
+  const manifest = options.manifest;
   const planetsById = new Map<PlanetId, PlanetContentFile>();
   for (const planet of options.planets) {
     planetsById.set(planet.planet.id, planet);
@@ -98,8 +87,11 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
   const input = new KeyboardInput();
   const frameStats = new FrameStatsCollector(120);
   const proximity = new ProximitySystem(options.bus);
-  const characterLoader = new CharacterLoader(assetUrl(manifest.humanoidAnimations));
-  const robotModelUrlPromise = optionalRobotModelUrl('assets/test/robot-base.glb');
+  const characterLoader = new CharacterLoader(makeAssetUrl(manifest.humanoidAnimations));
+  const robotLoader = new RobotLoader(manifest.robotAnimations, manifest.robotVariants, makeAssetUrl);
+
+  const bubbleWorld = new Vector3();
+  const bubbleClip = new Vector3();
 
   let drawCalls = 0;
   let triangles = 0;
@@ -133,7 +125,7 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     }
 
     const fallbackColor = AVATAR_FALLBACK_COLORS[entry.id] ?? 0x7087aa;
-    const loaded = await createCharacterWithFallback(characterLoader, assetUrl(entry.model), fallbackColor);
+    const loaded = await createCharacterWithFallback(characterLoader, makeAssetUrl(entry.model), fallbackColor);
     if (disposed || token !== loadToken) {
       loaded.dispose?.();
       return;
@@ -171,7 +163,7 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     const token = loadToken;
     unloadScene();
 
-    const instance = await options.sceneManager.loadById(content.planet.environment.sceneModule, assetUrl);
+    const instance = await options.sceneManager.loadById(content.planet.environment.sceneModule, makeAssetUrl);
     if (disposed || token !== loadToken) {
       instance.dispose();
       return;
@@ -186,17 +178,16 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     cameraFollow.snap(player);
 
     const npcActors = new Map<string, NpcActor>();
-    const robotModelUrl = await robotModelUrlPromise;
 
     for (const npc of content.npcs) {
       const spawn = instance.npcSpawns[npc.spawnId];
       if (!spawn) continue;
-      const actor = await NpcActor.create({ npcId: npc.id, variantId: npc.appearanceVariant, modelUrl: robotModelUrl });
+      const actor = await NpcActor.create({ npcId: npc.id, variantId: npc.appearanceVariant, robotLoader });
       if (disposed || token !== loadToken) {
         actor.dispose();
         continue;
       }
-      const y = instance.collision.groundHeight(spawn.position.x, spawn.position.z) ?? spawn.position.y;
+      const y = groundAt(instance.collision, spawn.position.x, spawn.position.z, spawn.position.y);
       actor.object.position.set(spawn.position.x, y, spawn.position.z);
       actor.object.rotation.y = spawn.yaw;
       ctx.scene.add(actor.object);
@@ -237,6 +228,42 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
 
   const unsubscribe = options.bus.on('session/changed', onSessionChanged);
 
+  const orientPlayerToNpc = (dt: number, npc: NpcActor): void => {
+    if (!player) return;
+    const targetYaw = lookYaw(player.x, player.z, npc.object.position.x, npc.object.position.z);
+    const before = player.yaw;
+    const delta = shortestAngle(player.yaw, targetYaw);
+    player.yaw = wrapAngle(player.yaw + damp(0, delta, 12, dt));
+    player.turnRate = shortestAngle(before, player.yaw) / Math.max(dt, 1e-4);
+  };
+
+  const bridge: WorldScreenBridge = {
+    npcBubbleAnchor(npcId: string) {
+      if (!activeScene) return null;
+      const actor = activeScene.npcActors.get(npcId);
+      if (!actor) return null;
+
+      actor.object.updateWorldMatrix(true, false);
+      bubbleWorld.setFromMatrixPosition(actor.object.matrixWorld);
+      bubbleWorld.y += NPC_BUBBLE_HEIGHT;
+      bubbleClip.copy(bubbleWorld).project(ctx.camera);
+
+      const width = ctx.renderer.domElement.clientWidth || ctx.renderer.domElement.width;
+      const height = ctx.renderer.domElement.clientHeight || ctx.renderer.domElement.height;
+      const x = (bubbleClip.x * 0.5 + 0.5) * width;
+      const y = (-bubbleClip.y * 0.5 + 0.5) * height;
+      const visible =
+        bubbleClip.z >= -1 &&
+        bubbleClip.z <= 1 &&
+        x >= 0 &&
+        x <= width &&
+        y >= 0 &&
+        y <= height;
+
+      return { x, y, visible };
+    },
+  };
+
   let lastTime: number | null = null;
   ctx.renderer.setAnimationLoop((time: number) => {
     const frameMs = lastTime == null ? 0 : time - lastTime;
@@ -249,14 +276,30 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       const movementIntent = snapshot.exploration === 'free' ? input.intent() : NO_MOVE_INTENT;
       player.update(dt, movementIntent);
 
+      let activeConversationActor: NpcActor | null = null;
+      for (const pair of activeScene.npcActors.entries()) {
+        const npcId = pair[0];
+        const actor = pair[1];
+        const talking = snapshot.activeNpcId === npcId;
+        if (talking) activeConversationActor = actor;
+        actor.update(dt, player.x, player.z, talking);
+      }
+
+      if (activeConversationActor && snapshot.exploration === 'conversation') {
+        orientPlayerToNpc(dt, activeConversationActor);
+        cameraFollow.setConversationTarget({
+          x: activeConversationActor.object.position.x,
+          y: activeConversationActor.object.position.y,
+          z: activeConversationActor.object.position.z,
+        });
+      } else {
+        cameraFollow.setConversationTarget(null);
+      }
+
       if (avatar) {
         avatar.object.position.set(player.x, player.y, player.z);
         avatar.object.rotation.y = player.yaw;
         avatar.update(dt, { forwardSpeed: player.measuredForwardSpeed, turnRate: player.turnRate });
-      }
-
-      for (const [npcId, actor] of activeScene.npcActors) {
-        actor.update(dt, player.x, player.z, snapshot.activeNpcId === npcId);
       }
 
       proximity.update(player.x, player.z, activeScene.npcActors);
@@ -273,6 +316,8 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
   });
 
   const api: GameEngine = {
+    bridge,
+
     frameStats(): FrameStats {
       return frameStats.toContract(drawCalls, triangles);
     },
@@ -290,13 +335,18 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       const yaw = npc.object.rotation.y;
       const x = npc.object.position.x - Math.sin(yaw) * 2.1;
       const z = npc.object.position.z - Math.cos(yaw) * 2.1;
-      player.teleport(x, z, player.yaw);
+      player.teleport(x, z, lookYaw(x, z, npc.object.position.x, npc.object.position.z));
       cameraFollow.snap(player);
     },
 
     playerPosition(): { x: number; z: number } | null {
       if (!player) return null;
       return { x: player.x, z: player.z };
+    },
+
+    cameraPosition(): { x: number; y: number; z: number } | null {
+      if (!cameraFollow) return null;
+      return { x: cameraFollow.camera.position.x, y: cameraFollow.camera.position.y, z: cameraFollow.camera.position.z };
     },
 
     dispose(): void {

@@ -1,9 +1,11 @@
+import type { AssetManifest } from './contracts/assets.ts';
 import type { AnswerId, DialogueFile, PlanetContentFile, PlanetId } from './contracts/content.ts';
 import type { FrameStats, GameDebugApi } from './contracts/debug.ts';
 import type { GameSessionSnapshot } from './contracts/session.ts';
+import type { ScreenPoint } from './contracts/ui-bridge.ts';
 import { createGameCore } from './core/index.ts';
-import { createGameEngine } from './engine/index.ts';
 import { mountDevConversationInput } from './engine/devConversationInput.ts';
+import { createGameEngine } from './engine/index.ts';
 import { createRuntimeSceneManager } from './scenes/runtime/index.ts';
 import marsContent from '../data/content/mars/content.json';
 import dialogueFile from '../data/common/dialogue.json';
@@ -11,12 +13,20 @@ import dialogueFile from '../data/common/dialogue.json';
 const app = document.getElementById('app');
 
 if (app) {
+  void bootstrap(app);
+}
+
+async function bootstrap(appRoot: HTMLElement): Promise<void> {
   document.body.style.margin = '0';
   document.body.style.overflow = 'hidden';
-  Object.assign(app.style, { position: 'fixed', inset: '0' });
+  Object.assign(appRoot.style, { position: 'fixed', inset: '0' });
+
+  const isDebugBuild = import.meta.env.DEV || import.meta.env.VITE_E2E === '1';
+  const hasDevInputFlag = new URLSearchParams(window.location.search).has('devinput');
 
   const planets: PlanetContentFile[] = [marsContent as unknown as PlanetContentFile];
   const dialogue = dialogueFile as unknown as DialogueFile;
+  const manifest = await fetchJson<AssetManifest>('assets/manifest.json');
 
   const core = createGameCore({
     planets,
@@ -26,19 +36,29 @@ if (app) {
 
   const sceneManager = createRuntimeSceneManager();
   const engine = createGameEngine({
-    container: app,
+    container: appRoot,
     bus: core.bus,
     getSnapshot: () => core.snapshot(),
     sceneManager,
     planets,
+    manifest,
   });
 
-  const devInput = mountDevConversationInput(core.bus, () => core.snapshot());
+  const devInput = isDebugBuild && hasDevInputFlag ? mountDevConversationInput(core.bus, () => core.snapshot()) : null;
 
-  const isDebugBuild = import.meta.env.DEV || import.meta.env.VITE_E2E === '1';
+  const uiRoot = ensureUiRoot();
+
+  // UI_INTEGRATION_INSERTION_POINT (orchestrator):
+  // 1) load data/common/ui.json
+  // 2) mountUi({ root: uiRoot, bus, getSnapshot, planets, dialogue, manifest, strings, bridge: engine.bridge, audio })
 
   if (isDebugBuild) {
-    const debugApi: GameDebugApi & { playerPosition(): { x: number; z: number } | null; endGame(): void } = {
+    const debugApi: GameDebugApi & {
+      playerPosition(): { x: number; z: number } | null;
+      cameraPosition(): { x: number; y: number; z: number } | null;
+      npcBubbleAnchor(npcId: string): ScreenPoint | null;
+      endGame(): void;
+    } = {
       snapshot: () => core.snapshot(),
       frameStats: () => engine.frameStats(),
       async quickStart(avatarId: string, planetId: PlanetId): Promise<void> {
@@ -75,20 +95,44 @@ if (app) {
       playerPosition(): { x: number; z: number } | null {
         return engine.playerPosition();
       },
+      cameraPosition(): { x: number; y: number; z: number } | null {
+        return engine.cameraPosition();
+      },
+      npcBubbleAnchor(npcId: string): ScreenPoint | null {
+        return engine.bridge.npcBubbleAnchor(npcId);
+      },
       endGame(): void {
         core.bus.emit('cmd/end-game', {});
       },
     };
 
     window.__game = debugApi;
-    mountDevOverlay(app, () => core.snapshot(), () => engine.frameStats());
+    mountDevOverlay(uiRoot, () => core.snapshot(), () => engine.frameStats());
   }
 
   window.addEventListener('beforeunload', () => {
-    devInput.dispose();
+    devInput?.dispose();
     engine.dispose();
     core.dispose();
   });
+}
+
+function ensureUiRoot(): HTMLElement {
+  const root = document.createElement('div');
+  root.id = 'ui-root';
+  Object.assign(root.style, {
+    position: 'fixed',
+    inset: '0',
+  });
+  document.body.appendChild(root);
+  return root;
+}
+
+async function fetchJson<T>(path: string): Promise<T> {
+  const normalized = path.startsWith('/') ? path.slice(1) : path;
+  const response = await fetch(import.meta.env.BASE_URL + normalized);
+  if (!response.ok) throw new Error('Failed to load ' + normalized + ': ' + response.status);
+  return (await response.json()) as T;
 }
 
 function mountDevOverlay(
@@ -100,7 +144,7 @@ function mountDevOverlay(
   Object.assign(overlay.style, {
     position: 'fixed',
     top: '8px',
-    left: '8px',
+    right: '8px',
     margin: '0',
     padding: '6px 8px',
     font: '12px/1.35 ui-monospace, Menlo, Consolas, monospace',
@@ -117,11 +161,30 @@ function mountDevOverlay(
     const s = snapshot();
     const f = stats();
     overlay.textContent =
-      `screen ${s.screen}  exploration ${s.exploration}  planet ${s.planetId ?? '-'}  npc ${s.activeNpcId ?? '-'}
-` +
-      `score ${s.stats.score}  answers ${s.stats.totalAnswers}  accuracy ${s.stats.accuracyPercent?.toFixed(1) ?? '—'}
-` +
-      `fps ${f.fps.toFixed(0)}  p95 ${f.frameMsP95.toFixed(2)} ms  calls ${f.drawCalls}  tris ${f.triangles}`;
+      'screen ' +
+      s.screen +
+      '  exploration ' +
+      s.exploration +
+      '  planet ' +
+      (s.planetId ?? '-') +
+      '  npc ' +
+      (s.activeNpcId ?? '-') +
+      '\n' +
+      'score ' +
+      s.stats.score +
+      '  answers ' +
+      s.stats.totalAnswers +
+      '  accuracy ' +
+      (s.stats.accuracyPercent?.toFixed(1) ?? '—') +
+      '\n' +
+      'fps ' +
+      f.fps.toFixed(0) +
+      '  p95 ' +
+      f.frameMsP95.toFixed(2) +
+      ' ms  calls ' +
+      f.drawCalls +
+      '  tris ' +
+      f.triangles;
   };
 
   const timer = window.setInterval(refresh, 200);
