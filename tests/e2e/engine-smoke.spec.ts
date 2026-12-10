@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
+import type { PlanetId } from '../../src/contracts/content.ts';
 import { expect, test } from './fixtures.ts';
 
 const DIST = resolve(import.meta.dirname, '../../dist');
@@ -30,11 +31,47 @@ type ExtendedDebugApi = Window['__game'] & {
   framingReport: (npcId: string) => FramingReport | null;
 };
 
-async function openGame(page: Page): Promise<void> {
+interface PlanetEntry {
+  status?: string;
+  planet?: { id?: PlanetId };
+  npcs?: Array<{ id?: string }>;
+}
+
+interface PlayablePlanet {
+  id: PlanetId;
+  npcIds: string[];
+}
+
+function loadPlayablePlanets(): PlayablePlanet[] {
+  const contentRoot = resolve(import.meta.dirname, '../../data/content');
+  const planets: PlayablePlanet[] = [];
+  for (const entry of readdirSync(contentRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const path = join(contentRoot, entry.name, 'content.json');
+    const content = JSON.parse(readFileSync(path, 'utf8')) as PlanetEntry;
+    if (content.status !== 'complete') continue;
+    const planetId = content.planet?.id;
+    if (!planetId) continue;
+    const npcIds = (content.npcs ?? []).map((npc) => npc.id).filter((id): id is string => Boolean(id));
+    if (npcIds.length > 0) {
+      planets.push({ id: planetId, npcIds });
+    }
+  }
+  planets.sort((a, b) => a.id.localeCompare(b.id));
+  return planets;
+}
+
+const PLAYABLE_PLANETS = loadPlayablePlanets();
+const FRAMING_VIEWPORTS = [
+  { width: 1366, height: 768 },
+  { width: 1920, height: 1080 },
+] as const;
+
+async function openGame(page: Page, planetId: PlanetId = 'mars' as PlanetId): Promise<void> {
   await page.goto('/?devinput=1');
   await expect(page.locator('#app canvas')).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window.__game ? 'ready' : 'missing')), { timeout: BOOT_TIMEOUT }).toBe('ready');
-  await page.evaluate(() => window.__game!.quickStart('explorer-1', 'mars'));
+  await page.evaluate((id) => window.__game!.quickStart('explorer-1', id), planetId);
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
 }
 
@@ -102,49 +139,59 @@ test.describe('runtime engine', () => {
     }
   });
 
-  test('conversation framing passes metrics for all Mars NPCs and camera restores', async ({ page }, testInfo) => {
-    await openGame(page);
+  test('conversation framing passes metrics for every playable planet and viewport', async ({ page }, testInfo) => {
+    test.setTimeout(240_000);
+    expect(PLAYABLE_PLANETS.length).toBeGreaterThan(0);
 
-    const npcIds = ['mars-npc-01', 'mars-npc-02', 'mars-npc-03', 'mars-npc-04', 'mars-npc-05'];
+    for (const size of FRAMING_VIEWPORTS) {
+      await page.setViewportSize(size);
+      await openGame(page, PLAYABLE_PLANETS[0]!.id);
 
-    for (const npcId of npcIds) {
-      await page.evaluate((id) => window.__game!.teleportToNpc(id), npcId);
-      await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('conversation');
-      await expect.poll(() => page.evaluate(() => window.__game!.snapshot().activeNpcId), { timeout: BOOT_TIMEOUT }).toBe(npcId);
+      const canvas = await page.locator('#app canvas').boundingBox();
+      expect(canvas?.width).toBe(size.width);
+      expect(canvas?.height).toBe(size.height);
 
-      await expect
-        .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id)?.visible ?? false, npcId), { timeout: 5_000 })
-        .toBe(true);
+      for (const planet of PLAYABLE_PLANETS) {
+        await page.evaluate((planetId) => window.__game!.quickStart('explorer-1', planetId), planet.id);
+        await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
+        await expect.poll(() => page.evaluate(() => window.__game!.snapshot().planetId), { timeout: BOOT_TIMEOUT }).toBe(planet.id);
 
-      await expect
-        .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId), { timeout: 8_000 })
-        .toMatchObject({ passes: true });
+        for (const npcId of planet.npcIds) {
+          await page.evaluate((id) => window.__game!.teleportToNpc(id), npcId);
+          await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('conversation');
+          await expect.poll(() => page.evaluate(() => window.__game!.snapshot().activeNpcId), { timeout: BOOT_TIMEOUT }).toBe(npcId);
 
-      const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
-      expect(report).not.toBeNull();
-      expect(report?.npcId).toBe(npcId);
-      expect(report?.npcHead?.visible).toBeTruthy();
-      expect(report?.npcBodyCenter?.visible).toBeTruthy();
-      expect(report?.avatarCenter?.visible).toBeTruthy();
-      expect(report?.npcInUpper60).toBeTruthy();
-      expect(report?.cameraAboveGround).toBeTruthy();
-      expect(report?.lineOfSightClear).toBeTruthy();
-      expect(report?.overlapRatio ?? 1).toBeLessThanOrEqual(0.15);
-      expect(report?.npcHead?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
-      expect(report?.npcBodyCenter?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
+          await expect
+            .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id)?.visible ?? false, npcId), { timeout: 5_000 })
+            .toBe(true);
 
-      await page.screenshot({ path: testInfo.outputPath('conversation-' + npcId + '.png') });
+          await expect
+            .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId), { timeout: 8_000 })
+            .toMatchObject({ passes: true });
 
-      await page.keyboard.press('Escape');
-      await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('free');
+          const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
+          expect(report).not.toBeNull();
+          expect(report?.npcId).toBe(npcId);
+          expect(report?.npcHead?.visible).toBeTruthy();
+          expect(report?.npcBodyCenter?.visible).toBeTruthy();
+          expect(report?.avatarCenter?.visible).toBeTruthy();
+          expect(report?.npcInUpper60).toBeTruthy();
+          expect(report?.cameraAboveGround).toBeTruthy();
+          expect(report?.lineOfSightClear).toBeTruthy();
+          expect(report?.overlapRatio ?? 1).toBeLessThanOrEqual(0.15);
+          expect(report?.npcHead?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
+          expect(report?.npcBodyCenter?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
+
+          await page.screenshot({ path: testInfo.outputPath('conversation-' + planet.id + '-' + npcId + '-' + size.width + 'x' + size.height + '.png') });
+
+          await page.keyboard.press('Escape');
+          await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('free');
+        }
+      }
     }
-
   });
 
-  for (const size of [
-    { width: 1366, height: 768 },
-    { width: 1920, height: 1080 },
-  ]) {
+  for (const size of FRAMING_VIEWPORTS) {
     test('screenshot at ' + size.width + 'x' + size.height, async ({ page }, testInfo) => {
       await page.setViewportSize(size);
       await openGame(page);
@@ -157,7 +204,7 @@ test.describe('runtime engine', () => {
 });
 
 test('the production build references no external URLs', () => {
-  const ALLOWED = /^https?:\/\/(localhost|127\.0\.0\.1|science\.nasa\.gov|nssdc\.gsfc\.nasa\.gov|www\.esa\.int)([:/]|$)|^http:\/\/www\.w3\.org\//;
+  const ALLOWED = /^https?:\/\/(localhost|127\.0\.0\.1|science\.nasa\.gov|nssdc\.gsfc\.nasa\.gov|www\.esa\.int|arxiv\.org|www\.science\.org|hal\.science)([:/]|$)|^http:\/\/www\.w3\.org\//;
   const files: string[] = [];
   const walk = (dir: string): void => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
