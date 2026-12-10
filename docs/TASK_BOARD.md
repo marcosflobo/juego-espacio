@@ -27,7 +27,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 |---|---|---|---|---|
 | F1-01a | Núcleo de reglas `src/core` (`createGameCore`, bus, RNG) — worktree `wt/f1-core` | game-engineer | contrato v1.1 | EN CURSO |
 | F1-01b | Promover el spike a `src/engine` (bucle, renderizador, entrada, carga de recursos, proximidad, `window.__game`) | game-engineer | F1-01a | PENDIENTE |
-| F1-02 | Contenido completo de Marte (3 NPC y 3 preguntas más) y revisión | science-author → science-reviewer | esquema | EN CURSO |
+| F1-02 | Contenido completo de Marte (3 NPC y 3 preguntas más) y revisión | science-author → science-reviewer | esquema | HECHA (5/5 aprobadas tras 2 rondas de revisión) |
 | F1-03 | Música de Marte y efectos de juego | audio-designer | ADR-004 | HECHA (analyze PASS ×7, determinista) |
 | F1-04 | Robot NPC base, piezas y `robot-animations.glb` (`idle`, `turn`, `talk`) | asset-pipeline → character-artist | PIPELINE | PENDIENTE |
 | F1-05 | Favicon e `index.html` base de la UI | ui-engineer | — | PENDIENTE |

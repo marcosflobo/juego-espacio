@@ -1,6 +1,6 @@
 {
   "$schema": "../../schema/content.schema.json",
-  "status": "draft",
+  "status": "complete",
   "planet": {
     "id": "mars",
     "order": 4,
@@ -22,11 +22,14 @@
       { "es": "Por qué Marte es rojo: la oxidación del hierro" },
       { "es": "Una atmósfera fina de dióxido de carbono" },
       { "es": "Olympus Mons y Valles Marineris, récords del sistema solar" },
-      { "es": "Las huellas de un pasado con agua líquida" }
+      { "es": "Las huellas de un pasado con agua líquida" },
+      { "es": "Fobos y Deimos: lunas con forma de patata" },
+      { "es": "Sojourner, el primer rover que rodó por Marte" },
+      { "es": "Un año marciano: casi el doble que uno terrestre" }
     ],
     "environment": { "type": "surface", "sceneModule": "mars" },
     "audio": { "music": "music-mars", "ambience": [] },
-    "npcIds": ["mars-npc-01", "mars-npc-02"]
+    "npcIds": ["mars-npc-01", "mars-npc-02", "mars-npc-03", "mars-npc-04", "mars-npc-05"]
   },
   "npcs": [
     {
@@ -50,6 +53,39 @@
       "spawnId": "npc-2",
       "greeting": { "es": "Hola, soy Brisa, y tengo una pregunta para ti." },
       "questionId": "mars-q-02"
+    },
+    {
+      "id": "mars-npc-03",
+      "planetId": "mars",
+      "name": { "es": "Lunascopio" },
+      "description": { "es": "Un robot astrónomo con un telescopio plegable en el hombro que pasa las noches mirando el cielo marciano." },
+      "personality": { "es": "Soñador y un poco teatral; saluda a las lunas cada vez que salen por el horizonte." },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-3",
+      "greeting": { "es": "Hola, soy Lunascopio, y tengo una pregunta para ti." },
+      "questionId": "mars-q-03"
+    },
+    {
+      "id": "mars-npc-04",
+      "planetId": "mars",
+      "name": { "es": "Rueditas" },
+      "description": { "es": "Una robot exploradora sobre seis ruedas que guarda un álbum con fotos de todas las misiones a Marte." },
+      "personality": { "es": "Curiosa y conversadora; presume de conocer cada huella de rueda que hay en el planeta." },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-4",
+      "greeting": { "es": "Hola, soy Rueditas, y tengo una pregunta para ti." },
+      "questionId": "mars-q-04"
+    },
+    {
+      "id": "mars-npc-05",
+      "planetId": "mars",
+      "name": { "es": "Calendario" },
+      "description": { "es": "Un robot relojero con engranajes a la vista que lleva la cuenta de los días y las estaciones de Marte." },
+      "personality": { "es": "Ordenado y puntual; se pone nervioso si alguien confunde un sol marciano con un día terrestre." },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-5",
+      "greeting": { "es": "Hola, soy Calendario, y tengo una pregunta para ti." },
+      "questionId": "mars-q-05"
     }
   ],
   "questions": [
@@ -93,6 +129,74 @@
       ],
       "verifiedAt": "2026-12-10",
       "review": { "status": "approved", "reviewer": "science-reviewer", "date": "2026-12-10", "notes": "Aprobada tras corrección de porcentajes (revisión piloto F0-08)" }
+    },
+    {
+      "id": "mars-q-03",
+      "planetId": "mars",
+      "npcId": "mars-npc-03",
+      "category": "moons-rings",
+      "difficulty": 1,
+      "text": { "es": "¿Qué pareja está formada por lunas de Marte?" },
+      "answers": [
+        { "id": "a", "text": { "es": "Ío y Europa" } },
+        { "id": "b", "text": { "es": "Titán y Encélado" } },
+        { "id": "c", "text": { "es": "Fobos y Deimos" } }
+      ],
+      "correctAnswerId": "c",
+      "explanation": { "es": "Las lunas de Marte son Fobos y Deimos, dos rocas pequeñas con forma de patata; se cree que podrían ser asteroides capturados por el planeta. Sus nombres vienen de la mitología griega y están ligados a Ares, el dios griego de la guerra (Marte para los romanos). Ío y Europa son lunas de Júpiter, y Titán y Encélado, de Saturno." },
+      "sources": [
+        { "title": "Moons of Mars", "publisher": "NASA Science", "url": "https://science.nasa.gov/mars/moons/", "accessed": "2026-12-10" },
+        { "title": "Mars Facts", "publisher": "NASA Science", "url": "https://science.nasa.gov/mars/facts/", "accessed": "2026-12-10" },
+        { "title": "Jupiter Moons", "publisher": "NASA Science", "url": "https://science.nasa.gov/jupiter/moons/", "accessed": "2026-12-10" },
+        { "title": "Saturn Moons", "publisher": "NASA Science", "url": "https://science.nasa.gov/saturn/moons/", "accessed": "2026-12-10" },
+        { "title": "Enceladus", "publisher": "NASA Science", "url": "https://science.nasa.gov/saturn/moons/enceladus/", "accessed": "2026-12-10" }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": { "status": "approved", "reviewer": "science-reviewer", "date": "2026-12-10", "notes": "Aprobada tras re-revisión F1-02-R" }
+    },
+    {
+      "id": "mars-q-04",
+      "planetId": "mars",
+      "npcId": "mars-npc-04",
+      "category": "exploration",
+      "difficulty": 3,
+      "text": { "es": "¿Cómo se llamaba el primer vehículo robótico que rodó por la superficie de Marte?" },
+      "answers": [
+        { "id": "a", "text": { "es": "Sojourner" } },
+        { "id": "b", "text": { "es": "Curiosity" } },
+        { "id": "c", "text": { "es": "Perseverance" } }
+      ],
+      "correctAnswerId": "a",
+      "explanation": { "es": "Sojourner llegó a Marte en julio de 1997 con la misión Mars Pathfinder de la NASA: pesaba unos 10 kg y medía apenas 30 cm de alto, como una mochila con ruedas. El módulo rebotó sobre unas bolsas de aire gigantes que amortiguaron el impacto. Curiosity no llegó hasta 2012 y Perseverance, hasta 2021." },
+      "sources": [
+        { "title": "Mars Pathfinder", "publisher": "NASA Science", "url": "https://science.nasa.gov/mission/mars-pathfinder/", "accessed": "2026-12-10" },
+        { "title": "Mars Science Laboratory: Curiosity Rover", "publisher": "NASA Science", "url": "https://science.nasa.gov/mission/msl-curiosity/", "accessed": "2026-12-10" },
+        { "title": "Mars 2020: Perseverance Rover", "publisher": "NASA Science", "url": "https://science.nasa.gov/mission/mars-2020-perseverance/", "accessed": "2026-12-10" }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": { "status": "approved", "reviewer": "science-reviewer", "date": "2026-12-10", "notes": "Aprobada tras re-revisión F1-02-R" }
+    },
+    {
+      "id": "mars-q-05",
+      "planetId": "mars",
+      "npcId": "mars-npc-05",
+      "category": "physical",
+      "difficulty": 2,
+      "text": { "es": "¿Cuánto tarda Marte, más o menos, en dar una vuelta completa alrededor del Sol?" },
+      "answers": [
+        { "id": "a", "text": { "es": "Unos 365 días terrestres" } },
+        { "id": "b", "text": { "es": "Unos 687 días terrestres" } },
+        { "id": "c", "text": { "es": "Unos 88 días terrestres" } }
+      ],
+      "correctAnswerId": "b",
+      "explanation": { "es": "Un año marciano dura unos 687 días terrestres, casi el doble que el nuestro, porque Marte está más lejos del Sol, recorre una órbita más larga y, de media, avanza más despacio que la Tierra. Por eso sus estaciones también duran más; y como su órbita es bastante alargada, no todas duran lo mismo. Los 365 días son el año de la Tierra y los 88, el de Mercurio." },
+      "sources": [
+        { "title": "Mars Facts", "publisher": "NASA Science", "url": "https://science.nasa.gov/mars/facts/", "accessed": "2026-12-10" },
+        { "title": "Mars Fact Sheet", "publisher": "NASA NSSDCA", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html", "accessed": "2026-12-10" },
+        { "title": "Mercury Facts", "publisher": "NASA Science", "url": "https://science.nasa.gov/mercury/facts/", "accessed": "2026-12-10" }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": { "status": "approved", "reviewer": "science-reviewer", "date": "2026-12-10", "notes": "Aprobada F1-02-R" }
     }
   ]
 }
