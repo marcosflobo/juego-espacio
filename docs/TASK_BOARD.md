@@ -46,14 +46,14 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Abierto (F3, esperado) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Abierto (F3) |
 
-## Fase 2–3 — Siguiente oleada propuesta
+## Fase 2–3 — Vertical slice de Marte (EN CURSO)
 
-| ID | Tarea | Responsable | Depende de |
-|---|---|---|---|
-| F3-01 | UI del vertical slice: portada, selección de avatar (2 de prueba), selección de planeta provisional, HUD con «Terminar partida», bocadillo, ventana de preguntas (1/2/3, ESC, botón de cierre), pantalla de resultados | ui-engineer (worktree) | F1 |
-| F3-02 | Escenario de referencia de Marte (`src/scenes/planets/mars`) que sustituye a `dev-terrain` | environment-artist (worktree) | F1, PIPELINE |
-| F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 |
-| F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 |
-| F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 |
-| F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 |
+| ID | Tarea | Responsable | Depende de | Estado |
+|---|---|---|---|---|
+| F3-01 | UI del vertical slice: portada, selección de avatar (2 de prueba), selección de planeta provisional, HUD con «Terminar partida», bocadillo, ventana de preguntas (1/2/3, ESC, botón de cierre), pantalla de resultados | ui-engineer (worktree) | F1 | EN CURSO (wt/f3-ui) |
+| F3-02 | Escenario de referencia de Marte (`src/scenes/planets/mars`) que sustituye a `dev-terrain` | environment-artist (worktree) | F1, PIPELINE | HECHA (merge; 23 draw calls, 60 FPS) |
+| F3-03 | Encuadre de conversación (D-006), orientación del NPC y recoloreado de variantes de robot | game-engineer | F1 | EN CURSO (wt/f3-engine) |
+| F3-04 | Reproductor de audio (`src/audio`, `AudioService`) conectado a `audio/cue` | audio-designer | F1-03 | PENDIENTE |
+| F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
+| F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | PENDIENTE |
 

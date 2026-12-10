@@ -39,17 +39,18 @@ test.describe('runtime engine', () => {
     await page.keyboard.up('ArrowUp');
   });
 
-  test('an obstacle blocks the player', async ({ page }) => {
+  test('the world edge blocks the player', async ({ page }) => {
+    // Scene-agnostic: every CollisionProvider must block out-of-bounds cells (contract planet-scene.ts).
     await openGame(page);
-    await page.evaluate(() => window.__game!.teleport(0, 6.5));
+    await page.evaluate(() => window.__game!.teleport(0, 26));
 
     await page.keyboard.down('ArrowUp');
-    await page.waitForTimeout(1700);
+    await page.waitForTimeout(2500);
     await page.keyboard.up('ArrowUp');
 
     const end = await playerPos(page);
     expect(end).not.toBeNull();
-    expect((end as { x: number; z: number }).z).toBeLessThan(7.7);
+    expect((end as { x: number; z: number }).z).toBeLessThan(30);
   });
 
   for (const size of [
