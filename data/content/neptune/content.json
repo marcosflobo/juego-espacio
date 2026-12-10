@@ -1,0 +1,592 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "neptune",
+    "order": 8,
+    "name": {
+      "es": "Neptuno"
+    },
+    "classification": "ice-giant",
+    "summary": {
+      "es": "El gigante de hielo más alejado del Sol: un mundo azul, oscuro y helado, sin suelo firme, con los vientos atmosféricos más rápidos observados entre los ocho planetas."
+    },
+    "description": {
+      "es": "Neptuno es el octavo planeta y el más alejado del Sol de los ocho reconocidos por la UAI (Unión Astronómica Internacional); en 2006, la UAI clasificó a Plutón como planeta enano. Está unas 30 veces más lejos del Sol que la Tierra, tanto que no se ve a simple vista y su mediodía nos parecería un atardecer apagado. Es un gigante de hielo, como Urano, y casi cuatro veces más ancho que la Tierra: no tiene una superficie sólida, y si una nave intentara bajar entre sus nubes, la enorme presión acabaría destruyéndola. En el juego observas Neptuno desde una plataforma flotante ficticia: no aterrizas en el planeta. Desde ella se ve su color azul verdoso, al que contribuye el metano de su atmósfera, y, con mucha paciencia, sus anillos finos y débiles. Fue el primer planeta localizado a partir de una predicción matemática, en 1846, y la nave Voyager 2 lo sobrevoló en 1989; desde entonces se ha seguido observando desde lejos con telescopios como el Hubble y el James Webb."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 49 500 km en el ecuador, casi 4 veces el de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Masa"
+        },
+        "value": {
+          "es": "Unas 17 veces la de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Densidad media"
+        },
+        "value": {
+          "es": "Unos 1640 kg/m³; es el más denso de los cuatro planetas gigantes"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día"
+        },
+        "value": {
+          "es": "Unas 16 horas (16,11 horas, medidas siguiendo el giro de su campo magnético con datos de Voyager 2), porque no tiene superficie en la que fijarse"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 165 años terrestres (unos 60 190 días). En 2011 completó su primera vuelta al Sol desde su descubrimiento en 1846"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 4500 millones de km (unas 30 veces la distancia Tierra-Sol); la luz del Sol tarda unas 4 horas en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Inclinación del eje"
+        },
+        "value": {
+          "es": "Unos 28°, parecida a la de la Tierra y Marte, así que también tiene estaciones; como su año es tan largo, cada estación dura más de 40 años"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura a 1 bar"
+        },
+        "value": {
+          "es": "Unos −201 °C en la capa de la atmósfera donde la presión es de 1 bar, parecida a la del nivel del mar en la Tierra; más arriba, donde la presión es de 0,1 bar, unos −218 °C. Neptuno no tiene superficie en la que medirla"
+        }
+      },
+      {
+        "label": {
+          "es": "Superficie"
+        },
+        "value": {
+          "es": "No tiene superficie sólida: según los modelos, su atmósfera se extiende hasta grandes profundidades y se va mezclando con un fluido denso de agua y otros «hielos» sobre un núcleo sólido"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas"
+        },
+        "value": {
+          "es": "El recuento llegó a 16 lunas reconocidas en febrero de 2024, según el catálogo de satélites del JPL de la NASA (consulta: 10 de diciembre de 2026); Tritón es la mayor. Dos aún no tienen nombre; las demás llevan nombres de dioses y ninfas del mar de la mitología griega"
+        }
+      },
+      {
+        "label": {
+          "es": "Anillos"
+        },
+        "value": {
+          "es": "Tiene al menos cinco anillos principales, finos y débiles. En Adams, el más externo, parte del polvo se concentra en arcos que cambian con el tiempo"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Formada sobre todo por hidrógeno (cerca del 80 % por volumen) y helio (cerca del 19 % por volumen), con una pequeña proporción de metano (cerca del 1,5 % por volumen); estas cifras son orientativas y tienen incertidumbre. El metano absorbe la parte roja de la luz del Sol, y por eso el planeta se ve azul verdoso. Muchas imágenes de Voyager 2 lo muestran de un azul intenso porque se retocaron para resaltar sus nubes; en 2024, un equipo dirigido desde la Universidad de Oxford reprocesó imágenes de Voyager 2 usando observaciones del Hubble y del VLT, y mostró que el color visible de Neptuno y Urano es muy parecido, con Neptuno algo más azul, algo que su modelo atribuye a una capa de neblina más fina. Es una atmósfera muy fría: en la capa donde la presión es de 1 bar ronda los −201 °C. Aun así, a 10 de diciembre de 2026 tiene los vientos atmosféricos más rápidos observados entre los ocho planetas: pueden superar los 2000 km/h y arrastran nubes de metano helado. En 1989, Voyager 2 fotografió una enorme tormenta oscura, la Gran Mancha Oscura, que en 1994 ya había desaparecido; desde entonces han aparecido otras manchas oscuras. Cuanto más se baja, más aumenta la presión, sin que haya ningún suelo en el que posarse."
+    },
+    "topics": [
+      {
+        "es": "Los vientos atmosféricos más rápidos observados entre los ocho planetas"
+      },
+      {
+        "es": "El primer planeta localizado a partir de una predicción matemática, en 1846"
+      },
+      {
+        "es": "Un año de unos 165 años terrestres y estaciones de más de 40 años"
+      },
+      {
+        "es": "Tritón, una gran luna que orbita en sentido contrario al giro de Neptuno"
+      },
+      {
+        "es": "La Gran Mancha Oscura y las tormentas que aparecen y desaparecen"
+      },
+      {
+        "es": "El metano y el color visible de Neptuno y Urano"
+      },
+      {
+        "es": "Anillos finos con arcos de polvo que cambian con el tiempo"
+      },
+      {
+        "es": "Voyager 2 sobrevoló Neptuno en 1989"
+      }
+    ],
+    "environment": {
+      "type": "atmospheric-platform",
+      "sceneModule": "neptune"
+    },
+    "audio": {
+      "music": "music-neptune",
+      "ambience": []
+    },
+    "npcIds": [
+      "neptune-npc-01",
+      "neptune-npc-02",
+      "neptune-npc-03",
+      "neptune-npc-04",
+      "neptune-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "neptune-npc-01",
+      "planetId": "neptune",
+      "name": {
+        "es": "Caracola"
+      },
+      "description": {
+        "es": "Una robot meteoróloga con una antena en espiral que anota cada cambio del tiempo que ve desde la plataforma."
+      },
+      "personality": {
+        "es": "Alegre y parlanchina; asegura que, si acercas el oído a su antena, se oye el mar."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Caracola, y tengo una pregunta para ti."
+      },
+      "questionId": "neptune-q-01"
+    },
+    {
+      "id": "neptune-npc-02",
+      "planetId": "neptune",
+      "name": {
+        "es": "Tridente"
+      },
+      "description": {
+        "es": "Un robot explorador con tres sensores en la cabeza que estudia las lunas que acompañan a Neptuno."
+      },
+      "personality": {
+        "es": "Orgulloso y teatral; presume de llevar el nombre del símbolo del dios del mar y recita mitos griegos a quien le escuche."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Tridente, y tengo una pregunta para ti."
+      },
+      "questionId": "neptune-q-02"
+    },
+    {
+      "id": "neptune-npc-03",
+      "planetId": "neptune",
+      "name": {
+        "es": "Plumilla"
+      },
+      "description": {
+        "es": "Una robot historiadora que copia a mano, con una pluma diminuta, los cuadernos de los astrónomos de otros siglos."
+      },
+      "personality": {
+        "es": "Meticulosa y soñadora; dice que cada descubrimiento esconde una buena historia y le encanta contarlas despacio."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Plumilla, y tengo una pregunta para ti."
+      },
+      "questionId": "neptune-q-03"
+    },
+    {
+      "id": "neptune-npc-04",
+      "planetId": "neptune",
+      "name": {
+        "es": "Tictac"
+      },
+      "description": {
+        "es": "Un robot relojero con varias esferas en el pecho que marcan la hora de distintos planetas a la vez."
+      },
+      "personality": {
+        "es": "Puntual y algo impaciente; siempre lleva la cuenta de cumpleaños, aniversarios y fechas raras."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Tictac, y tengo una pregunta para ti."
+      },
+      "questionId": "neptune-q-04"
+    },
+    {
+      "id": "neptune-npc-05",
+      "planetId": "neptune",
+      "name": {
+        "es": "Espuma"
+      },
+      "description": {
+        "es": "Una robot dibujante que pasa las horas en la barandilla de la plataforma haciendo bocetos de las nubes."
+      },
+      "personality": {
+        "es": "Risueña y creativa; pone nombres divertidos a las formas que ve en el cielo y guarda todos sus dibujos antiguos."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Espuma, y tengo una pregunta para ti."
+      },
+      "questionId": "neptune-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "neptune-q-01",
+      "planetId": "neptune",
+      "npcId": "neptune-npc-01",
+      "category": "atmosphere-temperature",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Cuál de estas afirmaciones sobre Neptuno es cierta entre los ocho planetas del sistema solar?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Es el planeta más grande de todos"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Tarda menos que ningún otro planeta en dar una vuelta sobre su eje"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Tiene los vientos atmosféricos más rápidos observados"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "En Neptuno se han observado vientos de más de 2000 km/h, los más rápidos entre los ocho planetas, aunque recibe muy poca energía del Sol. El planeta más grande es Júpiter, que además es el que gira más deprisa: da una vuelta sobre su eje en menos de 10 horas, y Neptuno tarda unas 16."
+      },
+      "sources": [
+        {
+          "title": "Neptune Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/neptune-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Planetary Fact Sheet - Metric",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01g-R"
+      },
+      "timeContext": {
+        "asOf": "2026-12-10",
+        "note": {
+          "es": "Récord según las mediciones disponibles a 10 de diciembre de 2026 (NASA y ficha NSSDC, vientos de hasta unos 580 m/s)."
+        }
+      }
+    },
+    {
+      "id": "neptune-q-02",
+      "planetId": "neptune",
+      "npcId": "neptune-npc-02",
+      "category": "moons-rings",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué tiene de raro Tritón, la luna más grande de Neptuno?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Recorre su órbita en sentido contrario al giro de Neptuno"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Es la luna más grande de todo el sistema solar"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Tiene una atmósfera más densa que la de la Tierra"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Tritón recorre su órbita en sentido contrario al giro de Neptuno: eso se llama órbita retrógrada. Esa órbita sugiere que Neptuno pudo capturarlo y que Tritón quizá procedía del cinturón de Kuiper. Su atmósfera, sobre todo de nitrógeno, es muy tenue, y la mayor luna del sistema solar es Ganímedes, de Júpiter. Voyager 2 observó géiseres allí en 1989."
+      },
+      "sources": [
+        {
+          "title": "Triton",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/moons/triton/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/neptune-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Ganymede",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/jupiter/moons/ganymede/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01g-R"
+      }
+    },
+    {
+      "id": "neptune-q-03",
+      "planetId": "neptune",
+      "npcId": "neptune-npc-03",
+      "category": "exploration",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Por qué es famoso el descubrimiento de Neptuno, en 1846?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Fue el primer planeta descubierto con la ayuda de un telescopio"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Fue el primer planeta localizado a partir de una predicción matemática"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Fue el primer planeta descubierto con la ayuda de una nave espacial"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Urano no se movía como esperaban los astrónomos, y Urbain Le Verrier calculó dónde debía estar el planeta desconocido que lo perturbaba; John Couch Adams, en Inglaterra, hizo cálculos independientes. La noche del 23 de septiembre de 1846, Galle apuntó el telescopio a la zona indicada por Le Verrier y d'Arrest comprobó que el objeto no figuraba en la carta estelar. El primer planeta descubierto con telescopio fue Urano, en 1781, y en 1846 no existían naves espaciales."
+      },
+      "sources": [
+        {
+          "title": "Neptune Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/neptune-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "175 Years Ago: Astronomers Discover Neptune, the Eighth Planet",
+          "publisher": "NASA History",
+          "url": "https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "The history behind the AIP logo",
+          "publisher": "Leibniz-Institut für Astrophysik Potsdam (AIP)",
+          "url": "https://www.aip.de/en/institute/history/the-history-behind-the-aip-logo/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Uranus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01g-R"
+      }
+    },
+    {
+      "id": "neptune-q-04",
+      "planetId": "neptune",
+      "npcId": "neptune-npc-04",
+      "category": "physical",
+      "difficulty": 3,
+      "text": {
+        "es": "Neptuno se descubrió en 1846. ¿Cuántas vueltas completas alrededor del Sol ha dado desde entonces?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Solo una, que terminó en el año 2011"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Ninguna, aún no ha terminado la primera"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Dos, una cada ochenta años"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "Neptuno tarda unos 165 años terrestres en dar una vuelta al Sol, así que completó su primera vuelta desde su descubrimiento en 2011 y no terminará la segunda hasta hacia 2176. Tarda tanto porque recorre una órbita enorme y, tan lejos del Sol, se mueve más despacio."
+      },
+      "sources": [
+        {
+          "title": "Neptune Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/neptune-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune: Exploration",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/exploration/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "timeContext": {
+        "asOf": "2026-12-10",
+        "note": {
+          "es": "A 10 de diciembre de 2026, Neptuno ha completado una sola vuelta al Sol desde su descubrimiento (1846–2011); la segunda terminará hacia 2176."
+        }
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01g-R"
+      }
+    },
+    {
+      "id": "neptune-q-05",
+      "planetId": "neptune",
+      "npcId": "neptune-npc-05",
+      "category": "phenomena",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué era la Gran Mancha Oscura que fotografió Voyager 2 en Neptuno en 1989?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Un cráter enorme en la superficie del planeta"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "La sombra de la luna Tritón sobre las nubes"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Una tormenta gigante en la atmósfera"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "Era una gran tormenta ovalada del hemisferio sur, cuyo eje largo, de unos 13 000 km, era comparable al diámetro de la Tierra. Las imágenes de Voyager 2 muestran cambios en un extremo de la mancha. Heidi Hammel explicó en el comunicado de Hubble de 1995 que la mancha cambiaba de forma mientras la circulación atmosférica la arrastraba; en 1994, el Hubble ya había comprobado que había desaparecido. No podía ser un cráter, porque Neptuno no tiene superficie sólida."
+      },
+      "sources": [
+        {
+          "title": "Hubble Tracks the Lifecycle of Giant Storms on Neptune",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/missions/hubble/hubble-tracks-the-lifecycle-of-giant-storms-on-neptune/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Hubble Discovers New Dark Spot on Neptune",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/missions/hubble/hubble-discovers-new-dark-spot-on-neptune/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/neptune/neptune-facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Voyager 2",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/voyager/voyager-2/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Neptune - Changes in Great Dark Spot",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/photojournal/neptune-changes-in-great-dark-spot/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01g-R"
+      }
+    }
+  ]
+}
