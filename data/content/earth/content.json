@@ -1,0 +1,548 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "earth",
+    "order": 3,
+    "name": {
+      "es": "Tierra"
+    },
+    "classification": "terrestrial",
+    "summary": {
+      "es": "Nuestro hogar: un planeta rocoso con océanos de agua líquida, aire rico en nitrógeno y oxígeno, y el único planeta conocido con vida."
+    },
+    "description": {
+      "es": "La Tierra es el tercer planeta desde el Sol y el más grande de los cuatro planetas rocosos. Es el único planeta conocido donde hay vida y el único del sistema solar con agua líquida estable en su superficie: los océanos cubren alrededor del 71 % del planeta. Está dentro de la zona habitable del Sol, el intervalo de distancias donde un planeta con una atmósfera adecuada podría mantener agua líquida en la superficie; estar en esa zona no lo garantiza, pero la atmósfera terrestre ayuda a conservar una temperatura media de unos 15 °C. Su capa rocosa exterior está rota en grandes placas que se mueven muy despacio, formando montañas, volcanes y terremotos. El movimiento del metal líquido del núcleo externo, influido por la rotación del planeta, genera un campo magnético que nos protege de muchas partículas del Sol y que interviene en la formación de las auroras. La Luna es nuestro único satélite natural permanente; la Tierra no tiene anillos. En el juego exploras un paisaje natural simulado, y en la realidad muchos satélites observan desde la órbita el aire, los océanos, el hielo y la tierra firme."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 12 756 km en el ecuador, el mayor de los planetas rocosos"
+        }
+      },
+      {
+        "label": {
+          "es": "Gravedad en la superficie"
+        },
+        "value": {
+          "es": "Unos 9,8 m/s²"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 150 millones de km (1 unidad astronómica); la luz del Sol tarda algo más de 8 minutos en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Rotación sideral (una vuelta respecto a las estrellas)"
+        },
+        "value": {
+          "es": "Unas 23 horas y 56 minutos"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día solar (de un mediodía al siguiente)"
+        },
+        "value": {
+          "es": "24 horas de media"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 365,25 días"
+        }
+      },
+      {
+        "label": {
+          "es": "Inclinación del eje"
+        },
+        "value": {
+          "es": "Unos 23,4° respecto a la perpendicular al plano de la órbita; es la causa principal de las estaciones"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura media en la superficie"
+        },
+        "value": {
+          "es": "Unos 15 °C"
+        }
+      },
+      {
+        "label": {
+          "es": "Presión en la superficie"
+        },
+        "value": {
+          "es": "Alrededor de 1 bar al nivel del mar"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas y anillos"
+        },
+        "value": {
+          "es": "La Luna es nuestro único satélite natural permanente; la Tierra no tiene anillos. A veces la gravedad terrestre retiene durante unos meses o años pequeños asteroides que luego vuelven a orbitar el Sol (consulta: 10 de diciembre de 2026)"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Cerca de la superficie, el aire seco está formado por volumen por un 78 % de nitrógeno, un 21 % de oxígeno y alrededor de un 1 % de otros gases, sobre todo argón, con pequeñas cantidades de dióxido de carbono, que contribuye al efecto invernadero. El vapor de agua varía mucho de un lugar a otro y suele rondar el 1 %. La atmósfera regula el clima y el tiempo, nos protege de buena parte de la radiación dañina del Sol y hace que la mayoría de los meteoroides se desintegren antes de llegar al suelo, dejando las estelas que llamamos estrellas fugaces."
+    },
+    "topics": [
+      {
+        "es": "Agua líquida en la superficie y la zona habitable"
+      },
+      {
+        "es": "Un aire formado sobre todo por nitrógeno y oxígeno"
+      },
+      {
+        "es": "Las estaciones, causadas sobre todo por la inclinación del eje"
+      },
+      {
+        "es": "El campo magnético y las auroras polares"
+      },
+      {
+        "es": "Placas tectónicas: continentes que se mueven"
+      },
+      {
+        "es": "La Luna, nuestro único satélite natural permanente, y su origen"
+      },
+      {
+        "es": "La observación de la Tierra desde el espacio, con satélites como los del programa Landsat desde 1972"
+      },
+      {
+        "es": "El único planeta conocido con vida"
+      }
+    ],
+    "environment": {
+      "type": "surface",
+      "sceneModule": "earth"
+    },
+    "audio": {
+      "music": "music-earth",
+      "ambience": []
+    },
+    "npcIds": [
+      "earth-npc-01",
+      "earth-npc-02",
+      "earth-npc-03",
+      "earth-npc-04",
+      "earth-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "earth-npc-01",
+      "planetId": "earth",
+      "name": {
+        "es": "Nimbo"
+      },
+      "description": {
+        "es": "Un robot meteorólogo con una veleta en la cabeza y frascos de aire de muestra colgados del cinturón."
+      },
+      "personality": {
+        "es": "Curioso y bromista; analiza el aire de cada lugar que visita y presume de conocer su receta mejor que nadie."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Nimbo, y tengo una pregunta para ti."
+      },
+      "questionId": "earth-q-01"
+    },
+    {
+      "id": "earth-npc-02",
+      "planetId": "earth",
+      "name": {
+        "es": "Solsticio"
+      },
+      "description": {
+        "es": "Una robot astrónoma que lleva una pequeña maqueta de la Tierra inclinada girando alrededor de una bombilla."
+      },
+      "personality": {
+        "es": "Alegre y paciente; le encanta deshacer malentendidos sobre el verano y el invierno con su maqueta."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Solsticio, y tengo una pregunta para ti."
+      },
+      "questionId": "earth-q-02"
+    },
+    {
+      "id": "earth-npc-03",
+      "planetId": "earth",
+      "name": {
+        "es": "Brújula"
+      },
+      "description": {
+        "es": "Un robot explorador con una gran brújula en el pecho y una cámara para fotografiar el cielo nocturno."
+      },
+      "personality": {
+        "es": "Aventurero y soñador; viajaría hasta las regiones polares solo para ver bailar las luces del cielo."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Brújula, y tengo una pregunta para ti."
+      },
+      "questionId": "earth-q-03"
+    },
+    {
+      "id": "earth-npc-04",
+      "planetId": "earth",
+      "name": {
+        "es": "Pangea"
+      },
+      "description": {
+        "es": "Una robot geóloga con un martillo de geóloga y un mapa del mundo hecho de piezas de puzle."
+      },
+      "personality": {
+        "es": "Tranquila y constante; dice que no tiene prisa porque los continentes tampoco la tienen."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Pangea, y tengo una pregunta para ti."
+      },
+      "questionId": "earth-q-04"
+    },
+    {
+      "id": "earth-npc-05",
+      "planetId": "earth",
+      "name": {
+        "es": "Mareíta"
+      },
+      "description": {
+        "es": "Una robot científica que estudia la Luna, con un telescopio plateado y una colección de fotos de la Luna en todas sus fases."
+      },
+      "personality": {
+        "es": "Romántica y algo despistada; se queda embobada mirando la Luna llena y repasando cómo pudo nacer."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Mareíta, y tengo una pregunta para ti."
+      },
+      "questionId": "earth-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "earth-q-01",
+      "planetId": "earth",
+      "npcId": "earth-npc-01",
+      "category": "atmosphere-temperature",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Qué gas forma la mayor parte del aire de la Tierra, medido por volumen?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "El oxígeno"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "El nitrógeno"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "El dióxido de carbono"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Cerca de la superficie, el aire seco tiene por volumen un 78 % de nitrógeno y un 21 % de oxígeno; el 1 % restante es sobre todo argón. El dióxido de carbono es solo una pequeñísima parte, aunque influye mucho en el clima. Curiosamente, las atmósferas de nuestros vecinos Venus y Marte están formadas casi todas por dióxido de carbono."
+      },
+      "sources": [
+        {
+          "title": "Earth Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Earth: Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/earth/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Venus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Mars Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01c-R"
+      }
+    },
+    {
+      "id": "earth-q-02",
+      "planetId": "earth",
+      "npcId": "earth-npc-02",
+      "category": "phenomena",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Cuál es la causa principal de las estaciones del año en la Tierra?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Que la Tierra está más cerca del Sol en julio que en enero"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Que el Sol emite el doble de luz en unos meses que en otros"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Que el eje de la Tierra está inclinado mientras el planeta gira alrededor del Sol"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "El eje de la Tierra está inclinado unos 23,4° respecto a la perpendicular al plano de su órbita. Por eso, durante una parte del año, el hemisferio inclinado hacia el Sol recibe una luz más directa y días más largos y tiene verano, mientras el otro tiene invierno. La Tierra está más cerca del Sol en enero. Las estaciones son opuestas por la inclinación del eje: cuando en España es invierno, en Argentina es verano."
+      },
+      "sources": [
+        {
+          "title": "What Causes the Seasons?",
+          "publisher": "NASA Space Place",
+          "url": "https://spaceplace.nasa.gov/seasons/en/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Earth: Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/earth/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Earth Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01c-R"
+      }
+    },
+    {
+      "id": "earth-q-03",
+      "planetId": "earth",
+      "npcId": "earth-npc-03",
+      "category": "phenomena",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Qué produce las auroras que se ven en el cielo cerca de los polos?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Partículas cargadas que siguen el campo magnético y chocan con gases de la alta atmósfera"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "La luz de la Luna que se refleja en nubes de hielo muy altas"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "La luz del Sol que se refleja en el hielo y la nieve de los polos"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "El viento solar aporta energía al entorno magnético de la Tierra. Cerca de los polos magnéticos, partículas cargadas, sobre todo electrones, siguen las líneas del campo y chocan con gases de la alta atmósfera. El oxígeno puede emitir luz verde o roja, y el nitrógeno, azul o violeta."
+      },
+      "sources": [
+        {
+          "title": "What Is an Aurora?",
+          "publisher": "NASA Space Place",
+          "url": "https://spaceplace.nasa.gov/aurora/en/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Earth: Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/earth/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "THEMIS",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/themis/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01c-R"
+      }
+    },
+    {
+      "id": "earth-q-04",
+      "planetId": "earth",
+      "npcId": "earth-npc-04",
+      "category": "geology-composition",
+      "difficulty": 3,
+      "text": {
+        "es": "La capa rocosa exterior de la Tierra está dividida en placas que se mueven. ¿A qué ritmo se mueven, aproximadamente?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Unos pocos metros al año"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Unos pocos kilómetros al año"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Unos pocos centímetros al año"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "Las placas se mueven más o menos al ritmo al que crecen nuestras uñas. El ritmo varía: en la dorsal mesoatlántica, las placas se separan de media unos 2,5 cm al año. Parece poquísimo, pero en 100 a 200 millones de años ese movimiento ensanchó el Atlántico. Cuando las placas chocan, se separan o rozan entre sí se forman montañas, volcanes y terremotos."
+      },
+      "sources": [
+        {
+          "title": "This Dynamic Earth: Understanding plate motions",
+          "publisher": "USGS",
+          "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Earth: Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/earth/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01c-R"
+      }
+    },
+    {
+      "id": "earth-q-05",
+      "planetId": "earth",
+      "npcId": "earth-npc-05",
+      "category": "moons-rings",
+      "difficulty": 2,
+      "text": {
+        "es": "Según la hipótesis más aceptada por los científicos, ¿cómo se formó la Luna?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Con gas y hielo de cometas que se fueron juntando alrededor de la Tierra"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Con restos lanzados al espacio por un gran choque contra la Tierra joven"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Atrapada por la gravedad de la Tierra mientras pasaba cerca de ella"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "Se cree que, hace unos 4500 millones de años, un objeto quizá del tamaño de Marte, al que llaman Tea (Theia), chocó contra la Tierra joven, y los restos fundidos y vaporizados se juntaron para formar la Luna. Es una hipótesis, pero las rocas que trajeron las misiones Apollo la apoyan: se parecen mucho a las del manto terrestre y muestran que la Luna estuvo cubierta por un océano de magma. La idea de una Luna capturada al pasar perdió apoyo tras esas misiones."
+      },
+      "sources": [
+        {
+          "title": "Moon Formation",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/moon/formation/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Earth: Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/earth/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "What Causes the Seasons?",
+          "publisher": "NASA Space Place",
+          "url": "https://spaceplace.nasa.gov/seasons/en/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01c-R"
+      }
+    }
+  ]
+}
