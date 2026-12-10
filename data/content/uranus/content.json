@@ -1,0 +1,582 @@
+{
+  "$schema": "../../schema/content.schema.json",
+  "status": "complete",
+  "planet": {
+    "id": "uranus",
+    "order": 7,
+    "name": {
+      "es": "Urano"
+    },
+    "classification": "ice-giant",
+    "summary": {
+      "es": "El gigante de hielo que gira tumbado de lado: un mundo azul verdoso, helado y ventoso, sin suelo firme y con anillos finos y oscuros."
+    },
+    "description": {
+      "es": "Urano es el séptimo planeta desde el Sol y el tercero más grande por diámetro, unas cuatro veces más ancho que la Tierra. Es un gigante de hielo, como Neptuno: no tiene una superficie sólida, y si una nave intentara bajar entre sus nubes, la presión y la temperatura acabarían destruyéndola. En el juego observas Urano desde una plataforma flotante ficticia: no aterrizas en el planeta. Desde ella se ve su color azul verdoso, que se debe al metano de su atmósfera, y, si te fijas bien, sus anillos finos y oscuros. Lo más llamativo de Urano es que gira casi tumbado: su eje está inclinado unos 98° respecto a la perpendicular al plano de su órbita, así que recorre su órbita como una pelota que rueda, y eso le da las estaciones más extremas del sistema solar. Fue el primer planeta descubierto con ayuda de un telescopio, por William Herschel en 1781, y la nave Voyager 2 sobrevoló Urano en 1986."
+    },
+    "physicalFacts": [
+      {
+        "label": {
+          "es": "Diámetro"
+        },
+        "value": {
+          "es": "Unos 51 100 km en el ecuador, unas 4 veces el de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Masa"
+        },
+        "value": {
+          "es": "Unas 14,5 veces la de la Tierra"
+        }
+      },
+      {
+        "label": {
+          "es": "Densidad media"
+        },
+        "value": {
+          "es": "Unos 1270 kg/m³; solo Saturno tiene una densidad media menor"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del día"
+        },
+        "value": {
+          "es": "Unas 17 horas y 15 minutos. Como no tiene superficie, se mide siguiendo su campo magnético y sus auroras: Voyager 2 obtuvo unas 17,24 horas en 1986, y un estudio de Lamy y colaboradores con el telescopio Hubble (2025) lo afinó en 17 horas, 14 minutos y 52 segundos"
+        }
+      },
+      {
+        "label": {
+          "es": "Sentido de giro"
+        },
+        "value": {
+          "es": "Gira en sentido contrario al de la mayoría de los planetas; Venus es el otro planeta que lo hace"
+        }
+      },
+      {
+        "label": {
+          "es": "Duración del año"
+        },
+        "value": {
+          "es": "Unos 84 años terrestres (unos 30 700 días)"
+        }
+      },
+      {
+        "label": {
+          "es": "Distancia media al Sol"
+        },
+        "value": {
+          "es": "Unos 2870 millones de km (unas 19 veces la distancia Tierra-Sol); la luz del Sol tarda unas 2 horas y 40 minutos en llegar"
+        }
+      },
+      {
+        "label": {
+          "es": "Inclinación del eje"
+        },
+        "value": {
+          "es": "Unos 97,77°, medidos entre su eje de giro y la perpendicular al plano de su órbita: gira casi tumbado de lado. Cada estación dura unos 21 años, y cada polo pasa unos 42 años seguidos sin ver el Sol"
+        }
+      },
+      {
+        "label": {
+          "es": "Temperatura a 1 bar"
+        },
+        "value": {
+          "es": "Unos −197 °C a la altura en la que la presión es de 1 bar, parecida a la del nivel del mar en la Tierra; en otras capas de la atmósfera se han medido mínimas de unos −224 °C"
+        }
+      },
+      {
+        "label": {
+          "es": "Superficie"
+        },
+        "value": {
+          "es": "No tiene superficie sólida: es sobre todo un fluido que se arremolina"
+        }
+      },
+      {
+        "label": {
+          "es": "Lunas"
+        },
+        "value": {
+          "es": "En agosto de 2026, la NASA registraba 29 lunas reconocidas oficialmente, según el catálogo de satélites del JPL (consulta: 10 de diciembre de 2026; otras páginas de la NASA aún indican 28). Las lunas que ya tienen nombre llevan nombres de personajes de obras de William Shakespeare y de Alexander Pope"
+        }
+      },
+      {
+        "label": {
+          "es": "Anillos"
+        },
+        "value": {
+          "es": "Anillos finos y débiles: a 10 de diciembre de 2026, la NASA indicaba 13 anillos conocidos. Los nueve interiores son sobre todo estrechos y de color gris oscuro"
+        }
+      }
+    ],
+    "atmosphere": {
+      "es": "Formada sobre todo por hidrógeno (cerca del 83 % por volumen) y helio (cerca del 15 % por volumen), con una pequeña proporción de metano (cerca del 2 % por volumen) y trazas de agua y amoníaco; estas cifras son orientativas y tienen incertidumbre. El metano absorbe la parte roja de la luz del Sol, y por eso el planeta se ve azul verdoso. Es una atmósfera muy fría: a la altura de 1 bar ronda los −197 °C, y en otras capas se han medido mínimas de unos −224 °C, más frías que en algunas zonas de Neptuno, aunque Neptuno esté más lejos del Sol. Los vientos pueden alcanzar unos 900 km/h; cerca del ecuador soplan en sentido contrario al giro del planeta. Cuanto más se baja, más aumenta la presión; en las capas profundas, por debajo de la zona más fría, también aumenta la temperatura, sin que haya ningún suelo en el que posarse."
+    },
+    "topics": [
+      {
+        "es": "Un planeta que gira tumbado, con el eje inclinado unos 98°"
+      },
+      {
+        "es": "Estaciones extremas de unos 21 años cada una"
+      },
+      {
+        "es": "El metano que absorbe la luz roja y le da su color azul verdoso"
+      },
+      {
+        "es": "Qué significa ser un «gigante de hielo»"
+      },
+      {
+        "es": "Los anillos finos y oscuros, descubiertos desde la Tierra en 1977"
+      },
+      {
+        "es": "Un giro en sentido contrario al de la mayoría de los planetas"
+      },
+      {
+        "es": "Voyager 2 sobrevoló Urano en 1986"
+      },
+      {
+        "es": "William Herschel y el primer planeta descubierto con un telescopio, en 1781"
+      }
+    ],
+    "environment": {
+      "type": "atmospheric-platform",
+      "sceneModule": "uranus"
+    },
+    "audio": {
+      "music": "music-uranus",
+      "ambience": []
+    },
+    "npcIds": [
+      "uranus-npc-01",
+      "uranus-npc-02",
+      "uranus-npc-03",
+      "uranus-npc-04",
+      "uranus-npc-05"
+    ]
+  },
+  "npcs": [
+    {
+      "id": "uranus-npc-01",
+      "planetId": "uranus",
+      "name": {
+        "es": "Tumbín"
+      },
+      "description": {
+        "es": "Un robot astrónomo con un giroscopio en el pecho que estudia cómo se mueven y giran los planetas."
+      },
+      "personality": {
+        "es": "Inquieto y bromista; colecciona peonzas de todos los tamaños y se pasa el día comparando giros."
+      },
+      "appearanceVariant": "robot-teal",
+      "spawnId": "npc-1",
+      "greeting": {
+        "es": "Hola, soy Tumbín, y tengo una pregunta para ti."
+      },
+      "questionId": "uranus-q-01"
+    },
+    {
+      "id": "uranus-npc-02",
+      "planetId": "uranus",
+      "name": {
+        "es": "Añil"
+      },
+      "description": {
+        "es": "Una robot fotógrafa con una cámara llena de filtros de colores que retrata las nubes de Urano desde la plataforma."
+      },
+      "personality": {
+        "es": "Soñadora y observadora; pone nombre a cada tono de color que ve y nunca se cansa de mirar el cielo."
+      },
+      "appearanceVariant": "robot-blue",
+      "spawnId": "npc-2",
+      "greeting": {
+        "es": "Hola, soy Añil, y tengo una pregunta para ti."
+      },
+      "questionId": "uranus-q-02"
+    },
+    {
+      "id": "uranus-npc-03",
+      "planetId": "uranus",
+      "name": {
+        "es": "Granizo"
+      },
+      "description": {
+        "es": "Un robot científico que lleva un modelo del interior de los planetas hecho con capas de colores, como una cebolla."
+      },
+      "personality": {
+        "es": "Paciente y meticuloso; le encanta descubrir de dónde vienen los nombres de las cosas y siempre pregunta «¿y eso por qué?»."
+      },
+      "appearanceVariant": "robot-white",
+      "spawnId": "npc-3",
+      "greeting": {
+        "es": "Hola, soy Granizo, y tengo una pregunta para ti."
+      },
+      "questionId": "uranus-q-03"
+    },
+    {
+      "id": "uranus-npc-04",
+      "planetId": "uranus",
+      "name": {
+        "es": "Estela"
+      },
+      "description": {
+        "es": "Una robot archivera con una antena enorme que guarda los mensajes de las naves que viajaron más lejos."
+      },
+      "personality": {
+        "es": "Nostálgica y aventurera; cuenta los viajes espaciales como si fueran cartas de amigos que se fueron muy lejos."
+      },
+      "appearanceVariant": "robot-ochre",
+      "spawnId": "npc-4",
+      "greeting": {
+        "es": "Hola, soy Estela, y tengo una pregunta para ti."
+      },
+      "questionId": "uranus-q-04"
+    },
+    {
+      "id": "uranus-npc-05",
+      "planetId": "uranus",
+      "name": {
+        "es": "Anillina"
+      },
+      "description": {
+        "es": "Una robot vigía con un telescopio plegable que pasa las noches mirando el cielo profundo desde la plataforma."
+      },
+      "personality": {
+        "es": "Curiosa y paciente; le encantan las historias de descubrimientos por sorpresa y dice que la ciencia premia a quien sigue mirando."
+      },
+      "appearanceVariant": "robot-red",
+      "spawnId": "npc-5",
+      "greeting": {
+        "es": "Hola, soy Anillina, y tengo una pregunta para ti."
+      },
+      "questionId": "uranus-q-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "uranus-q-01",
+      "planetId": "uranus",
+      "npcId": "uranus-npc-01",
+      "category": "phenomena",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Qué tiene de especial la manera en que gira Urano?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Da una vuelta sobre su eje más deprisa que ningún otro planeta"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Gira casi tumbado, con el eje muy inclinado respecto a su órbita"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "No gira sobre su eje"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "El eje de Urano está inclinado unos 98° respecto a la perpendicular al plano de su órbita, así que recorre su órbita casi tumbado, como una pelota que rueda. Por eso tiene estaciones extremas: cada una dura unos 21 años, y cada polo pasa unos 42 años seguidos de luz y otros tantos de oscuridad. Una hipótesis para explicar tanta inclinación es un choque antiguo con un objeto del tamaño de la Tierra, pero no está confirmada. Y no es el que gira más deprisa: tarda algo más de 17 horas en dar una vuelta sobre su eje, y Júpiter, menos de 10."
+      },
+      "sources": [
+        {
+          "title": "Uranus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Uranus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Planetary Fact Sheet - Metric",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Uranus (Nov. 2014 and Nov. 2022)",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/asset/hubble/uranus-nov-2014-and-nov-2022/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01f-R"
+      }
+    },
+    {
+      "id": "uranus-q-02",
+      "planetId": "uranus",
+      "npcId": "uranus-npc-02",
+      "category": "atmosphere-temperature",
+      "difficulty": 1,
+      "text": {
+        "es": "¿Por qué Urano se ve de color azul verdoso?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "El metano de su atmósfera absorbe la luz roja"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Un océano de su superficie refleja el cielo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Su atmósfera está tan caliente que brilla en azul"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "La luz del Sol atraviesa la atmósfera de Urano y las nubes altas la reflejan de vuelta al espacio; por el camino, una pequeña proporción de metano absorbe la parte roja de esa luz, y lo que nos llega es sobre todo azul verdoso. Urano no tiene una superficie con océanos, y su atmósfera, formada sobre todo por hidrógeno y helio, no brilla por estar caliente: a la altura de 1 bar ronda los −197 °C."
+      },
+      "sources": [
+        {
+          "title": "Uranus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Uranus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada F6-01f-R"
+      }
+    },
+    {
+      "id": "uranus-q-03",
+      "planetId": "uranus",
+      "npcId": "uranus-npc-03",
+      "category": "geology-composition",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Por qué a Urano se le llama «gigante de hielo»?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "El nombre viene de que su superficie sólida está cubierta de glaciares"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "El nombre viene de que está hecho casi solo de hidrógeno y helio congelados"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "El nombre viene de modelos que proponen un interior rico en materiales como el agua, el metano y el amoníaco"
+          }
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": {
+        "es": "Los modelos del interior de Urano proponen que gran parte de su masa son materiales como el agua, el metano y el amoníaco, sobre un núcleo rocoso; la NASA lo resume diciendo que, según esos modelos, el 80 % o más de su masa sería un fluido denso y caliente de estos materiales. Los astrónomos llaman «hielos» a esas sustancias, pero el nombre no significa que estén congeladas: dentro de Urano, en algunos modelos formarían un fluido caliente. Aún hay incertidumbre, porque algunos modelos recientes (Morf y Helled, 2025) admiten interiores con más roca que agua; lo que sí se sabe es que Urano no tiene superficie sólida y que en la atmósfera predominan el hidrógeno y el helio."
+      },
+      "sources": [
+        {
+          "title": "Uranus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/facts/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Uranus Fact Sheet",
+          "publisher": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Icy or rocky? Convective or stable? New interior models of Uranus and Neptune (Morf y Helled, 2025, aceptado en A&A)",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2510.00175",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01f-R"
+      }
+    },
+    {
+      "id": "uranus-q-04",
+      "planetId": "uranus",
+      "npcId": "uranus-npc-04",
+      "category": "exploration",
+      "difficulty": 2,
+      "text": {
+        "es": "¿Qué nave es, hasta ahora, la única que ha sobrevolado Urano?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "La nave Cassini, en el año 2004"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "La nave Voyager 2, en el año 1986"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "La sonda Galileo, en el año 1995"
+          }
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": {
+        "es": "El 24 de enero de 1986, la nave Voyager 2 de la NASA pasó a unos 81 500 km de las nubes de Urano. Solo tuvo unas pocas horas de estudio de cerca, pero le bastaron para descubrir 10 lunas y 2 anillos nuevos, y para medir su extraño campo magnético. Casi todo lo demás que sabemos de Urano viene de telescopios como el Hubble. Cassini estudió Saturno desde 2004 y Galileo llegó a Júpiter en 1995; ninguna de las dos visitó Urano."
+      },
+      "sources": [
+        {
+          "title": "Uranus: Exploration",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/exploration/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Voyager 2",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/mission/voyager/voyager-2/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "NASA's Hubble, New Horizons Team Up for a Simultaneous Look at Uranus",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-new-horizons-team-up-for-a-simultaneous-look-at-uranus/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Observations of Uranus at High Phase Angle as Seen by New Horizons (Hasler et al., 2024)",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2411.04167",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "timeContext": {
+        "asOf": "2026-12-10",
+        "note": {
+          "es": "A 10 de diciembre de 2026, Voyager 2 sigue siendo la única nave que ha sobrevolado Urano. New Horizons cruzó la órbita de Urano en 2011 y lo observó desde lejos en 2023; no lo sobrevoló."
+        }
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01f-R"
+      }
+    },
+    {
+      "id": "uranus-q-05",
+      "planetId": "uranus",
+      "npcId": "uranus-npc-05",
+      "category": "moons-rings",
+      "difficulty": 3,
+      "text": {
+        "es": "¿Cómo se descubrieron en 1977 los anillos de Urano?"
+      },
+      "answers": [
+        {
+          "id": "a",
+          "text": {
+            "es": "Al medir caídas breves en el brillo de una estrella"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "es": "Al fotografiar el planeta desde Voyager 2"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "es": "Al fotografiar el planeta desde un telescopio en órbita terrestre"
+          }
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": {
+        "es": "El 10 de marzo de 1977, Urano pasó, visto desde la Tierra, por delante de la estrella SAO 158687: el equipo de James Elliot, con un telescopio a bordo del Observatorio Aerotransportado Kuiper (un avión), midió cinco caídas breves del brillo de la estrella antes y después de que el planeta la tapara. Desde el observatorio de Perth, en Australia, otro equipo detectó también cinco caídas breves, aunque allí Urano no llegó a tapar la estrella. Esas caídas revelaron que Urano está rodeado de anillos finos y oscuros; Voyager 2 no llegó hasta 1986 y no hubo telescopio espacial implicado."
+      },
+      "sources": [
+        {
+          "title": "Uranus: Exploration",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/exploration/",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "The rings of Uranus (Elliot, Dunham y Mink, 1977, Nature 267)",
+          "publisher": "NASA Technical Reports Server",
+          "url": "https://ntrs.nasa.gov/citations/19770052553",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Detection of rings around Uranus (Millis, Wasserman y Birch, 1977, Nature 267)",
+          "publisher": "NASA Technical Reports Server",
+          "url": "https://ntrs.nasa.gov/citations/19770052554",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Uranus Facts",
+          "publisher": "NASA Science",
+          "url": "https://science.nasa.gov/uranus/facts/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "review": {
+        "status": "approved",
+        "reviewer": "science-reviewer",
+        "date": "2026-12-10",
+        "notes": "Aprobada tras re-revisión F6-01f-R"
+      }
+    }
+  ]
+}
