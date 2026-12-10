@@ -1,0 +1,137 @@
+{
+  "title": {
+    "es": "Solar System Explorer"
+  },
+  "landing.subtitle": {
+    "es": "Explora planetas, habla con robots científicos y aprende a tu ritmo."
+  },
+  "landing.start": {
+    "es": "EMPEZAR"
+  },
+  "avatar.title": {
+    "es": "Elige tu avatar"
+  },
+  "avatar.hint": {
+    "es": "Todos tienen las mismas habilidades. La elección es visual."
+  },
+  "planet.title": {
+    "es": "Elige un planeta"
+  },
+  "planet.hint": {
+    "es": "Solo Marte está disponible en esta versión del vertical slice."
+  },
+  "planet.soon": {
+    "es": "Próximamente"
+  },
+  "planet.previewHint": {
+    "es": "Pasa el cursor o usa Tab para ver información del planeta."
+  },
+  "planet.unavailableSummary": {
+    "es": "Este planeta estará disponible en próximas fases."
+  },
+  "planet.mercury.name": {
+    "es": "Mercurio"
+  },
+  "planet.venus.name": {
+    "es": "Venus"
+  },
+  "planet.earth.name": {
+    "es": "Tierra"
+  },
+  "planet.mars.name": {
+    "es": "Marte"
+  },
+  "planet.jupiter.name": {
+    "es": "Júpiter"
+  },
+  "planet.saturn.name": {
+    "es": "Saturno"
+  },
+  "planet.uranus.name": {
+    "es": "Urano"
+  },
+  "planet.neptune.name": {
+    "es": "Neptuno"
+  },
+  "hud.score": {
+    "es": "Puntuación"
+  },
+  "hud.endGame": {
+    "es": "Terminar partida"
+  },
+  "audio.title": {
+    "es": "Audio"
+  },
+  "audio.unavailable": {
+    "es": "Audio no disponible en este entorno."
+  },
+  "audio.music": {
+    "es": "Música"
+  },
+  "audio.sfx": {
+    "es": "Efectos"
+  },
+  "audio.volume": {
+    "es": "Volumen"
+  },
+  "conversation.close": {
+    "es": "Cerrar"
+  },
+  "conversation.continue": {
+    "es": "Continuar"
+  },
+  "results.title": {
+    "es": "Resultados de la partida"
+  },
+  "results.avatar": {
+    "es": "Avatar"
+  },
+  "results.planet": {
+    "es": "Planeta"
+  },
+  "results.educationalTitle": {
+    "es": "Resumen educativo"
+  },
+  "results.topics": {
+    "es": "Temas del planeta"
+  },
+  "results.discoveredNpcs": {
+    "es": "NPC descubiertos"
+  },
+  "results.passedQuestions": {
+    "es": "Preguntas superadas"
+  },
+  "results.backToLanding": {
+    "es": "Volver al inicio"
+  },
+  "results.newGame": {
+    "es": "Nueva partida"
+  },
+  "stats.playTime": {
+    "es": "Tiempo de juego"
+  },
+  "stats.score": {
+    "es": "Puntuación total"
+  },
+  "stats.npcsEncountered": {
+    "es": "NPC encontrados"
+  },
+  "stats.npcsDiscovered": {
+    "es": "NPC descubiertos"
+  },
+  "stats.questionsPassed": {
+    "es": "Preguntas superadas"
+  },
+  "stats.firstTryCorrect": {
+    "es": "Primeros intentos acertados"
+  },
+  "stats.wrongAnswers": {
+    "es": "Respuestas incorrectas"
+  },
+  "stats.accuracy": {
+    "es": "Tasa de acierto"
+  },
+  "stats.noAnswers": {
+    "es": "Sin respuestas"
+  }
+}
