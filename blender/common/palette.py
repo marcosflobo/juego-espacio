@@ -20,6 +20,17 @@ PALETTE = [
     ("boot", "2E2A28"),
     ("accent_yellow", "F2C230"),
     ("glove", "D9DDE0"),
+    # F4-01: wider skin range (six distinct tones with the three above) and suit colours.
+    ("skin_fair", "FFE1C9"),
+    ("skin_olive", "DCA877"),
+    ("skin_brown", "9A5F38"),
+    ("skin_deep", "4A2B1A"),
+    ("suit_purple", "7B5EA7"),
+    ("suit_yellow", "F2B33D"),
+    ("suit_red", "C8553D"),
+    ("suit_blue", "3A86FF"),
+    ("suit_green", "6A994E"),
+    ("hair_grey", "9A9A9E"),
 ]
 
 _INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
