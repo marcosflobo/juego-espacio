@@ -5,3 +5,4 @@ export * from './planet-scene';
 export * from './assets';
 export * from './audio';
 export * from './debug';
+export * from './ui-bridge';

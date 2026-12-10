@@ -48,6 +48,14 @@ Los contratos son código: `src/contracts/*.ts` (tipos y constantes) y `data/sch
 
 `GameCore` / `createGameCore(options)` en `src/contracts/session.ts`: el comportamiento normativo está en el comentario del contrato. El núcleo consume `cmd/*`, `world/loaded` y `npc/proximity-*`, y elige la frase de respuesta (`conversation/answered.feedback`) con RNG con semilla.
 
+## Puente motor ↔ UI (v1.2)
+
+`src/contracts/ui-bridge.ts`: `mountUi(ctx)` en `src/ui/index.ts` (ui-engineer) recibe bus, snapshot, contenido, manifiesto, textos (`data/common/ui.json`), `WorldScreenBridge` (implementado por el motor: ancla del bocadillo sobre la cabeza del NPC) y, opcionalmente, `AudioService`. El orquestador conecta `mountUi` en `src/main.ts` al integrar.
+
+## Manifiesto de recursos
+
+`public/assets/manifest.json` (`AssetManifest`) lo mantiene el orquestador agregando las entradas de cada propietario: avatares y robots (character-artist / asset-pipeline) y audio (copia de `public/assets/audio/cues.json`, propiedad de audio-designer). Los slots de color de robot son `primary`, `secondary`, `accent`, `screen` (ver `docs/art/PIPELINE.md`).
+
 ## Escena planetaria
 
 Cada módulo implementa `PlanetSceneModule.load()` y devuelve raíz 3D, aparición del jugador, al menos 5 `npcSpawns`, un `CollisionProvider` (altura del suelo, bloqueo y escalón máximo) y ajustes de entorno. El motor gestiona avatar, cámara, NPC y renderizador.

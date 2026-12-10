@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "avatars": [
+    {
+      "id": "avatar-a",
+      "name": {
+        "es": "Exploradora de pruebas A"
+      },
+      "model": "assets/test/avatar-a.glb"
+    },
+    {
+      "id": "avatar-b",
+      "name": {
+        "es": "Explorador de pruebas B"
+      },
+      "model": "assets/test/avatar-b.glb"
+    }
+  ],
+  "humanoidAnimations": "assets/test/animations.glb",
+  "robotAnimations": "assets/test/robot-animations.glb",
+  "robotVariants": [
+    {
+      "id": "robot-red",
+      "base": "assets/test/robot-base.glb",
+      "palette": {
+        "primary": "#c8553d",
+        "secondary": "#7a8288",
+        "accent": "#f2c14e",
+        "screen": "#2a9d8f"
+      }
+    },
+    {
+      "id": "robot-ochre",
+      "base": "assets/test/robot-base.glb",
+      "palette": {
+        "primary": "#d9a441",
+        "secondary": "#6b5b4b",
+        "accent": "#3d5a80",
+        "screen": "#98c1d9"
+      }
+    },
+    {
+      "id": "robot-white",
+      "base": "assets/test/robot-base.glb",
+      "palette": {
+        "primary": "#eceff1",
+        "secondary": "#8d99ae",
+        "accent": "#9b5de5",
+        "screen": "#00bbf9"
+      }
+    },
+    {
+      "id": "robot-teal",
+      "base": "assets/test/robot-base.glb",
+      "palette": {
+        "primary": "#2a9d8f",
+        "secondary": "#264653",
+        "accent": "#e9c46a",
+        "screen": "#f4a261"
+      }
+    },
+    {
+      "id": "robot-blue",
+      "base": "assets/test/robot-base.glb",
+      "palette": {
+        "primary": "#3a86ff",
+        "secondary": "#5c677d",
+        "accent": "#ffbe0b",
+        "screen": "#8ac926"
+      }
+    }
+  ],
+  "audio": [
+    {
+      "id": "music-mars",
+      "src": "assets/audio/mars/music.ogg",
+      "channel": "music",
+      "loop": true
+    },
+    {
+      "id": "sfx-ui-confirm",
+      "src": "assets/audio/sfx/ui-confirm.ogg",
+      "channel": "sfx",
+      "loop": false
+    },
+    {
+      "id": "sfx-ui-back",
+      "src": "assets/audio/sfx/ui-back.ogg",
+      "channel": "sfx",
+      "loop": false
+    },
+    {
+      "id": "sfx-answer-correct",
+      "src": "assets/audio/sfx/answer-correct.ogg",
+      "channel": "sfx",
+      "loop": false
+    },
+    {
+      "id": "sfx-answer-wrong",
+      "src": "assets/audio/sfx/answer-wrong.ogg",
+      "channel": "sfx",
+      "loop": false
+    },
+    {
+      "id": "sfx-npc-greet",
+      "src": "assets/audio/sfx/npc-greet.ogg",
+      "channel": "sfx",
+      "loop": false
+    },
+    {
+      "id": "sfx-game-end",
+      "src": "assets/audio/sfx/game-end.ogg",
+      "channel": "sfx",
+      "loop": false
+    }
+  ]
+}
