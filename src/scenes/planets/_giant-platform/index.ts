@@ -23,6 +23,8 @@ export interface CloudBand {
   width: number;
   /** Zonal drift in m/s along +X (east); negative values drift west. */
   speed: number;
+  /** Optional elongated light patches, baked into the strip's vertex colours. */
+  streaks?: { color: number; coverage: number; strength: number };
 }
 
 export interface StormFeature {
@@ -37,6 +39,17 @@ export interface StormFeature {
   collar: number;
   /** Angular speed in rad/s; positive is counter-clockwise seen from above (north = -Z). */
   spin: number;
+  /** Offset above cloudDeckY in metres (default 0.4). */
+  height?: number;
+}
+
+export interface DecorativeMoon {
+  /** Radius in scene metres; visual size and placement are illustrative, not ephemerides. */
+  radius: number;
+  /** Azimuth from +Z towards +X and elevation above the horizon, in radians. */
+  azimuth: number;
+  elevation: number;
+  color: number;
 }
 
 export interface RingSystem {
@@ -72,6 +85,7 @@ export interface GiantPlatformParams {
   accent: number;
   storm?: StormFeature;
   rings?: RingSystem;
+  moons?: readonly DecorativeMoon[];
 }
 
 export const CELL = 0.5;
@@ -274,7 +288,7 @@ const glowMaterial = (): Material => new MeshBasicMaterial({ vertexColors: true 
  * The cloud deck curves upwards with distance from the platform (world space, on the GPU), so the
  * scrolling bands and the storm rise above the railing line instead of hiding under the deck edge.
  */
-function bowlMaterial(bowl: { start: number; reach: number; rise: number }, extra: Parameters<typeof lambert>[0] = {}): Material {
+export function bowlMaterial(bowl: { start: number; reach: number; rise: number }, extra: Parameters<typeof lambert>[0] = {}): Material {
   const material = lambert(extra);
   const f = (v: number) => v.toFixed(3);
   material.onBeforeCompile = (shader) => {
@@ -288,6 +302,15 @@ function bowlMaterial(bowl: { start: number; reach: number; rise: number }, extr
 }
 
 type Bowl = Parameters<typeof bowlMaterial>[0];
+
+/** Distant visuals have no player collision and must not obstruct camera-to-NPC queries. */
+export function markDecorative<T extends Object3D>(object: T): T {
+  object.traverse((node) => {
+    node.userData.nonOccluding = true;
+    node.raycast = () => {};
+  });
+  return object;
+}
 
 function unculled(mesh: Mesh): Mesh {
   // Bounds ignore the GPU bowl displacement, so culling could drop visible pieces.
@@ -493,6 +516,7 @@ function buildBandStrip(band: CloudBand, z0: number, z1: number, north: CloudBan
   const xStart = -BAND_EXTENT - BAND_PERIOD;
   const rows = Math.ceil((z1 - z0) / BAND_CELL);
   const main = new Color(band.color), shade = new Color(band.shade), color = new Color();
+  const streakColor = band.streaks ? new Color(band.streaks.color) : null;
   const northColor = north ? new Color(north.color) : null, southColor = south ? new Color(south.color) : null;
   const heights = new Float32Array(cols * rows);
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -511,6 +535,10 @@ function buildBandStrip(band: CloudBand, z0: number, z1: number, north: CloudBan
       const wobble = periodicNoise(c / 4, 0, periodCells / 4, seed + 13) * 0.2;
       if (northColor && edge < 0.08 + wobble) color.lerp(northColor, 0.45);
       if (southColor && edge > 0.92 - wobble) color.lerp(southColor, 0.45);
+      if (band.streaks && streakColor &&
+          periodicNoise(c / 6, r * 2, periodCells / 6, seed + 29) > 1 - band.streaks.coverage) {
+        color.lerp(streakColor, band.streaks.strength);
+      }
       color.multiplyScalar(0.95 + hash2(c % periodCells, r, seed + 3) * 0.1);
       b.quad([xa, h, za, xa, h, zb, xb, h, zb, xb, h, za], 0, 1, 0, color);
       const side = color.multiplyScalar(0.85);
@@ -540,7 +568,7 @@ function buildBandStrip(band: CloudBand, z0: number, z1: number, north: CloudBan
 function buildStorm(storm: StormFeature, cloudY: number, bowl: Bowl): { root: Group; inner: Mesh; outer: Mesh } {
   const root = new Group();
   root.name = "storm";
-  root.position.set(storm.x, cloudY + 0.4, storm.z);
+  root.position.set(storm.x, cloudY + (storm.height ?? 0.4), storm.z);
   root.scale.set(storm.radiusX, 1, storm.radiusZ);
   const step = 0.05;
   const inner = new MeshBuilder(), outer = new MeshBuilder();
@@ -565,6 +593,7 @@ function buildStorm(storm: StormFeature, cloudY: number, bowl: Bowl): { root: Gr
   const innerMesh = unculled(namedMesh("storm-core", inner.build(), bowlMaterial(bowl), false));
   const outerMesh = unculled(namedMesh("storm-collar", outer.build(), bowlMaterial(bowl), false));
   root.add(innerMesh, outerMesh);
+  markDecorative(root);
   return { root, inner: innerMesh, outer: outerMesh };
 }
 
@@ -597,7 +626,7 @@ function buildSky(params: GiantPlatformParams, root: Group): void {
   dome.setAttribute("color", new BufferAttribute(colors, 3));
   const sky = namedMesh("sky-dome", dome, new MeshBasicMaterial({ vertexColors: true, side: BackSide, fog: false, depthWrite: false }));
   sky.renderOrder = -2;
-  root.add(sky);
+  root.add(markDecorative(sky));
 
   const d = params.sunLight.direction, len = Math.hypot(d.x, d.y, d.z) || 1, dist = SKY_RADIUS - 6;
   for (const [name, radius, opacity] of [["sun-halo", params.sun.radius * 4, 0.22], ["sun-disc", params.sun.radius, 1]] as const) {
@@ -609,7 +638,7 @@ function buildSky(params: GiantPlatformParams, root: Group): void {
     sun.lookAt(0, 0, 0);
     sun.renderOrder = -1;
     sun.matrixAutoUpdate = false; sun.updateMatrix();
-    root.add(sun);
+    root.add(markDecorative(sun));
   }
 
   if (params.rings) {
@@ -632,7 +661,26 @@ function buildSky(params: GiantPlatformParams, root: Group): void {
     rings.rotation.x = ring.tilt;
     rings.renderOrder = -1;
     rings.matrixAutoUpdate = false; rings.updateMatrix();
-    root.add(rings);
+    root.add(markDecorative(rings));
+  }
+
+  if (params.moons?.length) {
+    const b = new MeshBuilder();
+    for (const moon of params.moons) {
+      const distance = SKY_RADIUS - 12;
+      const horizontal = Math.cos(moon.elevation) * distance;
+      const x = Math.sin(moon.azimuth) * horizontal, y = Math.sin(moon.elevation) * distance;
+      const z = Math.cos(moon.azimuth) * horizontal, r = moon.radius;
+      // Three intersecting boxes form a small stepped, voxel-like body; all moons share one draw call.
+      b.box(x - r, y - r / 2, z - r / 2, x + r, y + r / 2, z + r / 2, moon.color, true);
+      b.box(x - r / 2, y - r, z - r / 2, x + r / 2, y + r, z + r / 2, moon.color, true);
+      b.box(x - r / 2, y - r / 2, z - r, x + r / 2, y + r / 2, z + r, moon.color, true);
+    }
+    const moons = namedMesh("sky-decorative-moons", b.build(), new MeshBasicMaterial({
+      vertexColors: true, fog: false, depthWrite: false,
+    }));
+    moons.renderOrder = -1;
+    root.add(markDecorative(moons));
   }
 }
 
@@ -693,12 +741,12 @@ export function createGiantPlatformScene(params: GiantPlatformParams): PlanetSce
       params.bands.forEach((band, k) => {
         const strip = buildBandStrip(band, z, z + band.width, params.bands[k - 1], params.bands[k + 1], params.cloudDeckY, params.seed + k * 17, bandMaterial);
         strip.name = `cloud-band-${k}`;
-        root.add(strip);
+        root.add(markDecorative(strip));
         scrollers.push({ object: strip, speed: band.speed, period: BAND_PERIOD });
         z += band.width;
       });
       const haze = buildHaze(params, bowl, 70, params.seed + 501);
-      root.add(haze);
+      root.add(markDecorative(haze));
       scrollers.push({ object: haze, speed: params.haze.speed, period: HAZE_PERIOD });
 
       const storm = params.storm ? buildStorm(params.storm, params.cloudDeckY, bowl) : null;

@@ -1,10 +1,10 @@
 import {
   BufferAttribute, BufferGeometry, CircleGeometry, Color, DoubleSide, Group, Mesh, MeshBasicMaterial,
-  type Material, type Object3D,
+  type Material,
 } from "three";
 import type { PlanetSceneModule } from "../../../contracts/planet-scene.ts";
 import { createRng } from "../../../engine/random.ts";
-import { createGiantPlatformScene, type RingSystem } from "../_giant-platform/index.ts";
+import { createGiantPlatformScene, markDecorative, type RingSystem } from "../_giant-platform/index.ts";
 
 // Stylised view from a research platform floating at ~50°N above Neptune's methane-tinted cloud deck.
 // Bands run east-west (X); north is -Z, so the equator and the ring arch lie towards +Z (south).
@@ -239,14 +239,6 @@ function buildTriton(): Group {
   return triton;
 }
 
-// Far-away decoration can never stand between the conversation camera and an NPC: skip line-of-sight raycasts.
-const NON_RAYCASTABLE = [
-  "sky-dome", "sun-halo", "sun-disc", "sky-rings", "haze-below", "storm", "sky-adams-arcs", "sky-triton",
-  "cloud-streaks-north", "cloud-streaks-south",
-];
-
-const noRaycast = (object: Object3D) => object.traverse((node) => { node.raycast = () => {}; });
-
 export const neptuneScene: PlanetSceneModule = {
   id: base.id,
   planetId: base.planetId,
@@ -256,14 +248,8 @@ export const neptuneScene: PlanetSceneModule = {
     const north = buildStreaks("cloud-streaks-north", -100, -35, 12, 1853);
     const south = buildStreaks("cloud-streaks-south", 24, 100, 18, 1857);
     const arcs = buildAdamsArcs(), triton = buildTriton();
-    root.add(north, south, arcs, triton);
+    root.add(markDecorative(north), markDecorative(south), markDecorative(arcs), markDecorative(triton));
     for (const object of [arcs, triton]) object.traverse((node) => { node.matrixAutoUpdate = false; node.updateMatrix(); });
-
-    for (const name of NON_RAYCASTABLE) {
-      const object = root.getObjectByName(name);
-      if (object) noRaycast(object);
-    }
-    root.traverse((node) => { if (node.name.startsWith("cloud-band")) node.raycast = () => {}; });
 
     const streaks = [{ object: north, speed: 4.2 }, { object: south, speed: -9 }];
     const baseUpdate = scene.update;

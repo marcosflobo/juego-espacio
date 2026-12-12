@@ -1,0 +1,2946 @@
+{
+  "jupiter": {
+    "1920x1080": {
+      "stats": {
+        "fps": 60.00000000000001,
+        "frameMsAvg": 16.666666666666664,
+        "frameMsP95": 16.799999999999727,
+        "drawCalls": 24,
+        "triangles": 106728
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "jupiter-npc-01",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 914.7429897806916,
+              "y": 457.0421116746059,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 910.9111289754107,
+              "y": 561.9131765216944,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 645.0012496392429,
+              "y": 565.3903318810145,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 811.7819929989638,
+              "top": 476.6158950436584,
+              "right": 1010.9031360996773,
+              "bottom": 665.4081353956943,
+              "width": 199.12114310071354,
+              "height": 188.79224035203595,
+              "area": 37592.526707442055
+            },
+            "avatarBox": {
+              "left": 495.89325383138026,
+              "top": 362.2984067314737,
+              "right": 794.3611501234888,
+              "bottom": 804.9161461359373,
+              "width": 298.4678962921085,
+              "height": 442.61773940446363,
+              "area": 132107.18554161896
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17480762995558885,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "jupiter-npc-02",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 916.5558511775928,
+              "y": 469.88028881426635,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 913.658894728397,
+              "y": 558.4401860780006,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 717.7621172729498,
+              "y": 616.8443669937086,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 850.7938424766497,
+              "top": 481.65981073446954,
+              "right": 980.4919941135179,
+              "bottom": 643.7360505803221,
+              "width": 129.69815163686815,
+              "height": 162.0762398458525,
+              "area": 21020.98873226079
+            },
+            "avatarBox": {
+              "left": 565.8310906733275,
+              "top": 435.63216506506524,
+              "right": 845.5669268676756,
+              "bottom": 838.835037925953,
+              "width": 279.73583619434817,
+              "height": 403.20287286088774,
+              "area": 112790.29279570388
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.15007059244986343,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "jupiter-npc-03",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021983,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 979.9824326034204,
+              "y": 572.1531047869505,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980315,
+              "y": 615.6228995313007,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 859.3554943234598,
+              "top": 456.6208374936249,
+              "right": 1121.851780213011,
+              "bottom": 718.2647608164283,
+              "width": 262.49628588955113,
+              "height": 261.6439233228034,
+              "area": 68680.5580978064
+            },
+            "avatarBox": {
+              "left": 1230.6569109097318,
+              "top": 259.3282093975954,
+              "right": 1920.7243715711816,
+              "bottom": 1051.9492381243206,
+              "width": 690.0674606614498,
+              "height": 792.6210287267252,
+              "area": 546961.9805603173
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.2422628919655587,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "jupiter-npc-04",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021976,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 979.6518756221822,
+              "y": 572.9261404826661,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980301,
+              "y": 615.6228995313006,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 907.8162030095194,
+              "top": 461.09310624934926,
+              "right": 1054.4809080930436,
+              "bottom": 697.669060937776,
+              "width": 146.66470508352415,
+              "height": 236.5759546884267,
+              "area": 34697.34262423127
+            },
+            "avatarBox": {
+              "left": 1238.8541244094642,
+              "top": 264.2719372645701,
+              "right": 1982.6077441539119,
+              "bottom": 1032.992829217943,
+              "width": 743.7536197444476,
+              "height": 768.7208919533728,
+              "area": 571738.9459635015
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.21905180989669137,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "jupiter-npc-05",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.4449601956377,
+              "y": 433.915583448871,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 981.1558564543175,
+              "y": 572.3243724041776,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1545.2697033252687,
+              "y": 622.7906583794978,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 868.0030077203127,
+              "top": 461.6122853597696,
+              "right": 1108.553040392667,
+              "bottom": 710.0761833939719,
+              "width": 240.5500326723544,
+              "height": 248.46389803420226,
+              "area": 59767.99879002789
+            },
+            "avatarBox": {
+              "left": 1264.8977257271597,
+              "top": 261.35757078482413,
+              "right": 1915.7541408757565,
+              "bottom": 1066.7322201823597,
+              "width": 650.8564151485969,
+              "height": 805.3746493975356,
+              "area": 524183.25715843803
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23005916484648356,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    },
+    "1366x768": {
+      "stats": {
+        "fps": 60.00300015000751,
+        "frameMsAvg": 16.66583333333333,
+        "frameMsP95": 16.700000000000728,
+        "drawCalls": 24,
+        "triangles": 106728
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "jupiter-npc-01",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 650.8172371773808,
+              "y": 325.0077238574976,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 647.9918429415086,
+              "y": 399.52282322029004,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 459.00088863235067,
+              "y": 402.05534711538814,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 577.598682128991,
+              "top": 338.82819606005165,
+              "right": 718.9858452204185,
+              "bottom": 473.14057372216655,
+              "width": 141.3871630914275,
+              "height": 134.3123776621149,
+              "area": 18990.046045710846
+            },
+            "avatarBox": {
+              "left": 352.96853605787044,
+              "top": 257.6344225646035,
+              "right": 565.2123734211475,
+              "bottom": 572.3848150299998,
+              "width": 212.24383736327707,
+              "height": 314.7503924653963,
+              "area": 66803.8311084532
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17488590841421212,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "jupiter-npc-02",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 652.1063830596215,
+              "y": 334.13709426792275,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 650.007649925024,
+              "y": 397.05276194546104,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 510.74195006076434,
+              "y": 438.6448831955261,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 605.3953910399721,
+              "top": 342.3819925003506,
+              "right": 697.4217172938846,
+              "bottom": 457.7652112620836,
+              "width": 92.02632625391254,
+              "height": 115.38321876173302,
+              "area": 10618.293733993805
+            },
+            "avatarBox": {
+              "left": 402.702108923255,
+              "top": 309.7828729351575,
+              "right": 601.6253702170138,
+              "bottom": 596.5049158584554,
+              "width": 198.9232612937588,
+              "height": 286.7220429232979,
+              "area": 57035.68386311152
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.15023856609600653,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "jupiter-npc-03",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.744008819341,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.2539824269703,
+              "y": 406.6101862544033,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008225,
+              "y": 437.7762841111472,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 611.5358251313118,
+              "top": 324.2653277036841,
+              "right": 798.0602359815225,
+              "bottom": 510.7179231337501,
+              "width": 186.52441085021076,
+              "height": 186.45259543006603,
+              "area": 34777.96051408577
+            },
+            "avatarBox": {
+              "left": 875.4671366469204,
+              "top": 184.41117112717893,
+              "right": 1366.181775339507,
+              "bottom": 748.0527915550723,
+              "width": 490.71463869258673,
+              "height": 563.6416204278934,
+              "area": 276587.1941203778
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.2427768169662318,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "jupiter-npc-04",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.7440088193405,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.010813575728,
+              "y": 407.0745883185424,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008216,
+              "y": 437.7762841111471,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 645.962523320357,
+              "top": 327.23349621454906,
+              "right": 750.1970372036064,
+              "bottom": 496.1202211112665,
+              "width": 104.2345138832494,
+              "height": 168.88672489671745,
+              "area": 17603.825670943417
+            },
+            "avatarBox": {
+              "left": 881.2962662467302,
+              "top": 187.9267109436943,
+              "right": 1410.187729176115,
+              "bottom": 734.5726785549817,
+              "width": 528.8914629293848,
+              "height": 546.6459676112875,
+              "area": 289116.3855143829
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.21990458970926752,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "jupiter-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "jupiter-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "jupiter-npc-05",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.5386383613424,
+              "y": 308.56219267475274,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 698.0689897635242,
+              "y": 406.64159711110364,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1099.1917890313023,
+              "y": 442.8733570698651,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 617.5673207399184,
+              "top": 327.6243301808306,
+              "right": 788.7130649306707,
+              "bottom": 504.953957393359,
+              "width": 171.14574419075234,
+              "height": 177.3296272125284,
+              "area": 30349.21101635686
+            },
+            "avatarBox": {
+              "left": 899.8161605170916,
+              "top": 185.85427255809714,
+              "right": 1362.6473890672048,
+              "bottom": 758.5651343519002,
+              "width": 462.8312285501132,
+              "height": 572.710861793803,
+              "area": 265068.47176801995
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23089795209964636,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "saturn": {
+    "1920x1080": {
+      "stats": {
+        "fps": 60.003000150007495,
+        "frameMsAvg": 16.665833333333335,
+        "frameMsP95": 16.800000000000182,
+        "drawCalls": 19,
+        "triangles": 92124
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "saturn-npc-01",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 914.7429897806916,
+              "y": 457.0421116746059,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 910.8886649360447,
+              "y": 561.8918898057965,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 645.0012496392429,
+              "y": 565.3903318810145,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 811.781314180973,
+              "top": 476.5792842396389,
+              "right": 1010.8559543176973,
+              "bottom": 665.3995366563654,
+              "width": 199.07464013672427,
+              "height": 188.82025241672648,
+              "area": 37589.32380038527
+            },
+            "avatarBox": {
+              "left": 495.89325383138026,
+              "top": 362.2984067314737,
+              "right": 794.3611501234888,
+              "bottom": 804.9161461359373,
+              "width": 298.4678962921085,
+              "height": 442.61773940446363,
+              "area": 132107.18554161896
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.1748335670525245,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "saturn-npc-02",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 916.5558511775928,
+              "y": 469.88028881426635,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 917.5738221149006,
+              "y": 558.022042770412,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 717.7621172729498,
+              "y": 616.8443669937086,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 858.9115963331283,
+              "top": 481.49533771285445,
+              "right": 979.9402882744512,
+              "bottom": 642.6581305251435,
+              "width": 121.0286919413229,
+              "height": 161.16279281228907,
+              "area": 19505.322003681784
+            },
+            "avatarBox": {
+              "left": 565.8310906733275,
+              "top": 435.63216506506524,
+              "right": 845.5669268676756,
+              "bottom": 838.835037925953,
+              "width": 279.73583619434817,
+              "height": 403.20287286088774,
+              "area": 112790.29279570388
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.1492248081595269,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "saturn-npc-03",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021983,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 984.0974211076307,
+              "y": 571.1377586616143,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980315,
+              "y": 615.6228995313007,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 868.8125332797686,
+              "top": 456.3832104165368,
+              "right": 1118.9869181961321,
+              "bottom": 714.5408378232155,
+              "width": 250.17438491636358,
+              "height": 258.15762740667867,
+              "area": 64584.4256479336
+            },
+            "avatarBox": {
+              "left": 1230.6569109097318,
+              "top": 259.3282093975954,
+              "right": 1920.7243715711816,
+              "bottom": 1051.9492381243206,
+              "width": 690.0674606614498,
+              "height": 792.6210287267252,
+              "area": 546961.9805603173
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23903484019136914,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "saturn-npc-04",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021976,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 979.662727387646,
+              "y": 572.762995345487,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980301,
+              "y": 615.6228995313006,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 907.8360645556336,
+              "top": 460.77845379324793,
+              "right": 1054.4860071238568,
+              "bottom": 697.6690609377563,
+              "width": 146.6499425682232,
+              "height": 236.89060714450835,
+              "area": 34739.99393269367
+            },
+            "avatarBox": {
+              "left": 1238.8541244094642,
+              "top": 264.2719372645701,
+              "right": 1982.6077441539119,
+              "bottom": 1032.992829217943,
+              "width": 743.7536197444476,
+              "height": 768.7208919533728,
+              "area": 571738.9459635015
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.21934315476343366,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "saturn-npc-05",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.4449601956377,
+              "y": 433.915583448871,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 980.3761812159016,
+              "y": 572.0712738983207,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1545.2697033252687,
+              "y": 622.7906583794978,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 856.314979239735,
+              "top": 460.8423056696079,
+              "right": 1120.72688883269,
+              "bottom": 713.3543790710638,
+              "width": 264.4119095929551,
+              "height": 252.5120734014559,
+              "area": 66767.1995233554
+            },
+            "avatarBox": {
+              "left": 1264.8977257271597,
+              "top": 261.35757078482413,
+              "right": 1915.7541408757565,
+              "bottom": 1066.7322201823597,
+              "width": 650.8564151485969,
+              "height": 805.3746493975356,
+              "area": 524183.25715843803
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23380747537171842,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    },
+    "1366x768": {
+      "stats": {
+        "fps": 60.00300015000751,
+        "frameMsAvg": 16.66583333333333,
+        "frameMsP95": 16.800000000000182,
+        "drawCalls": 19,
+        "triangles": 92124
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "saturn-npc-01",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 650.8172371773808,
+              "y": 325.0077238574976,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 648.0092985290547,
+              "y": 399.52664996234586,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 459.00088863235067,
+              "y": 402.05534711538814,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 577.5987813904031,
+              "top": 338.8332215162509,
+              "right": 719.022804309026,
+              "bottom": 473.1472805052015,
+              "width": 141.42402291862288,
+              "height": 134.3140589889506,
+              "area": 18995.234556746615
+            },
+            "avatarBox": {
+              "left": 352.96853605787044,
+              "top": 257.6344225646035,
+              "right": 565.2123734211475,
+              "bottom": 572.3848150299998,
+              "width": 212.24383736327707,
+              "height": 314.7503924653963,
+              "area": 66803.8311084532
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17488809764186275,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "saturn-npc-02",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 652.1063830596215,
+              "y": 334.13709426792275,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 652.7363104119527,
+              "y": 396.7965267072398,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 510.74195006076434,
+              "y": 438.6448831955261,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 611.1181621222532,
+              "top": 342.3897225642041,
+              "right": 696.9660770774958,
+              "bottom": 456.94657580412326,
+              "width": 85.84791495524257,
+              "height": 114.55685323991918,
+              "area": 9834.466994480787
+            },
+            "avatarBox": {
+              "left": 402.702108923255,
+              "top": 309.7828729351575,
+              "right": 601.6253702170138,
+              "bottom": 596.5049158584554,
+              "width": 198.9232612937588,
+              "height": 286.7220429232979,
+              "area": 57035.68386311152
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.14916256932281144,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "saturn-npc-03",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.744008819341,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 700.11994058244,
+              "y": 405.9759673145559,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008225,
+              "y": 437.7762841111472,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 618.2334110445589,
+              "top": 324.260379603212,
+              "right": 795.9152761904302,
+              "bottom": 508.05275752647015,
+              "width": 177.68186514587126,
+              "height": 183.79237792325813,
+              "area": 32656.572508999358
+            },
+            "avatarBox": {
+              "left": 875.4671366469204,
+              "top": 184.41117112717893,
+              "right": 1366.181775339507,
+              "bottom": 748.0527915550723,
+              "width": 490.71463869258673,
+              "height": 563.6416204278934,
+              "area": 276587.1941203778
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.2393129920875757,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "saturn-npc-04",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.7440088193405,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.0107522795491,
+              "y": 407.07490570731306,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008216,
+              "y": 437.7762841111471,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 645.9623967776703,
+              "top": 327.2341084671572,
+              "right": 750.1970272811786,
+              "bottom": 496.1202211112665,
+              "width": 104.23463050350836,
+              "height": 168.8861126441093,
+              "area": 17603.78154863262
+            },
+            "avatarBox": {
+              "left": 881.2962662467302,
+              "top": 187.9267109436943,
+              "right": 1410.187729176115,
+              "bottom": 734.5726785549817,
+              "width": 528.8914629293848,
+              "height": 546.6459676112875,
+              "area": 289116.3855143829
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.21990379250535064,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "saturn-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "saturn-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "saturn-npc-05",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.5386383613424,
+              "y": 308.56219267475274,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.4926370061681,
+              "y": 406.5777842761911,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1099.1917890313023,
+              "y": 442.8733570698651,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 609.260686577759,
+              "top": 327.29584081395063,
+              "right": 797.3125417135192,
+              "bottom": 507.2742251125314,
+              "width": 188.0518551357602,
+              "height": 179.97838429858075,
+              "area": 33845.26905168489
+            },
+            "avatarBox": {
+              "left": 899.8161605170916,
+              "top": 185.85427255809714,
+              "right": 1362.6473890672048,
+              "bottom": 758.5651343519002,
+              "width": 462.8312285501132,
+              "height": 572.710861793803,
+              "area": 265068.47176801995
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23434685455544368,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "uranus": {
+    "1920x1080": {
+      "stats": {
+        "fps": 60.003000150007495,
+        "frameMsAvg": 16.665833333333335,
+        "frameMsP95": 16.700000000000728,
+        "drawCalls": 19,
+        "triangles": 94482
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "uranus-npc-01",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 914.7429897806916,
+              "y": 457.0421116746059,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 911.0461287876903,
+              "y": 561.8236429318533,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 645.0012496392429,
+              "y": 565.3903318810145,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 811.6652667871859,
+              "top": 476.48163210517225,
+              "right": 1011.2884179780572,
+              "bottom": 665.4245930425262,
+              "width": 199.62315119087123,
+              "height": 188.94296093735397,
+              "area": 37717.38925764829
+            },
+            "avatarBox": {
+              "left": 495.89325383138026,
+              "top": 362.2984067314737,
+              "right": 794.3611501234888,
+              "bottom": 804.9161461359373,
+              "width": 298.4678962921085,
+              "height": 442.61773940446363,
+              "area": 132107.18554161896
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17494718605310552,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "uranus-npc-02",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 916.5558511775928,
+              "y": 469.88028881426635,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 917.8396527624022,
+              "y": 558.2688955305279,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 717.7621172729498,
+              "y": 616.8443669937086,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 858.9104196794661,
+              "top": 481.88723880503926,
+              "right": 980.5396907967744,
+              "bottom": 642.8135124184682,
+              "width": 121.62927111730824,
+              "height": 160.92627361342898,
+              "area": 19573.34536322588
+            },
+            "avatarBox": {
+              "left": 565.8310906733275,
+              "top": 435.63216506506524,
+              "right": 845.5669268676756,
+              "bottom": 838.835037925953,
+              "width": 279.73583619434817,
+              "height": 403.20287286088774,
+              "area": 112790.29279570388
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.14900580890132312,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "uranus-npc-03",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021983,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 983.5944414535048,
+              "y": 571.8296648731877,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980315,
+              "y": 615.6228995313007,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 868.7194756339261,
+              "top": 457.73675062387406,
+              "right": 1117.8932031670033,
+              "bottom": 714.2956563511079,
+              "width": 249.17372753307723,
+              "height": 256.5589057272339,
+              "area": 63927.738871862224
+            },
+            "avatarBox": {
+              "left": 1230.6569109097318,
+              "top": 259.3282093975954,
+              "right": 1920.7243715711816,
+              "bottom": 1051.9492381243206,
+              "width": 690.0674606614498,
+              "height": 792.6210287267252,
+              "area": 546961.9805603173
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23755454234003137,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "uranus-npc-04",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021976,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 979.6546978594056,
+              "y": 573.3341644259391,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980301,
+              "y": 615.6228995313006,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 907.8320603421881,
+              "top": 461.8799501582175,
+              "right": 1054.4681576653893,
+              "bottom": 697.6690609378253,
+              "width": 146.63609732320117,
+              "height": 235.78911077960777,
+              "area": 34575.194996029626
+            },
+            "avatarBox": {
+              "left": 1238.8541244094642,
+              "top": 264.2719372645701,
+              "right": 1982.6077441539119,
+              "bottom": 1032.992829217943,
+              "width": 743.7536197444476,
+              "height": 768.7208919533728,
+              "area": 571738.9459635015
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.21832325072185904,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "uranus-npc-05",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.4449601956377,
+              "y": 433.915583448871,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 980.33661897958,
+              "y": 572.6405797411435,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1545.2697033252687,
+              "y": 622.7906583794978,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 856.3502941968861,
+              "top": 461.86406682213516,
+              "right": 1120.5913181676133,
+              "bottom": 713.3543790818958,
+              "width": 264.24102397072716,
+              "height": 251.49031225976063,
+              "area": 66454.05763023706
+            },
+            "avatarBox": {
+              "left": 1264.8977257271597,
+              "top": 261.35757078482413,
+              "right": 1915.7541408757565,
+              "bottom": 1066.7322201823597,
+              "width": 650.8564151485969,
+              "height": 805.3746493975356,
+              "area": 524183.25715843803
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.2328614002405191,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    },
+    "1366x768": {
+      "stats": {
+        "fps": 60.003000150007495,
+        "frameMsAvg": 16.665833333333335,
+        "frameMsP95": 16.700000000000728,
+        "drawCalls": 19,
+        "triangles": 94482
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "uranus-npc-01",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 650.8172371773808,
+              "y": 325.0077238574976,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 647.999624031117,
+              "y": 399.5111313155636,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 459.00088863235067,
+              "y": 402.05534711538814,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 577.5888068511704,
+              "top": 338.80961751007317,
+              "right": 719.0106985070043,
+              "bottom": 473.1406138172491,
+              "width": 141.42189165583397,
+              "height": 134.33099630717595,
+              "area": 18997.343605773673
+            },
+            "avatarBox": {
+              "left": 352.96853605787044,
+              "top": 257.6344225646035,
+              "right": 565.2123734211475,
+              "bottom": 572.3848150299998,
+              "width": 212.24383736327707,
+              "height": 314.7503924653963,
+              "area": 66803.8311084532
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17491015144163535,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "uranus-npc-02",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 652.1063830596215,
+              "y": 334.13709426792275,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 652.7121438978457,
+              "y": 396.79667185710036,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 510.74195006076434,
+              "y": 438.6448831955261,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 611.1192091722374,
+              "top": 342.39772289899315,
+              "right": 696.9109906182986,
+              "bottom": 456.93251683799605,
+              "width": 85.79178144606112,
+              "height": 114.5347939390029,
+              "area": 9826.144009584583
+            },
+            "avatarBox": {
+              "left": 402.702108923255,
+              "top": 309.7828729351575,
+              "right": 601.6253702170138,
+              "bottom": 596.5049158584554,
+              "width": 198.9232612937588,
+              "height": 286.7220429232979,
+              "area": 57035.68386311152
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.14913384627474335,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "uranus-npc-03",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.744008819341,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 699.8422162739021,
+              "y": 406.115135838846,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008225,
+              "y": 437.7762841111472,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 618.2375729548548,
+              "top": 324.5796929634871,
+              "right": 795.2387218121487,
+              "bottom": 507.87582178825016,
+              "width": 177.00114885729386,
+              "height": 183.29612882476306,
+              "area": 32443.625383077597
+            },
+            "avatarBox": {
+              "left": 875.4671366469204,
+              "top": 184.41117112717893,
+              "right": 1366.181775339507,
+              "bottom": 748.0527915550723,
+              "width": 490.71463869258673,
+              "height": 563.6416204278934,
+              "area": 276587.1941203778
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23866683440724357,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "uranus-npc-04",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.7440088193405,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.0106296910202,
+              "y": 407.0755404862015,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008216,
+              "y": 437.7762841111471,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 645.962143700766,
+              "top": 327.2353329747435,
+              "right": 750.1970074362852,
+              "bottom": 496.1202211112667,
+              "width": 104.23486373551918,
+              "height": 168.88488813652316,
+              "area": 17603.693301898893
+            },
+            "avatarBox": {
+              "left": 881.2962662467302,
+              "top": 187.9267109436943,
+              "right": 1410.187729176115,
+              "bottom": 734.5726785549817,
+              "width": 528.8914629293848,
+              "height": 546.6459676112875,
+              "area": 289116.3855143829
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.2199021980944312,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "uranus-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "uranus-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "uranus-npc-05",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.5386383613424,
+              "y": 308.56219267475274,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.4926440962059,
+              "y": 406.57845169475314,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1099.1917890313023,
+              "y": 442.8733570698651,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 609.260701471788,
+              "top": 327.29705610635597,
+              "right": 797.3125334442178,
+              "bottom": 507.27422511254537,
+              "width": 188.0518319724298,
+              "height": 179.9771690061894,
+              "area": 33845.03634482553
+            },
+            "avatarBox": {
+              "left": 899.8161605170916,
+              "top": 185.85427255809714,
+              "right": 1362.6473890672048,
+              "bottom": 758.5651343519002,
+              "width": 462.8312285501132,
+              "height": 572.710861793803,
+              "area": 265068.47176801995
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23434527214347578,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "neptune": {
+    "1920x1080": {
+      "stats": {
+        "fps": 59.99999999999999,
+        "frameMsAvg": 16.666666666666668,
+        "frameMsP95": 16.700000000000728,
+        "drawCalls": 28,
+        "triangles": 126726
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "neptune-npc-01",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 914.7429897806916,
+              "y": 457.0421116746059,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 915.339081363852,
+              "y": 562.0999179217174,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 645.0012496392429,
+              "y": 565.3903318810145,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 820.0193669559317,
+              "top": 476.6964751622218,
+              "right": 1011.1564624293007,
+              "bottom": 664.7678583664422,
+              "width": 191.13709547336907,
+              "height": 188.07138320422035,
+              "area": 35947.41792731365
+            },
+            "avatarBox": {
+              "left": 495.89325383138026,
+              "top": 362.2984067314737,
+              "right": 794.3611501234888,
+              "bottom": 804.9161461359373,
+              "width": 298.4678962921085,
+              "height": 442.61773940446363,
+              "area": 132107.18554161896
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17414016963353737,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "neptune-npc-02",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 916.5558511775928,
+              "y": 469.88028881426635,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 913.6741632212013,
+              "y": 558.4899303172003,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 717.7621172729498,
+              "y": 616.8443669937086,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 850.7743974078909,
+              "top": 481.76177637352697,
+              "right": 980.5501365821756,
+              "bottom": 643.7370784141482,
+              "width": 129.7757391742847,
+              "height": 161.97530204062122,
+              "area": 21020.464550299643
+            },
+            "avatarBox": {
+              "left": 565.8310906733275,
+              "top": 435.63216506506524,
+              "right": 845.5669268676756,
+              "bottom": 838.835037925953,
+              "width": 279.73583619434817,
+              "height": 403.20287286088774,
+              "area": 112790.29279570388
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.14997713151909373,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "neptune-npc-03",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021983,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 979.9625188411175,
+              "y": 572.6129208313532,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980315,
+              "y": 615.6228995313007,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 870.0565217176543,
+              "top": 457.96142263277505,
+              "right": 1107.6746777699823,
+              "bottom": 714.2834254423276,
+              "width": 237.618156052328,
+              "height": 256.32200280955254,
+              "area": 60906.76166324551
+            },
+            "avatarBox": {
+              "left": 1230.6569109097318,
+              "top": 259.3282093975954,
+              "right": 1920.7243715711816,
+              "bottom": 1051.9492381243206,
+              "width": 690.0674606614498,
+              "height": 792.6210287267252,
+              "area": 546961.9805603173
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23733518778662271,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "neptune-npc-04",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.7337624021976,
+              "y": 430.418314446154,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 986.2831075598621,
+              "y": 573.0962750807972,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1514.8265317980301,
+              "y": 615.6228995313006,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 907.8100084760316,
+              "top": 461.4092338514843,
+              "right": 1069.0136122784056,
+              "bottom": 697.692155932674,
+              "width": 161.203603802374,
+              "height": 236.28292208118972,
+              "area": 38089.65855644332
+            },
+            "avatarBox": {
+              "left": 1238.8541244094642,
+              "top": 264.2719372645701,
+              "right": 1982.6077441539119,
+              "bottom": 1032.992829217943,
+              "width": 743.7536197444476,
+              "height": 768.7208919533728,
+              "area": 571738.9459635015
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.218780483408509,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "neptune-npc-05",
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "npcHead": {
+              "x": 980.4449601956377,
+              "y": 433.915583448871,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 980.3582975137571,
+              "y": 572.3989905573677,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1545.2697033252687,
+              "y": 622.7906583794978,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 856.3328840867931,
+              "top": 461.4320603982188,
+              "right": 1120.662624632751,
+              "bottom": 713.3543790774203,
+              "width": 264.32974054595786,
+              "height": 251.92231867920145,
+              "area": 66590.56113420943
+            },
+            "avatarBox": {
+              "left": 1264.8977257271597,
+              "top": 261.35757078482413,
+              "right": 1915.7541408757565,
+              "bottom": 1066.7322201823597,
+              "width": 650.8564151485969,
+              "height": 805.3746493975356,
+              "area": 524183.25715843803
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.2332614061844458,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    },
+    "1366x768": {
+      "stats": {
+        "fps": 60.00300015000751,
+        "frameMsAvg": 16.66583333333333,
+        "frameMsP95": 16.700000000000273,
+        "drawCalls": 28,
+        "triangles": 126726
+      },
+      "framing": [
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-01",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-01",
+            "targetDistance": 2,
+            "nearestOtherDistance": 17.3222989479545
+          },
+          "report": {
+            "npcId": "neptune-npc-01",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 650.8172371773808,
+              "y": 325.0077238574976,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 651.1965748680074,
+              "y": 399.6813243419024,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 459.00088863235067,
+              "y": 402.05534711538814,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 583.7908759825699,
+              "top": 338.9855742040058,
+              "right": 718.9495276319628,
+              "bottom": 472.5651914017317,
+              "width": 135.15865164939294,
+              "height": 133.5796171977259,
+              "area": 18054.44094828669
+            },
+            "avatarBox": {
+              "left": 352.96853605787044,
+              "top": 257.6344225646035,
+              "right": 565.2123734211475,
+              "bottom": 572.3848150299998,
+              "width": 212.24383736327707,
+              "height": 314.7503924653963,
+              "area": 66803.8311084532
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.9,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 0.6666666666666666,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 6.047412184982307,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.17393179322620558,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-02",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-02",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 16.3571706291032
+          },
+          "report": {
+            "npcId": "neptune-npc-02",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 652.1063830596215,
+              "y": 334.13709426792275,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 650.0004701674354,
+              "y": 397.0499550129129,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 510.74195006076434,
+              "y": 438.6448831955261,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 605.405740033967,
+              "top": 342.37369603218116,
+              "right": 697.3934099181438,
+              "bottom": 457.76471436782094,
+              "width": 91.98766988417674,
+              "height": 115.39101833563979,
+              "area": 10614.550902257817
+            },
+            "avatarBox": {
+              "left": 402.702108923255,
+              "top": 309.7828729351575,
+              "right": 601.6253702170138,
+              "bottom": 596.5049158584554,
+              "width": 198.9232612937588,
+              "height": 286.7220429232979,
+              "area": 57035.68386311152
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 2.1,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 10.974065755470212,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.15024872179119764,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-03",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-03",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 13.982942640250851
+          },
+          "report": {
+            "npcId": "neptune-npc-03",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.744008819341,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.2614613793945,
+              "y": 406.74138302534857,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008225,
+              "y": 437.7762841111472,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 619.1960453938246,
+              "top": 324.8637145637197,
+              "right": 787.9667366303836,
+              "bottom": 507.86528348622716,
+              "width": 168.77069123655895,
+              "height": 183.00156892250743,
+              "area": 30885.30128442636
+            },
+            "avatarBox": {
+              "left": 875.4671366469204,
+              "top": 184.41117112717893,
+              "right": 1366.181775339507,
+              "bottom": 748.0527915550723,
+              "width": 490.71463869258673,
+              "height": 563.6416204278934,
+              "area": 276587.1941203778
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.00213568190056,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23828329286784822,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-04",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-04",
+            "targetDistance": 2.3000000000000007,
+            "nearestOtherDistance": 11.346163820205373
+          },
+          "report": {
+            "npcId": "neptune-npc-04",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.7440088193405,
+              "y": 306.0752458283762,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 701.7300342113625,
+              "y": 407.0793072741112,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1077.5433115008216,
+              "y": 437.7762841111471,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 645.9623967776703,
+              "top": 327.2341084671572,
+              "right": 760.537231205461,
+              "bottom": 496.1366442187355,
+              "width": 114.57483442779073,
+              "height": 168.90253575157828,
+              "area": 19351.980068171088
+            },
+            "avatarBox": {
+              "left": 881.2962662467302,
+              "top": 187.9267109436943,
+              "right": 1410.187729176115,
+              "bottom": 734.5726785549817,
+              "width": 528.8914629293848,
+              "height": 546.6459676112875,
+              "area": 289116.3855143829
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 8.002135681900564,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.21992517675986756,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        },
+        {
+          "teleport": {
+            "ok": true,
+            "reason": null,
+            "npcId": "neptune-npc-05",
+            "exploration": "conversation",
+            "activeNpcId": "neptune-npc-05",
+            "targetDistance": 2.474999999999999,
+            "nearestOtherDistance": 11.692729754325674
+          },
+          "report": {
+            "npcId": "neptune-npc-05",
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "npcHead": {
+              "x": 697.5386383613424,
+              "y": 308.56219267475274,
+              "visible": true
+            },
+            "npcBodyCenter": {
+              "x": 697.4932252306459,
+              "y": 406.63317950548355,
+              "visible": true
+            },
+            "avatarCenter": {
+              "x": 1099.1917890313023,
+              "y": 442.8733570698651,
+              "visible": true
+            },
+            "npcBodyBox": {
+              "left": 609.2619228780711,
+              "top": 327.3967080444928,
+              "right": 797.311854691072,
+              "bottom": 507.27422511369593,
+              "width": 188.04993181300085,
+              "height": 179.87751706920312,
+              "area": 33825.95481955555
+            },
+            "avatarBox": {
+              "left": 899.8161605170916,
+              "top": 185.85427255809714,
+              "right": 1362.6473890672048,
+              "bottom": 758.5651343519002,
+              "width": 462.8312285501132,
+              "height": 572.710861793803,
+              "area": 265068.47176801995
+            },
+            "overlapArea": 0,
+            "overlapRatio": 0,
+            "cameraGroundClearance": 1.4,
+            "cameraAboveGround": true,
+            "lineOfSightClear": true,
+            "lineOfSightFraction": 1,
+            "lineOfSightHeadClear": true,
+            "pitchDeg": 7.749952201789423,
+            "skyVisible": true,
+            "avatarAboveWindow": true,
+            "npcHeightRatio": 0.23421551701719157,
+            "npcLargeEnough": true,
+            "npcHeadBelowHud": true,
+            "cameraSettled": true,
+            "cameraPositionError": 0,
+            "cameraOrientationErrorDeg": 0,
+            "npcInUpper60": true,
+            "npcOnScreen": true,
+            "avatarOnScreen": true,
+            "passes": true
+          }
+        }
+      ],
+      "errors": []
+    }
+  }
+}

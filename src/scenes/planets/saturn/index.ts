@@ -1,6 +1,6 @@
 import { CircleGeometry, Group, Mesh, MeshBasicMaterial } from "three";
 import type { PlanetSceneModule } from "../../../contracts/planet-scene.ts";
-import { createGiantPlatformScene, type RingSystem } from "../_giant-platform/index.ts";
+import { createGiantPlatformScene, markDecorative, type RingSystem } from "../_giant-platform/index.ts";
 
 // Stylised view from a research platform floating at ~45°N above Saturn's hazy ammonia cloud deck.
 // Bands run east-west (X); north is -Z, so the equator and the rings lie towards +Z (south).
@@ -109,7 +109,7 @@ export const saturnScene: PlanetSceneModule = {
   planetId: base.planetId,
   async load(ctx) {
     const scene = await base.load(ctx);
-    scene.root.add(buildTitan());
+    scene.root.add(markDecorative(buildTitan()));
     return scene;
   },
 };
