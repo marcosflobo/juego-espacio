@@ -2,7 +2,7 @@ import { BoxGeometry, CircleGeometry, Group, Mesh, MeshBasicMaterial, MeshLamber
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { PlanetSceneModule } from "../../../contracts/planet-scene.ts";
 import { createRng } from "../../../engine/random.ts";
-import { createGiantPlatformScene, type RingSystem } from "../_giant-platform/index.ts";
+import { createGiantPlatformScene, markDecorative, type RingSystem } from "../_giant-platform/index.ts";
 
 // Stylised view from a research platform floating at ~10°N above Uranus's hazy methane cloud deck.
 // Bands run east-west (X); north is -Z, so the equator and the ring plane lie just south (+Z).
@@ -157,18 +157,13 @@ function buildBrightClouds(seed: number): { group: Group; clouds: DriftingCloud[
   return { group, clouds };
 }
 
-/** Purely decorative far objects that can never stand between the camera and an NPC on the deck. */
-const DECORATIVE = /^(sky-|sun-|cloud-band|haze-below|bright-cloud)/;
-
 export const uranusScene: PlanetSceneModule = {
   id: base.id,
   planetId: base.planetId,
   async load(ctx) {
     const scene = await base.load(ctx);
     const { group, clouds } = buildBrightClouds(1781);
-    scene.root.add(buildMoons(), group);
-    // Skip these in the engine's line-of-sight raycasts (the cloud strips alone hold ~100 k triangles).
-    scene.root.traverse((node) => { if (DECORATIVE.test(node.name)) node.raycast = () => {}; });
+    scene.root.add(markDecorative(buildMoons()), markDecorative(group));
     const span = CLOUD_WRAP * 2;
     const placeClouds = (elapsed: number) => {
       for (const cloud of clouds) {
