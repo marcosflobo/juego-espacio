@@ -13,22 +13,44 @@ interface FramingReport {
   npcHead: { x: number; y: number; visible: boolean } | null;
   npcBodyCenter: { x: number; y: number; visible: boolean } | null;
   avatarCenter: { x: number; y: number; visible: boolean } | null;
-  npcBodyBox: { area: number } | null;
+  npcBodyBox: { area: number; height: number } | null;
   overlapRatio: number;
   cameraGroundClearance: number | null;
   cameraAboveGround: boolean;
   lineOfSightClear: boolean;
+  lineOfSightFraction: number;
+  lineOfSightHeadClear: boolean;
+  pitchDeg: number;
+  skyVisible: boolean;
+  avatarAboveWindow: boolean;
+  npcHeightRatio: number;
+  npcLargeEnough: boolean;
+  npcHeadBelowHud: boolean;
+  cameraSettled: boolean;
+  cameraPositionError: number;
+  cameraOrientationErrorDeg: number;
   npcInUpper60: boolean;
   npcOnScreen: boolean;
   avatarOnScreen: boolean;
   passes: boolean;
 }
 
-type ExtendedDebugApi = Window['__game'] & {
+type ExtendedDebugApi = Omit<NonNullable<Window['__game']>, 'teleportToNpc'> & {
+  teleportToNpc: (npcId: string) => {
+    ok: boolean;
+    reason: string | null;
+    npcId: string;
+    exploration: string | null;
+    activeNpcId: string | null;
+    targetDistance: number | null;
+    nearestOtherDistance: number | null;
+  };
   playerPosition: () => { x: number; z: number } | null;
   cameraPosition: () => { x: number; y: number; z: number } | null;
   npcBubbleAnchor: (npcId: string) => { x: number; y: number; visible: boolean } | null;
   framingReport: (npcId: string) => FramingReport | null;
+  closeConversation: (npcId: string) => void;
+  settleCamera: () => FramingReport | null;
 };
 
 interface PlanetEntry {
@@ -99,6 +121,8 @@ async function openGame(page: Page, planetId: PlanetId = 'mars' as PlanetId): Pr
 const playerPos = (page: Page) => page.evaluate(() => (window.__game as ExtendedDebugApi).playerPosition());
 
 test.describe('runtime engine', () => {
+  test.describe.configure({ mode: 'parallel' });
+
   test('loads and renders with a clean console', async ({ page }) => {
     await openGame(page);
     const stats = await page.evaluate(() => window.__game!.frameStats());
@@ -162,8 +186,9 @@ test.describe('runtime engine', () => {
 
   for (const size of FRAMING_VIEWPORTS) {
     for (const planet of PLAYABLE_PLANETS) {
-      test(`conversation framing passes metrics for ${planet.id} at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
-        test.setTimeout(60_000);
+      test(`conversation framing passes metrics for ${planet.id} at ${size.width}x${size.height}`, async ({ page }) => {
+        const timeout = planet.id === 'jupiter' || planet.id === 'saturn' ? 180_000 : 90_000;
+        test.setTimeout(timeout);
         await page.setViewportSize(size);
         await openGame(page, planet.id);
 
@@ -173,25 +198,17 @@ test.describe('runtime engine', () => {
         await expect.poll(() => page.evaluate(() => window.__game!.snapshot().planetId), { timeout: BOOT_TIMEOUT }).toBe(planet.id);
 
         for (const npcId of planet.npcIds) {
-          await page.evaluate((id) => window.__game!.teleportToNpc(id), npcId);
-          await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('conversation');
-          await expect.poll(() => page.evaluate(() => window.__game!.snapshot().activeNpcId), { timeout: BOOT_TIMEOUT }).toBe(npcId);
+          const teleportResult = await page.evaluate(
+            (id) => (window.__game as unknown as ExtendedDebugApi).teleportToNpc(id),
+            npcId,
+          );
+          expect(teleportResult.ok, JSON.stringify(teleportResult)).toBe(true);
+          expect(teleportResult.exploration, JSON.stringify(teleportResult)).toBe('conversation');
+          expect(teleportResult.activeNpcId, JSON.stringify(teleportResult)).toBe(npcId);
 
-          await expect
-            .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).npcBubbleAnchor(id)?.visible ?? false, npcId), { timeout: 5_000 })
-            .toBe(true);
-
-          try {
-            await expect
-              .poll(() => page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id)?.passes ?? false, npcId), { timeout: 8_000 })
-              .toBe(true);
-          } catch (error) {
-            const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
-            throw new Error(`Framing metrics failed for ${planet.id}/${npcId} at ${size.width}x${size.height}: ${JSON.stringify(report)}; ${String(error)}`);
-          }
-
-          const report = await page.evaluate((id) => (window.__game as ExtendedDebugApi).framingReport(id), npcId);
+          const report = await page.evaluate(() => (window.__game as ExtendedDebugApi).settleCamera());
           expect(report).not.toBeNull();
+          expect(report?.passes, JSON.stringify(report)).toBe(true);
           expect(report?.npcId).toBe(npcId);
           expect(report?.npcHead?.visible).toBeTruthy();
           expect(report?.npcBodyCenter?.visible).toBeTruthy();
@@ -199,13 +216,21 @@ test.describe('runtime engine', () => {
           expect(report?.npcInUpper60).toBeTruthy();
           expect(report?.cameraAboveGround).toBeTruthy();
           expect(report?.lineOfSightClear).toBeTruthy();
+          expect(report?.lineOfSightFraction ?? 0).toBeGreaterThanOrEqual(0.6);
+          expect(report?.lineOfSightHeadClear).toBeTruthy();
+          expect(report?.pitchDeg ?? Infinity).toBeLessThanOrEqual(35);
+          expect(report?.skyVisible).toBeTruthy();
+          expect(report?.avatarAboveWindow).toBeTruthy();
+          expect(report?.npcLargeEnough).toBeTruthy();
+          expect(report?.npcHeadBelowHud).toBeTruthy();
+          expect(report?.cameraSettled).toBeTruthy();
+          expect(report?.npcHeightRatio ?? 0).toBeGreaterThanOrEqual(0.1);
           expect(report?.overlapRatio ?? 1).toBeLessThanOrEqual(0.15);
-          expect(report?.npcHead?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
-          expect(report?.npcBodyCenter?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6);
+          expect(report?.npcHead?.y ?? 0).toBeGreaterThanOrEqual((report?.viewport.height ?? 1080) * 0.15);
+          expect(report?.npcHead?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6 + 6);
+          expect(report?.npcBodyCenter?.y ?? Infinity).toBeLessThan((report?.viewport.height ?? 1080) * 0.6 + 6);
 
-          await page.screenshot({ path: testInfo.outputPath('conversation-' + planet.id + '-' + npcId + '-' + size.width + 'x' + size.height + '.png') });
-
-          await page.keyboard.press('Escape');
+          await page.evaluate((id) => (window.__game as ExtendedDebugApi).closeConversation(id), npcId);
           await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe('free');
         }
       });

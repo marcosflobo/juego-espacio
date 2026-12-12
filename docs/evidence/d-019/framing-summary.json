@@ -1,0 +1,89 @@
+{
+  "captureMode": "live-camera-after-settle",
+  "cameraSettledCriteria": {
+    "positionErrorMax": 0.1,
+    "orientationErrorDegMax": 2.5
+  },
+  "rangesByPlanet": {
+    "earth": {
+      "npcHeightRatio": {
+        "min": 0.3072350019668592,
+        "max": 0.32941170645878765
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "jupiter": {
+      "npcHeightRatio": {
+        "min": 0.21636950875740757,
+        "max": 0.3369666773412214
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "mars": {
+      "npcHeightRatio": {
+        "min": 0.31802073525925323,
+        "max": 0.34582763193540567
+      },
+      "lineOfSightFraction": {
+        "min": 0.8333333333333334,
+        "max": 1
+      }
+    },
+    "mercury": {
+      "npcHeightRatio": {
+        "min": 0.30881649510269327,
+        "max": 0.3421721832068541
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "neptune": {
+      "npcHeightRatio": {
+        "min": 0.22075085807086287,
+        "max": 0.33006490244631337
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "saturn": {
+      "npcHeightRatio": {
+        "min": 0.21806603623477083,
+        "max": 0.3337480657111922
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "uranus": {
+      "npcHeightRatio": {
+        "min": 0.21960254944999685,
+        "max": 0.3335772687885984
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "venus": {
+      "npcHeightRatio": {
+        "min": 0.30473881821915816,
+        "max": 0.3355589362493874
+      },
+      "lineOfSightFraction": {
+        "min": 1,
+        "max": 1
+      }
+    }
+  }
+}
