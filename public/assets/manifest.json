@@ -55,7 +55,7 @@
   "robotVariants": [
     {
       "id": "robot-red",
-      "base": "assets/test/robot-base.glb",
+      "base": "assets/characters/robots/robot-red.glb",
       "palette": {
         "primary": "#c8553d",
         "secondary": "#7a8288",
@@ -65,7 +65,7 @@
     },
     {
       "id": "robot-ochre",
-      "base": "assets/test/robot-base.glb",
+      "base": "assets/characters/robots/robot-ochre.glb",
       "palette": {
         "primary": "#d9a441",
         "secondary": "#6b5b4b",
@@ -75,7 +75,7 @@
     },
     {
       "id": "robot-white",
-      "base": "assets/test/robot-base.glb",
+      "base": "assets/characters/robots/robot-white.glb",
       "palette": {
         "primary": "#eceff1",
         "secondary": "#8d99ae",
@@ -85,7 +85,7 @@
     },
     {
       "id": "robot-teal",
-      "base": "assets/test/robot-base.glb",
+      "base": "assets/characters/robots/robot-teal.glb",
       "palette": {
         "primary": "#2a9d8f",
         "secondary": "#264653",
@@ -95,7 +95,7 @@
     },
     {
       "id": "robot-blue",
-      "base": "assets/test/robot-base.glb",
+      "base": "assets/characters/robots/robot-blue.glb",
       "palette": {
         "primary": "#3a86ff",
         "secondary": "#5c677d",

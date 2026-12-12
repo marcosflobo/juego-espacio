@@ -87,7 +87,7 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | ID | Tarea | Responsable | Depende de |
 |---|---|---|---|
 | F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — HECHA (6 pieles, 6 trajes; ≤554 tris; en el manifiesto) | character-artist | PIPELINE |
-| F4-02 | Diseño final del robot y 5+ variantes (GLB completos, ADR-010) — EN CURSO en `wt/f4-02` | character-artist | F1-04a |
+| F4-02 | Diseño final del robot y 5 variantes (GLB completos, ADR-010) — HECHA (merge; 242–296 tris, ≤34 KiB, deterministas; manifiesto actualizado; `docs/evidence/f4-02/`) | character-artist | F1-04a |
 | F5-01 | Plataforma atmosférica común para gigantes — HECHA; Júpiter, Saturno, Urano y Neptuno registrados (framing 5/5 cada uno) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra — HECHA (registrados; framing 5/5 cada uno) | environment-artist ×3 | F3-02 |
 | F6-01 | Contenido de los 7 planetas restantes + revisión — HECHA: 8/8 planetas, 40 NPC, 40 preguntas aprobadas por revisión independiente | science-author ×N → science-reviewer | esquema |
@@ -102,3 +102,4 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | D-021 | Medio | Encuadre en Venus `venus-npc-04` a 1920×1080 (Chromium): `lineOfSightClear:false`, solape 0,24 en 2 de 3 ejecuciones. Reproducido en `main` `22cf83a` también en Firefox 1366×768 (solape 0,24) | game-engineer | EN CURSO (con D-019, rama `wt/d019`) |
 | D-022 | Bajo | `tests/unit/scenes/mercury-scene.test.ts`: la primera carga tarda ~5 s y agota el tiempo bajo carga | qa-engineer | Abierto |
 | D-023 | Bajo | `_giant-platform`: desactivar `raycast` de los decorativos en la propia fábrica, exportar `bowlMaterial`, parámetros `moons`, `storm.height` y vetas blancas (sustituye a D-020) | environment-artist | Abierto |
+| D-024 | Bajo | El clip `turn` del robot nunca se reproduce en juego: `NpcActor.update` solo pone `turning` dentro de `if (talking)` y `AnimatedRobot.update` prioriza `talk` sobre `turn` (hallado en F4-02) | game-engineer | Abierto |
