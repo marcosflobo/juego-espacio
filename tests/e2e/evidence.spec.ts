@@ -1,3 +1,4 @@
+// Refresh the committed captures explicitly with: CAPTURE_EVIDENCE=1 E2E_PORT=4197 npx playwright test --project=chromium tests/e2e/evidence.spec.ts
 import { mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from './fixtures.ts';
@@ -16,6 +17,7 @@ const text = (key: string): string => UI[key]!.es;
 
 for (const viewport of [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }]) {
   test(`capture map, rocky and giant conversations, results at ${viewport.width}x${viewport.height}`, async ({ page, browserName }) => {
+    test.skip(process.env.CAPTURE_EVIDENCE !== '1', 'Set CAPTURE_EVIDENCE=1 to intentionally refresh committed screenshot evidence.');
     test.skip(browserName !== 'chromium', 'Evidence captures are taken once in Chromium.');
     test.setTimeout(90_000);
     mkdirSync(EVIDENCE_DIR, { recursive: true });
