@@ -56,6 +56,12 @@ const TELEPORT_NAV_EXTRA_MARGIN = 6;
 const TELEPORT_NAV_MAX_CELLS = 400_000;
 const TELEPORT_SEGMENT_SAMPLE_STEP = 0.25;
 const TELEPORT_EPS = 1e-4;
+const FRAMING_SEGMENT_SAMPLE_COUNT = 4;
+const FRAMING_NAV_PENALTY_OUTSIDE_WALKABLE = 8_000;
+const FRAMING_NAV_PENALTY_UNREACHABLE = 6_000;
+const FRAMING_NAV_PENALTY_LEVEL_BIAS = 3_600;
+const FRAMING_NAV_PENALTY_SEGMENT_NPC = 5_200;
+const FRAMING_NAV_PENALTY_SEGMENT_AVATAR = 3_200;
 
 interface FramingSearchProfile {
   backOffsets: readonly number[];
@@ -1041,6 +1047,70 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     return score;
   };
 
+  const segmentCrossesSolidAtFeet = (
+    fromX: number,
+    fromZ: number,
+    fromGround: number,
+    toX: number,
+    toZ: number,
+    toGround: number,
+    radius: number,
+  ): boolean => {
+    if (!activeScene) return true;
+    const collision = activeScene.instance.collision;
+    const sampleCount = FRAMING_SEGMENT_SAMPLE_COUNT;
+    for (let step = 1; step < sampleCount; step += 1) {
+      const t = step / sampleCount;
+      const sampleX = fromX + (toX - fromX) * t;
+      const sampleZ = fromZ + (toZ - fromZ) * t;
+      const sampleGround = collision.groundHeight(sampleX, sampleZ);
+      if (sampleGround == null) return true;
+      const maxGround = Math.max(fromGround, toGround, sampleGround);
+      if (collision.isBlocked(sampleX, sampleZ, radius, maxGround + 0.02)) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const conversationPlacementPenalty = (npc: NpcActor, pose: CameraPose): number => {
+    if (!player || !activeScene) return FRAMING_NAV_PENALTY_OUTSIDE_WALKABLE;
+
+    const grid = teleportReachabilityGridForScene(activeScene, player.tuning.radius);
+    if (!grid) return FRAMING_NAV_PENALTY_OUTSIDE_WALKABLE;
+
+    const collision = activeScene.instance.collision;
+    const cameraGround = collision.groundHeight(pose.camera.x, pose.camera.z);
+    const npcGround = collision.groundHeight(npc.object.position.x, npc.object.position.z);
+    const avatarGround = collision.groundHeight(player.x, player.z);
+    if (cameraGround == null || npcGround == null || avatarGround == null) {
+      return FRAMING_NAV_PENALTY_OUTSIDE_WALKABLE;
+    }
+
+    let penalty = 0;
+    const cameraCell = findNearbyTeleportCell(grid, pose.camera.x, pose.camera.z, (index) => grid.walkableByCell[index] === 1);
+    if (cameraCell == null) {
+      penalty += FRAMING_NAV_PENALTY_OUTSIDE_WALKABLE;
+    } else {
+      if (grid.reachableByCell[cameraCell] !== 1) penalty += FRAMING_NAV_PENALTY_UNREACHABLE;
+      const cameraCellGround = grid.groundByCell[cameraCell] ?? cameraGround;
+      const levelDelta = Math.abs(cameraCellGround - npcGround);
+      const sameLevelBiasStart = collision.maxStepHeight * 0.55;
+      if (levelDelta > sameLevelBiasStart) {
+        penalty += FRAMING_NAV_PENALTY_LEVEL_BIAS + (levelDelta - sameLevelBiasStart) * 2_400;
+      }
+    }
+
+    if (segmentCrossesSolidAtFeet(pose.camera.x, pose.camera.z, cameraGround, npc.object.position.x, npc.object.position.z, npcGround, 0.06)) {
+      penalty += FRAMING_NAV_PENALTY_SEGMENT_NPC;
+    }
+    if (segmentCrossesSolidAtFeet(pose.camera.x, pose.camera.z, cameraGround, player.x, player.z, avatarGround, 0.06)) {
+      penalty += FRAMING_NAV_PENALTY_SEGMENT_AVATAR;
+    }
+
+    return penalty;
+  };
+
   const buildQuickCandidateCache = (
     npc: NpcActor,
     cachedQuickBoundsOptions: FramingEvaluationOptions,
@@ -1083,7 +1153,8 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
                   const quickReport = evaluateConversationPose(pose, npc.npcId, cachedQuickBoundsOptions);
                   if (!quickReport) continue;
                   const quickScore =
-                    scoreConversationReportQuick(quickReport) -
+                    scoreConversationReportQuick(quickReport) +
+                    conversationPlacementPenalty(npc, pose) -
                     side * 700 -
                     back * 400 -
                     Math.max(0, lift - 2.2) * 120;
