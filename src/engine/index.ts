@@ -51,6 +51,11 @@ const FRAME_PROFILE_LIMIT = 240;
 const POSE_TIMING_LIMIT = 80;
 const FRAMING_RETRY_MOVEMENT_THRESHOLD = 0.2;
 const FRAMING_RETRY_COOLDOWN_SECONDS = 1.5;
+const TELEPORT_NAV_CELL_SIZE = 0.5;
+const TELEPORT_NAV_EXTRA_MARGIN = 6;
+const TELEPORT_NAV_MAX_CELLS = 400_000;
+const TELEPORT_SEGMENT_SAMPLE_STEP = 0.25;
+const TELEPORT_EPS = 1e-4;
 
 interface FramingSearchProfile {
   backOffsets: readonly number[];
@@ -76,6 +81,19 @@ interface ActiveScene {
   readonly instance: PlanetSceneInstance;
   readonly npcActors: Map<string, NpcActor>;
   readonly occluders: Object3D[];
+  teleportReachability: TeleportReachabilityGrid | null;
+  teleportReachabilityBuilt: boolean;
+}
+
+interface TeleportReachabilityGrid {
+  readonly cellSize: number;
+  readonly minX: number;
+  readonly minZ: number;
+  readonly width: number;
+  readonly height: number;
+  readonly groundByCell: Float32Array;
+  readonly walkableByCell: Uint8Array;
+  readonly reachableByCell: Uint8Array;
 }
 
 interface ScreenProjection {
@@ -274,6 +292,54 @@ function groundAt(collision: CollisionProvider, x: number, z: number, fallback: 
   return sampled == null ? fallback : sampled;
 }
 
+function teleportGridCellPosition(grid: TeleportReachabilityGrid, index: number): { x: number; z: number } {
+  const i = index % grid.width;
+  const j = Math.floor(index / grid.width);
+  return {
+    x: grid.minX + i * grid.cellSize,
+    z: grid.minZ + j * grid.cellSize,
+  };
+}
+
+function findNearbyTeleportCell(
+  grid: TeleportReachabilityGrid,
+  x: number,
+  z: number,
+  predicate: (index: number) => boolean,
+): number | null {
+  const centerI = Math.round((x - grid.minX) / grid.cellSize);
+  const centerJ = Math.round((z - grid.minZ) / grid.cellSize);
+  if (centerI < 0 || centerJ < 0 || centerI >= grid.width || centerJ >= grid.height) return null;
+
+  const maxRadius = 2;
+  let bestIndex = -1;
+  let bestDist2 = Number.POSITIVE_INFINITY;
+  for (let radius = 0; radius <= maxRadius; radius += 1) {
+    const minI = Math.max(0, centerI - radius);
+    const maxI = Math.min(grid.width - 1, centerI + radius);
+    const minJ = Math.max(0, centerJ - radius);
+    const maxJ = Math.min(grid.height - 1, centerJ + radius);
+    for (let j = minJ; j <= maxJ; j += 1) {
+      for (let i = minI; i <= maxI; i += 1) {
+        if (radius > 0 && i > minI && i < maxI && j > minJ && j < maxJ) continue;
+        const index = j * grid.width + i;
+        if (!predicate(index)) continue;
+        const nodeX = grid.minX + i * grid.cellSize;
+        const nodeZ = grid.minZ + j * grid.cellSize;
+        const dx = nodeX - x;
+        const dz = nodeZ - z;
+        const dist2 = dx * dx + dz * dz;
+        if (dist2 < bestDist2 || (dist2 === bestDist2 && (bestIndex < 0 || index < bestIndex))) {
+          bestDist2 = dist2;
+          bestIndex = index;
+        }
+      }
+    }
+    if (bestIndex >= 0) return bestIndex;
+  }
+  return null;
+}
+
 function overlapArea(a: ScreenRect | null, b: ScreenRect | null): number {
   if (!a || !b) return 0;
   const left = Math.max(a.left, b.left);
@@ -449,7 +515,14 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       return;
     }
 
-    activeScene = { planetId, instance, npcActors, occluders: collectOccluders(instance.root) };
+    activeScene = {
+      planetId,
+      instance,
+      npcActors,
+      occluders: collectOccluders(instance.root),
+      teleportReachability: null,
+      teleportReachabilityBuilt: false,
+    };
     sceneElapsed = 0;
     conversationFraming = null;
     proximity.reset();
@@ -1288,6 +1361,195 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     },
   };
 
+  const buildTeleportReachabilityGrid = (scene: ActiveScene, radius: number): TeleportReachabilityGrid | null => {
+    const spawn = scene.instance.playerSpawn.position;
+    let minX = spawn.x;
+    let maxX = spawn.x;
+    let minZ = spawn.z;
+    let maxZ = spawn.z;
+    for (const actor of scene.npcActors.values()) {
+      minX = Math.min(minX, actor.object.position.x);
+      maxX = Math.max(maxX, actor.object.position.x);
+      minZ = Math.min(minZ, actor.object.position.z);
+      maxZ = Math.max(maxZ, actor.object.position.z);
+    }
+
+    const cellSize = TELEPORT_NAV_CELL_SIZE;
+    const minGridX = Math.floor((minX - TELEPORT_NAV_EXTRA_MARGIN) / cellSize) * cellSize;
+    const maxGridX = Math.ceil((maxX + TELEPORT_NAV_EXTRA_MARGIN) / cellSize) * cellSize;
+    const minGridZ = Math.floor((minZ - TELEPORT_NAV_EXTRA_MARGIN) / cellSize) * cellSize;
+    const maxGridZ = Math.ceil((maxZ + TELEPORT_NAV_EXTRA_MARGIN) / cellSize) * cellSize;
+
+    const width = Math.max(1, Math.round((maxGridX - minGridX) / cellSize) + 1);
+    const height = Math.max(1, Math.round((maxGridZ - minGridZ) / cellSize) + 1);
+    const cellCount = width * height;
+    if (cellCount > TELEPORT_NAV_MAX_CELLS) return null;
+
+    const collision = scene.instance.collision;
+    const groundByCell = new Float32Array(cellCount);
+    const walkableByCell = new Uint8Array(cellCount);
+    const reachableByCell = new Uint8Array(cellCount);
+    for (let j = 0; j < height; j += 1) {
+      const z = minGridZ + j * cellSize;
+      for (let i = 0; i < width; i += 1) {
+        const index = j * width + i;
+        const x = minGridX + i * cellSize;
+        const ground = collision.groundHeight(x, z);
+        if (ground == null) continue;
+        groundByCell[index] = ground;
+        if (!collision.isBlocked(x, z, radius, ground)) {
+          walkableByCell[index] = 1;
+        }
+      }
+    }
+
+    const grid: TeleportReachabilityGrid = {
+      cellSize,
+      minX: minGridX,
+      minZ: minGridZ,
+      width,
+      height,
+      groundByCell,
+      walkableByCell,
+      reachableByCell,
+    };
+
+    const startIndex = findNearbyTeleportCell(grid, spawn.x, spawn.z, (index) => walkableByCell[index] === 1);
+    if (startIndex == null) return null;
+
+    const queue = new Int32Array(cellCount);
+    const neighborOffsets: readonly [number, number][] = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ];
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = startIndex;
+    reachableByCell[startIndex] = 1;
+
+    while (head < tail) {
+      const current = queue[head++]!;
+      const currentI = current % width;
+      const currentJ = Math.floor(current / width);
+      const currentGround = groundByCell[current]!;
+
+      for (const [di, dj] of neighborOffsets) {
+        const nextI = currentI + di;
+        const nextJ = currentJ + dj;
+        if (nextI < 0 || nextJ < 0 || nextI >= width || nextJ >= height) continue;
+        const nextIndex = nextJ * width + nextI;
+        if (reachableByCell[nextIndex] === 1 || walkableByCell[nextIndex] !== 1) continue;
+
+        const nextGround = groundByCell[nextIndex]!;
+        if (nextGround - currentGround > collision.maxStepHeight + TELEPORT_EPS) continue;
+
+        const nextX = minGridX + nextI * cellSize;
+        const nextZ = minGridZ + nextJ * cellSize;
+        const standY = Math.max(currentGround, nextGround);
+        let blocked = collision.isBlocked(nextX, nextZ, radius, standY);
+        if (blocked && nextGround > currentGround && nextGround - currentGround <= collision.maxStepHeight + TELEPORT_EPS) {
+          blocked = collision.isBlocked(nextX, nextZ, radius, nextGround + 0.02);
+        }
+        if (blocked) continue;
+
+        reachableByCell[nextIndex] = 1;
+        queue[tail++] = nextIndex;
+      }
+    }
+
+    return grid;
+  };
+
+  const teleportReachabilityGridForScene = (scene: ActiveScene, radius: number): TeleportReachabilityGrid | null => {
+    if (scene.teleportReachabilityBuilt) return scene.teleportReachability;
+    scene.teleportReachability = buildTeleportReachabilityGrid(scene, radius);
+    scene.teleportReachabilityBuilt = true;
+    return scene.teleportReachability;
+  };
+
+  const canWalkToTeleportCandidate = (
+    scene: ActiveScene,
+    grid: TeleportReachabilityGrid,
+    x: number,
+    z: number,
+    radius: number,
+  ): boolean => {
+    const targetCell = findNearbyTeleportCell(grid, x, z, (index) => grid.walkableByCell[index] === 1);
+    if (targetCell == null || grid.reachableByCell[targetCell] !== 1) return false;
+
+    const collision = scene.instance.collision;
+    const targetGround = collision.groundHeight(x, z);
+    if (targetGround == null) return false;
+    if (collision.isBlocked(x, z, radius, targetGround)) return false;
+
+    const anchor = teleportGridCellPosition(grid, targetCell);
+    const anchorGround = collision.groundHeight(anchor.x, anchor.z);
+    if (anchorGround == null) return false;
+
+    const dx = x - anchor.x;
+    const dz = z - anchor.z;
+    const distance = Math.hypot(dx, dz);
+    const steps = Math.max(1, Math.ceil(distance / TELEPORT_SEGMENT_SAMPLE_STEP));
+    let previousGround = anchorGround;
+    for (let step = 1; step <= steps; step += 1) {
+      const t = step / steps;
+      const sampleX = anchor.x + dx * t;
+      const sampleZ = anchor.z + dz * t;
+      const sampleGround = collision.groundHeight(sampleX, sampleZ);
+      if (sampleGround == null) return false;
+      if (sampleGround - previousGround > collision.maxStepHeight + TELEPORT_EPS) return false;
+      const standY = Math.max(previousGround, sampleGround);
+      let blocked = collision.isBlocked(sampleX, sampleZ, radius, standY);
+      if (blocked && sampleGround > previousGround && sampleGround - previousGround <= collision.maxStepHeight + TELEPORT_EPS) {
+        blocked = collision.isBlocked(sampleX, sampleZ, radius, sampleGround + 0.02);
+      }
+      if (blocked) return false;
+      previousGround = sampleGround;
+    }
+
+    return true;
+  };
+
+  const hasClearSegmentToNpc = (
+    scene: ActiveScene,
+    fromX: number,
+    fromZ: number,
+    npcX: number,
+    npcZ: number,
+    radius: number,
+  ): boolean => {
+    const collision = scene.instance.collision;
+    const fromGround = collision.groundHeight(fromX, fromZ);
+    if (fromGround == null) return false;
+    const toGround = collision.groundHeight(npcX, npcZ);
+    if (toGround == null) return false;
+
+    const dx = npcX - fromX;
+    const dz = npcZ - fromZ;
+    const distance = Math.hypot(dx, dz);
+    const steps = Math.max(1, Math.ceil(distance / TELEPORT_SEGMENT_SAMPLE_STEP));
+    let previousGround = fromGround;
+    for (let step = 1; step < steps; step += 1) {
+      const t = step / steps;
+      const sampleX = fromX + dx * t;
+      const sampleZ = fromZ + dz * t;
+      const sampleGround = collision.groundHeight(sampleX, sampleZ);
+      if (sampleGround == null) return false;
+      if (sampleGround - previousGround > collision.maxStepHeight + TELEPORT_EPS) return false;
+      const standY = Math.max(previousGround, sampleGround, toGround);
+      let blocked = collision.isBlocked(sampleX, sampleZ, radius, standY);
+      if (blocked && sampleGround > previousGround && sampleGround - previousGround <= collision.maxStepHeight + TELEPORT_EPS) {
+        blocked = collision.isBlocked(sampleX, sampleZ, radius, sampleGround + 0.02);
+      }
+      if (blocked) return false;
+      previousGround = sampleGround;
+    }
+
+    return true;
+  };
+
   let lastTime: number | null = null;
   const executeDebugTeleportToNpc = (npcId: string): DebugTeleportResult => {
     const snapshot = options.getSnapshot();
@@ -1345,6 +1607,18 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     ];
     const angleSteps = 96;
     const otherNpcs = [...activeScene.npcActors.values()].filter((actor) => actor.npcId !== npcId);
+    const teleportGrid = teleportReachabilityGridForScene(activeScene, player.tuning.radius);
+    if (!teleportGrid) {
+      return {
+        ok: false,
+        reason: 'no-valid-placement',
+        npcId,
+        exploration: snapshot.exploration,
+        activeNpcId: snapshot.activeNpcId,
+        targetDistance: null,
+        nearestOtherDistance: null,
+      };
+    }
 
     const candidates: Candidate[] = [];
     for (const distance of distances) {
@@ -1355,6 +1629,8 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         const ground = activeScene.instance.collision.groundHeight(x, z);
         if (ground == null) continue;
         if (activeScene.instance.collision.isBlocked(x, z, player.tuning.radius, ground)) continue;
+        if (!canWalkToTeleportCandidate(activeScene, teleportGrid, x, z, player.tuning.radius)) continue;
+        if (!hasClearSegmentToNpc(activeScene, x, z, npc.object.position.x, npc.object.position.z, player.tuning.radius)) continue;
 
         const targetDistance = Math.hypot(x - npc.object.position.x, z - npc.object.position.z);
         if (targetDistance < minAcceptedRadius || targetDistance > maxAcceptedRadius) continue;

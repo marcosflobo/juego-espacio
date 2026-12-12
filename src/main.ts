@@ -2,6 +2,7 @@ import type { AssetManifest } from './contracts/assets.ts';
 import type { AnswerId, DialogueFile, PlanetContentFile, PlanetId } from './contracts/content.ts';
 import type { FrameStats, GameDebugApi } from './contracts/debug.ts';
 import type { GameSessionSnapshot } from './contracts/session.ts';
+import type { EventBus } from './contracts/events.ts';
 import type { ScreenPoint, UiStrings } from './contracts/ui-bridge.ts';
 import { mountUi } from './ui/index.ts';
 import uiStrings from '../data/common/ui.json';
@@ -144,7 +145,7 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
     };
 
     window.__game = debugApi;
-    mountDevOverlay(uiRoot, () => core.snapshot(), () => engine.frameStats());
+    mountDevOverlay(uiRoot, core.bus, () => core.snapshot(), () => engine.frameStats());
   }
 
   window.addEventListener('beforeunload', () => {
@@ -178,6 +179,7 @@ async function fetchJson<T>(path: string): Promise<T> {
 
 function mountDevOverlay(
   container: HTMLElement,
+  bus: EventBus,
   snapshot: () => GameSessionSnapshot,
   stats: () => FrameStats,
 ): void {
@@ -201,6 +203,7 @@ function mountDevOverlay(
   const refresh = (): void => {
     const s = snapshot();
     const f = stats();
+    overlay.style.display = s.screen === 'exploring' ? 'block' : 'none';
     overlay.textContent =
       'screen ' +
       s.screen +
@@ -229,12 +232,16 @@ function mountDevOverlay(
   };
 
   const timer = window.setInterval(refresh, 200);
+  const offScreenChanged = bus.on('screen/changed', refresh);
+  const offSessionChanged = bus.on('session/changed', refresh);
   refresh();
 
   window.addEventListener(
     'beforeunload',
     () => {
       window.clearInterval(timer);
+      offScreenChanged();
+      offSessionChanged();
       overlay.remove();
     },
     { once: true },
