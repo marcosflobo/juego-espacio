@@ -6,6 +6,9 @@ export default defineConfig({
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
+    // The isolated Three.js chunk is ~646 kB minified (~165 kB gzip) and is needed at startup;
+    // the real budget is ≤ 1 MB gzip for all app JS (docs/PERFORMANCE_BUDGET.md, D-005).
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         manualChunks(id) {

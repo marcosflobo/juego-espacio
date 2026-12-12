@@ -41,7 +41,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-002 | Bajo | Retroceder reproduce `walk` hacia delante | game-engineer | Cerrado (F1-01b, `timeScale` −1) |
 | D-003 | Bajo | En esquinas con dos escalones de 0,5 m el avatar puede subir antes de tiempo | game-engineer | Cerrado (F1-01b), pendiente de verificación de QA |
 | D-004 | Bajo | La cámara sube, pero no se acerca, cuando el terreno tapa al avatar | game-engineer | Mitigado (la cámara se eleva); revisar en pruebas de juego F2 |
-| D-005 | Info | Vite avisa de un chunk > 500 kB (Three.js); valorar code-splitting o ajustar el límite | orchestrator | Abierto |
+| D-005 | Info | Vite avisa de un chunk > 500 kB (Three.js); valorar code-splitting o ajustar el límite | orchestrator | Cerrado (POLISH-01: chunk `three` aparte, 646 kB / 161 kB gzip; `chunkSizeWarningLimit: 700` justificado: JS total ≈ 240 kB gzip frente a 1 MB de presupuesto) |
 | D-006 | Medio | Durante una conversación, el NPC puede quedar entre la cámara y el avatar y taparlo; falta un encuadre de conversación (avatar y NPC visibles) | game-engineer | Cerrado (F3-03b; `framingReport` verificado en E2E para los 5 NPC) |
 | D-007 | Medio | La build de producción arranca en `landing` sin interfaz: pantalla en negro hasta que exista la UI de portada | ui-engineer | Cerrado (F3-01: portada real) |
 | D-008 | Bajo | `devConversationInput` (1/2/3, ESC) está activo también en producción; debe sustituirse por la ventana de preguntas | ui-engineer / game-engineer | Cerrado (F3-03: solo con build de depuración y `?devinput`) |
@@ -51,7 +51,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | D-012 | Bajo | Portada y miniaturas de avatar provisionales (formas planas); falta estética voxel | ui-engineer | Cerrado con F7-01 (portada y mapa voxel; miniaturas definitivas de F4-01) |
 | D-013 | Info | `ui-flow.spec.ts` depende de un servidor de desarrollo aparte (solo con `UI_HARNESS=1`); sustituir por el E2E real de F3-06 | qa-engineer | Cerrado (sustituido por `vertical-slice.spec.ts`) |
 | D-014 | Medio | Al reencontrar un NPC resuelto, la UI muestra la pregunta y las respuestas además de «Ya hemos hablado…» (plan §7.3) | ui-engineer | Cerrado (ventana compacta sin pregunta; E2E 26/26) |
-| D-015 | Bajo | El overlay de depuración (solo builds dev/E2E) tapa «Sonido» y «Terminar partida» en la esquina superior derecha; moverlo abajo a la izquierda u ocultarlo tras `?debug` | game-engineer | Abierto |
+| D-015 | Bajo | El overlay de depuración (solo builds dev/E2E) tapa «Sonido» y «Terminar partida» en la esquina superior derecha; moverlo abajo a la izquierda u ocultarlo tras `?debug` | game-engineer | Cerrado (POLISH-01: abajo a la izquierda; `docs/evidence/polish/`) |
 
 ## Fase 2–3 — Vertical slice de Marte — CERRADA 2026-12-10
 
@@ -79,9 +79,9 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 
 | ID | Tarea | Responsable | Estado |
 |---|---|---|---|
-| POLISH-01 | D-015 (overlay de depuración), D-024 (clip `turn`), D-005 (chunk de Three.js) y medición del coste de la pose de conversación en Júpiter y Saturno. Worktree `wt/polish`, `E2E_PORT=4195`; autorizado a tocar `vite.config.ts` solo para D-005 | game-engineer | EN CURSO |
+| POLISH-01 | D-015 (overlay de depuración), D-024 (clip `turn`), D-005 (chunk de Three.js) y medición del coste de la pose de conversación en Júpiter y Saturno. Worktree `wt/polish`, `E2E_PORT=4195`; autorizado a tocar `vite.config.ts` solo para D-005 | game-engineer | HECHA (merge `bd72fd4`; autor: Vitest 86/86, E2E 56/56. Pose de conversación con prefiltrado sin rayos y caché de oclusores, criterios intactos: Júpiter y Saturno de 1 424 ms de media y 2 936 ms de pico a 18 ms y 46 ms; Marte de 65 a 14 ms de pico) |
 | F10-01 | Pasada de QA de las Fases 9–10: partida completa en los 8 planetas, teclado, sin conexión, consola y `frameStats`. Worktree `wt/qa-final`, `E2E_PORT=4197`, después de integrar POLISH-01 | qa-engineer | PENDIENTE |
-| F11-01 | README de ejecución local y revisión de `ASSET_LICENSES.md` (texturas de test distribuidas, favicon, recursos procedurales y tipografía) | orchestrator | HECHA |
+| F11-01 | README de ejecución local y revisión de `ASSET_LICENSES.md` (animaciones de `test/` que sí se distribuyen, favicon, recursos procedurales y tipografía) | orchestrator | HECHA |
 | F11-02 | Build final (`build` + `preview`) y verificación final de `main` en `verify` (`E2E_PORT=4196`) | orchestrator | PENDIENTE |
 
 ## Fases 4–8 — Producción paralela (CERRADAS)
@@ -105,5 +105,5 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | D-021 | Medio | Encuadre en Venus `venus-npc-04` a 1920×1080 (Chromium): `lineOfSightClear:false`, solape 0,24 en 2 de 3 ejecuciones. Reproducido en `main` `22cf83a` también en Firefox 1366×768 (solape 0,24) | game-engineer | Cerrado con D-019 (`lineOfSightFraction` = 1 en Venus) |
 | D-022 | Bajo | `tests/unit/scenes/mercury-scene.test.ts`: la primera carga tarda ~5 s y agota el tiempo bajo carga | qa-engineer | Cerrado (escena compartida por archivo en los tests de escenas: Mercurio 2,16 s → 0,63 s; Vitest 83/83 ×5 y ×2 bajo carga; + contrato de variantes de robot, verificación independiente de F4-02) |
 | D-023 | Bajo | `_giant-platform`: desactivar `raycast` de los decorativos en la propia fábrica, exportar `bowlMaterial`, parámetros `moons`, `storm.height` y vetas blancas (sustituye a D-020) | environment-artist | Cerrado (merge `4bc2e6f`: decorados `nonOccluding`, `bowlMaterial` exportado, `moons`, `storm.height`, `bands[].streaks`; rendimiento sin cambios; framing de gigantes sin cambios) |
-| D-024 | Bajo | El clip `turn` del robot nunca se reproduce en juego: `NpcActor.update` solo pone `turning` dentro de `if (talking)` y `AnimatedRobot.update` prioriza `talk` sobre `turn` (hallado en F4-02) | game-engineer | Abierto |
+| D-024 | Bajo | El clip `turn` del robot nunca se reproduce en juego: `NpcActor.update` solo pone `turning` dentro de `if (talking)` y `AnimatedRobot.update` prioriza `talk` sobre `turn` (hallado en F4-02) | game-engineer | Cerrado (POLISH-01: prioridad `turn` > `talk` > `idle`, `resolveRobotClip` con test) |
 | D-025 | Info | Bajo carga fuerte (3 suites E2E simultáneas) fallaron encuadres de Júpiter (Firefox), Saturno y Neptuno (Chromium) en una ejecución parcial de QA, sin diagnóstico. Revisar al integrar D-019 (posible sensibilidad del encuadre al tiempo de asentamiento) | game-engineer / qa-engineer | Cerrado con D-019 (settle y teletransporte síncronos; 3/3 bajo carga) |
