@@ -49,6 +49,8 @@ const MAX_FALLBACK_FULL_EVALUATIONS = 2;
 const MAX_PASSING_FULL_EVALUATIONS = 2;
 const FRAME_PROFILE_LIMIT = 240;
 const POSE_TIMING_LIMIT = 80;
+const FRAMING_RETRY_MOVEMENT_THRESHOLD = 0.2;
+const FRAMING_RETRY_COOLDOWN_SECONDS = 1.5;
 
 interface FramingSearchProfile {
   backOffsets: readonly number[];
@@ -124,11 +126,19 @@ interface FramingEvaluationOptions {
   cachedAvatarBounds?: Box3;
 }
 
+interface QuickCandidateCache {
+  passing: QuickPoseCandidate[];
+  fallback: QuickPoseCandidate[];
+}
+
 interface ConversationPoseSelection {
   pose: CameraPose | null;
   report: FramingReport | null;
   passed: boolean;
+  nextPhase: 'passing' | 'fallback';
   nextOffset: number;
+  quickCandidates: QuickCandidateCache;
+  bestSoFar: ScoredPoseCandidate | null;
   exhausted: boolean;
 }
 
@@ -155,7 +165,16 @@ interface ConversationFramingState {
   pose: CameraPose | null;
   passed: boolean;
   refreshInFrames: number;
+  searchPhase: 'passing' | 'fallback';
   retryOffset: number;
+  quickCandidates: QuickCandidateCache;
+  bestSoFar: ScoredPoseCandidate | null;
+  exhausted: boolean;
+  searchAnchorPlayerX: number;
+  searchAnchorPlayerZ: number;
+  searchAnchorNpcX: number;
+  searchAnchorNpcZ: number;
+  nextSearchAllowedAt: number;
   repositioned: boolean;
   debugSettled: boolean;
 }
@@ -949,7 +968,75 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     return score;
   };
 
-  const pickConversationPose = (npc: NpcActor, startOffset = 0): ConversationPoseSelection => {
+  const buildQuickCandidateCache = (
+    npc: NpcActor,
+    cachedQuickBoundsOptions: FramingEvaluationOptions,
+    sideX: number,
+    sideZ: number,
+    dirX: number,
+    dirZ: number,
+    sidePreference: number,
+  ): QuickCandidateCache => {
+    const sideSigns: readonly number[] = [sidePreference, -sidePreference];
+    const fallbackQuickCandidates: QuickPoseCandidate[] = [];
+    const passingQuickCandidates: QuickPoseCandidate[] = [];
+    const lookBaseY = npc.object.position.y + 1.1;
+
+    for (const profile of FRAMING_SEARCH_PROFILES) {
+      for (const sideSign of sideSigns) {
+        for (const back of profile.backOffsets) {
+          for (const side of profile.sideOffsets) {
+            for (const lift of profile.heightOffsets) {
+              for (const lookYOffset of profile.lookYOffsets) {
+                for (const lookSideOffset of profile.lookSideOffsets) {
+                  if (!player || !activeScene) continue;
+                  const x = player.x - dirX * back + sideX * sideSign * side;
+                  const z = player.z - dirZ * back + sideZ * sideSign * side;
+                  const ground = activeScene.instance.collision.groundHeight(x, z);
+                  if (ground == null) continue;
+                  const cameraStandY = Math.max(player.y, npc.object.position.y, ground) + 0.7;
+                  if (activeScene.instance.collision.isBlocked(x, z, 0.25, cameraStandY)) continue;
+                  const y = Math.max(player.y, npc.object.position.y, ground) + lift;
+
+                  const pose: CameraPose = {
+                    camera: { x, y, z },
+                    look: {
+                      x: npc.object.position.x + sideX * sideSign * lookSideOffset,
+                      y: lookBaseY + lookYOffset,
+                      z: npc.object.position.z + sideZ * sideSign * lookSideOffset,
+                    },
+                  };
+
+                  const quickReport = evaluateConversationPose(pose, npc.npcId, cachedQuickBoundsOptions);
+                  if (!quickReport) continue;
+                  const quickScore =
+                    scoreConversationReportQuick(quickReport) -
+                    side * 700 -
+                    back * 400 -
+                    Math.max(0, lift - 2.2) * 120;
+                  const quickCandidate = { pose, report: quickReport, score: quickScore };
+                  fallbackQuickCandidates.push(quickCandidate);
+                  if (quickPosePasses(quickReport)) passingQuickCandidates.push(quickCandidate);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    passingQuickCandidates.sort((a, b) => a.score - b.score);
+    fallbackQuickCandidates.sort((a, b) => a.score - b.score);
+    return {
+      passing: passingQuickCandidates,
+      fallback: fallbackQuickCandidates,
+    };
+  };
+
+  const pickConversationPose = (
+    npc: NpcActor,
+    previous: ConversationFramingState | null,
+  ): ConversationPoseSelection => {
     const selectionStart = isDebugTimingEnabled ? performance.now() : 0;
     const finishSelection = (selection: ConversationPoseSelection): ConversationPoseSelection => {
       if (isDebugTimingEnabled) appendPoseTiming(performance.now() - selectionStart);
@@ -957,14 +1044,32 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     };
 
     if (!player || !activeScene || !avatar) {
-      return finishSelection({ pose: null, report: null, passed: false, nextOffset: 0, exhausted: true });
+      return finishSelection({
+        pose: null,
+        report: null,
+        passed: false,
+        nextPhase: 'passing',
+        nextOffset: 0,
+        quickCandidates: previous?.quickCandidates ?? { passing: [], fallback: [] },
+        bestSoFar: previous?.bestSoFar ?? null,
+        exhausted: true,
+      });
     }
 
     const dx = npc.object.position.x - player.x;
     const dz = npc.object.position.z - player.z;
     const dist = Math.hypot(dx, dz);
     if (dist < 1e-4) {
-      return finishSelection({ pose: null, report: null, passed: false, nextOffset: 0, exhausted: true });
+      return finishSelection({
+        pose: null,
+        report: null,
+        passed: false,
+        nextPhase: 'passing',
+        nextOffset: 0,
+        quickCandidates: previous?.quickCandidates ?? { passing: [], fallback: [] },
+        bestSoFar: previous?.bestSoFar ?? null,
+        exhausted: true,
+      });
     }
 
     npc.object.updateWorldMatrix(true, false);
@@ -988,105 +1093,92 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     const sideZ = -dirX;
 
     const sidePreference = Math.sign((player.x - npc.object.position.x) * sideX + (player.z - npc.object.position.z) * sideZ) || 1;
-    const sideSigns: readonly number[] = [sidePreference, -sidePreference];
-
-    let bestAny: ScoredPoseCandidate | null = null;
-    let bestPassing: ScoredPoseCandidate | null = null;
+    let bestAny: ScoredPoseCandidate | null = previous?.bestSoFar ?? null;
     let bestPassingScore = Number.POSITIVE_INFINITY;
-    const fallbackQuickCandidates: QuickPoseCandidate[] = [];
-    const passingQuickCandidates: QuickPoseCandidate[] = [];
+    const quickCandidates =
+      previous?.quickCandidates && (previous.quickCandidates.passing.length > 0 || previous.quickCandidates.fallback.length > 0)
+        ? previous.quickCandidates
+        : buildQuickCandidateCache(npc, cachedQuickBoundsOptions, sideX, sideZ, dirX, dirZ, sidePreference);
 
-    const lookBaseY = npc.object.position.y + 1.1;
+    const searchPhase = previous?.searchPhase ?? 'passing';
+    const searchOffset = previous?.retryOffset ?? 0;
 
-    for (const profile of FRAMING_SEARCH_PROFILES) {
-      for (const sideSign of sideSigns) {
-        for (const back of profile.backOffsets) {
-          for (const side of profile.sideOffsets) {
-            for (const lift of profile.heightOffsets) {
-              for (const lookYOffset of profile.lookYOffsets) {
-                for (const lookSideOffset of profile.lookSideOffsets) {
-                const x = player.x - dirX * back + sideX * sideSign * side;
-                const z = player.z - dirZ * back + sideZ * sideSign * side;
-                const ground = activeScene.instance.collision.groundHeight(x, z);
-                if (ground == null) continue;
-                const cameraStandY = Math.max(player.y, npc.object.position.y, ground) + 0.7;
-                if (activeScene.instance.collision.isBlocked(x, z, 0.25, cameraStandY)) continue;
-                const y = Math.max(player.y, npc.object.position.y, ground) + lift;
-
-                const pose: CameraPose = {
-                  camera: { x, y, z },
-                  look: {
-                    x: npc.object.position.x + sideX * sideSign * lookSideOffset,
-                    y: lookBaseY + lookYOffset,
-                    z: npc.object.position.z + sideZ * sideSign * lookSideOffset,
-                  },
-                };
-
-                const quickReport = evaluateConversationPose(pose, npc.npcId, cachedQuickBoundsOptions);
-                if (!quickReport) continue;
-                const quickScore =
-                  scoreConversationReportQuick(quickReport) -
-                  side * 700 -
-                  back * 400 -
-                  Math.max(0, lift - 2.2) * 120;
-                const quickCandidate = { pose, report: quickReport, score: quickScore };
-                fallbackQuickCandidates.push(quickCandidate);
-                if (quickPosePasses(quickReport)) passingQuickCandidates.push(quickCandidate);
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-
-    if (passingQuickCandidates.length > 0) {
-      passingQuickCandidates.sort((a, b) => a.score - b.score);
-      const boundedStart = Math.max(0, Math.min(startOffset, passingQuickCandidates.length - 1));
-      for (const candidate of passingQuickCandidates.slice(boundedStart, boundedStart + MAX_PASSING_FULL_EVALUATIONS)) {
+    if (searchPhase === 'passing' && quickCandidates.passing.length > 0) {
+      const boundedStart = Math.max(0, Math.min(searchOffset, quickCandidates.passing.length - 1));
+      for (const candidate of quickCandidates.passing.slice(boundedStart, boundedStart + MAX_PASSING_FULL_EVALUATIONS)) {
         const report = evaluateConversationPose(candidate.pose, npc.npcId, cachedBoundsOptions);
         if (!report) continue;
         const score = scoreConversationReport(report);
         const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score };
         if (bestAny == null || score < bestAny.score) bestAny = fullCandidate;
         if (report.passes && score < bestPassingScore) {
-          bestPassing = fullCandidate;
           bestPassingScore = score;
-          return finishSelection({ pose: candidate.pose, report, passed: true, nextOffset: 0, exhausted: false });
+          return finishSelection({
+            pose: candidate.pose,
+            report,
+            passed: true,
+            nextPhase: 'passing',
+            nextOffset: 0,
+            quickCandidates,
+            bestSoFar: fullCandidate,
+            exhausted: false,
+          });
         }
       }
-      if (!bestPassing) {
-        const nextOffset = boundedStart + MAX_PASSING_FULL_EVALUATIONS;
-        const exhausted = nextOffset >= passingQuickCandidates.length;
-        if (bestAny) {
-          return finishSelection({ pose: bestAny.pose, report: bestAny.report, passed: false, nextOffset, exhausted });
-        }
+      const nextOffset = boundedStart + MAX_PASSING_FULL_EVALUATIONS;
+      if (nextOffset < quickCandidates.passing.length) {
+        return finishSelection({
+          pose: bestAny?.pose ?? previous?.pose ?? null,
+          report: bestAny?.report ?? previous?.bestSoFar?.report ?? null,
+          passed: false,
+          nextPhase: 'passing',
+          nextOffset,
+          quickCandidates,
+          bestSoFar: bestAny,
+          exhausted: false,
+        });
       }
     }
 
-    if (bestAny == null && fallbackQuickCandidates.length > 0) {
-      fallbackQuickCandidates.sort((a, b) => a.score - b.score);
-      const boundedStart = Math.max(0, Math.min(startOffset, fallbackQuickCandidates.length - 1));
-      for (const candidate of fallbackQuickCandidates.slice(boundedStart, boundedStart + MAX_FALLBACK_FULL_EVALUATIONS)) {
+    if (quickCandidates.fallback.length > 0) {
+      const fallbackStart = searchPhase === 'fallback' ? searchOffset : 0;
+      const boundedStart = Math.max(0, Math.min(fallbackStart, quickCandidates.fallback.length - 1));
+      for (const candidate of quickCandidates.fallback.slice(boundedStart, boundedStart + MAX_FALLBACK_FULL_EVALUATIONS)) {
         const report = evaluateConversationPose(candidate.pose, npc.npcId, cachedBoundsOptions);
         if (!report) continue;
         const score = scoreConversationReport(report);
         const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score };
         if (bestAny == null || score < bestAny.score) bestAny = fullCandidate;
         if (report.passes && score < bestPassingScore) {
-          bestPassing = fullCandidate;
           bestPassingScore = score;
-          break;
+          return finishSelection({
+            pose: candidate.pose,
+            report,
+            passed: true,
+            nextPhase: 'fallback',
+            nextOffset: 0,
+            quickCandidates,
+            bestSoFar: fullCandidate,
+            exhausted: false,
+          });
         }
       }
-      if (!bestPassing && bestAny) {
-        const nextOffset = boundedStart + MAX_FALLBACK_FULL_EVALUATIONS;
-        const exhausted = nextOffset >= fallbackQuickCandidates.length;
-        return finishSelection({ pose: bestAny.pose, report: bestAny.report, passed: false, nextOffset, exhausted });
+      const nextOffset = boundedStart + MAX_FALLBACK_FULL_EVALUATIONS;
+      if (nextOffset < quickCandidates.fallback.length) {
+        return finishSelection({
+          pose: bestAny?.pose ?? previous?.pose ?? null,
+          report: bestAny?.report ?? previous?.bestSoFar?.report ?? null,
+          passed: false,
+          nextPhase: 'fallback',
+          nextOffset,
+          quickCandidates,
+          bestSoFar: bestAny,
+          exhausted: false,
+        });
       }
     }
 
-    const selected = bestPassing ?? bestAny;
+    const selected = bestAny;
     if (!selected) {
       const fallbackPose: CameraPose = {
         camera: {
@@ -1105,7 +1197,10 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         pose: fallbackPose,
         report: fallbackReport,
         passed: fallbackReport?.passes ?? false,
+        nextPhase: 'fallback',
         nextOffset: 0,
+        quickCandidates,
+        bestSoFar: fallbackReport ? { pose: fallbackPose, report: fallbackReport, score: scoreConversationReport(fallbackReport) } : null,
         exhausted: true,
       });
     }
@@ -1113,8 +1208,11 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     return finishSelection({
       pose: selected.pose,
       report: selected.report,
-      passed: selected.report.passes,
+      passed: false,
+      nextPhase: 'fallback',
       nextOffset: 0,
+      quickCandidates,
+      bestSoFar: selected,
       exhausted: true,
     });
   };
@@ -1128,14 +1226,34 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       return cached.pose;
     }
 
-    const selection = pickConversationPose(npc, cached?.retryOffset ?? 0);
+    const movedSinceSearch =
+      cached &&
+      (Math.hypot(player.x - cached.searchAnchorPlayerX, player.z - cached.searchAnchorPlayerZ) > FRAMING_RETRY_MOVEMENT_THRESHOLD ||
+        Math.hypot(npc.object.position.x - cached.searchAnchorNpcX, npc.object.position.z - cached.searchAnchorNpcZ) > FRAMING_RETRY_MOVEMENT_THRESHOLD);
+    if (cached && cached.exhausted && !cached.passed && !movedSinceSearch && sceneElapsed < cached.nextSearchAllowedAt && cached.pose) {
+      cached.refreshInFrames = Number.MAX_SAFE_INTEGER;
+      return cached.pose;
+    }
+
+    const previous = cached && cached.npcId === npc.npcId ? cached : null;
+    const selection = pickConversationPose(npc, previous);
 
     conversationFraming = {
       npcId: npc.npcId,
       pose: selection.pose,
       passed: selection.passed,
-      refreshInFrames: selection.passed ? Number.MAX_SAFE_INTEGER : FRAMING_REEVALUATE_FRAMES_FAILING,
+      refreshInFrames: selection.passed || selection.exhausted ? Number.MAX_SAFE_INTEGER : FRAMING_REEVALUATE_FRAMES_FAILING,
+      searchPhase: selection.nextPhase,
       retryOffset: selection.passed || selection.exhausted ? 0 : selection.nextOffset,
+      quickCandidates: selection.quickCandidates,
+      bestSoFar: selection.bestSoFar,
+      exhausted: selection.exhausted,
+      searchAnchorPlayerX: player.x,
+      searchAnchorPlayerZ: player.z,
+      searchAnchorNpcX: npc.object.position.x,
+      searchAnchorNpcZ: npc.object.position.z,
+      nextSearchAllowedAt:
+        selection.passed || !selection.exhausted || movedSinceSearch ? sceneElapsed : sceneElapsed + FRAMING_RETRY_COOLDOWN_SECONDS,
       repositioned: false,
       debugSettled: false,
     };
@@ -1348,11 +1466,7 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       if (activeConversationActor && snapshot.exploration === 'conversation') {
         const framingStart = isDebugTimingEnabled ? performance.now() : 0;
         const previousNpcId = conversationFraming?.npcId ?? null;
-        const cachedFraming = conversationFraming;
-        const framingPose =
-          cachedFraming?.npcId === activeConversationActor.npcId && cachedFraming.pose && cachedFraming.passed
-            ? cachedFraming.pose
-            : updateConversationFraming(activeConversationActor);
+        const framingPose = updateConversationFraming(activeConversationActor);
         cameraFollow.setFramingPose(framingPose);
         if (framingPose && previousNpcId !== activeConversationActor.npcId) {
           cameraFollow.snap(player);
@@ -1456,7 +1570,7 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       if (!pose) return null;
 
       let guard = 0;
-      while (conversationFraming && !conversationFraming.passed && guard < 8) {
+      while (conversationFraming && !conversationFraming.passed && !conversationFraming.exhausted && guard < 8) {
         guard += 1;
         const recomputed = updateConversationFraming(activeNpc);
         if (!recomputed) break;
@@ -1480,7 +1594,16 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         },
         passed: true,
         refreshInFrames: Number.MAX_SAFE_INTEGER,
+        searchPhase: 'passing',
         retryOffset: 0,
+        quickCandidates: conversationFraming?.quickCandidates ?? { passing: [], fallback: [] },
+        bestSoFar: conversationFraming?.bestSoFar ?? null,
+        exhausted: true,
+        searchAnchorPlayerX: player.x,
+        searchAnchorPlayerZ: player.z,
+        searchAnchorNpcX: activeNpc.object.position.x,
+        searchAnchorNpcZ: activeNpc.object.position.z,
+        nextSearchAllowedAt: sceneElapsed + FRAMING_RETRY_COOLDOWN_SECONDS,
         repositioned: conversationFraming?.repositioned ?? false,
         debugSettled: true,
       };
