@@ -376,14 +376,8 @@ class UiRuntime {
       '<h2 class="ui-preview-title">' +
       this.localized(available.planet.planet.name) +
       '</h2><p>' +
-      this.briefPlanetDescription(this.localized(available.planet.planet.description)) +
+      this.localized(available.planet.planet.summary) +
       '</p>';
-  }
-
-  private briefPlanetDescription(description: string): string {
-    const firstSentence = description.split('. ')[0] ?? description;
-    const normalized = firstSentence.trim();
-    return normalized.length > 200 ? normalized.slice(0, 197).trimEnd() + '…' : normalized;
   }
 
   private installPlanetListArrowNavigation(list: HTMLElement): void {
@@ -411,10 +405,10 @@ class UiRuntime {
         root: host,
         mode,
         planets: PLANET_IDS.map((id) => ({ id, available: this.planetsById.has(id) })),
+        planetLabel: (planetId) => this.planetLabel(planetId),
         reducedMotion,
         onHoverChange: (planetId) => {
           if (this.snapshot.screen !== 'planet-select') return;
-          if (!planetId) return;
           this.setPlanetPreviewId(planetId);
         },
         onFocusChange: (planetId) => {
@@ -434,6 +428,12 @@ class UiRuntime {
       const uiWindow = window as Window & { __uiMapStats?: () => unknown };
       uiWindow.__uiMapStats = () => this.solarMap?.getMetrics();
     }
+  }
+
+  private planetLabel(planetId: PlanetId): string {
+    const available = this.planetsById.get(planetId);
+    if (available) return this.localized(available.planet.planet.name);
+    return this.uiText('planet.' + planetId + '.name');
   }
 
   private disposeSolarMap(): void {

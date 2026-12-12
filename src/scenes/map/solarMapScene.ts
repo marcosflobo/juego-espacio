@@ -23,6 +23,7 @@ export interface SolarMapCallbacks {
 export interface SolarMapSceneOptions extends SolarMapCallbacks {
   root: HTMLElement;
   planets: readonly SolarMapPlanet[];
+  planetLabel: (planetId: PlanetId) => string;
   mode: SolarMapMode;
   reducedMotion: boolean;
 }
@@ -31,7 +32,11 @@ interface PlanetVisual {
   id: PlanetId;
   root: THREE.Object3D;
   mesh: THREE.InstancedMesh;
+  bodyRadius: number;
+  bodyScale: number;
   halo: THREE.Mesh;
+  labelText: string;
+  labelAnchor: THREE.Vector3;
   available: boolean;
   basePosition: THREE.Vector3;
   orbitRadius: number;
@@ -43,15 +48,18 @@ interface PlanetVisual {
 
 const PLANET_ORDER: readonly PlanetId[] = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 
-const PLANET_CONFIG: Record<PlanetId, { voxelRadius: number; color: number; orbitRadius: number; orbitSpeed: number; rotationSpeed: number }> = {
-  mercury: { voxelRadius: 2, color: 0xb9a48b, orbitRadius: 3.3, orbitSpeed: 0.9, rotationSpeed: 1.3 },
-  venus: { voxelRadius: 3, color: 0xe9b58e, orbitRadius: 5.2, orbitSpeed: 0.78, rotationSpeed: 1.05 },
-  earth: { voxelRadius: 3, color: 0x5ba4de, orbitRadius: 7.2, orbitSpeed: 0.65, rotationSpeed: 1.35 },
-  mars: { voxelRadius: 2, color: 0xce6d4f, orbitRadius: 9.1, orbitSpeed: 0.57, rotationSpeed: 1.22 },
-  jupiter: { voxelRadius: 4, color: 0xd3a57d, orbitRadius: 12.2, orbitSpeed: 0.42, rotationSpeed: 1.8 },
-  saturn: { voxelRadius: 4, color: 0xdfc37f, orbitRadius: 15.2, orbitSpeed: 0.34, rotationSpeed: 1.55 },
-  uranus: { voxelRadius: 3, color: 0x8dd7d4, orbitRadius: 18.1, orbitSpeed: 0.26, rotationSpeed: 1.12 },
-  neptune: { voxelRadius: 3, color: 0x5d74d8, orbitRadius: 21.1, orbitSpeed: 0.22, rotationSpeed: 1.09 },
+const PLANET_CONFIG: Record<
+  PlanetId,
+  { voxelRadius: number; color: number; bodyScale: number; orbitRadius: number; orbitSpeed: number; rotationSpeed: number; style: 'solid' | 'jupiter' | 'earth' }
+> = {
+  mercury: { voxelRadius: 2, color: 0xb8a287, bodyScale: 0.52, orbitRadius: 7.5, orbitSpeed: 0.9, rotationSpeed: 1.3, style: 'solid' },
+  venus: { voxelRadius: 2, color: 0xe8b88f, bodyScale: 0.62, orbitRadius: 10.1, orbitSpeed: 0.78, rotationSpeed: 1.05, style: 'solid' },
+  earth: { voxelRadius: 2, color: 0x4ea2e8, bodyScale: 0.66, orbitRadius: 12.8, orbitSpeed: 0.65, rotationSpeed: 1.35, style: 'earth' },
+  mars: { voxelRadius: 2, color: 0xcf6648, bodyScale: 0.57, orbitRadius: 15.3, orbitSpeed: 0.57, rotationSpeed: 1.22, style: 'solid' },
+  jupiter: { voxelRadius: 3, color: 0xcda079, bodyScale: 0.9, orbitRadius: 18.3, orbitSpeed: 0.42, rotationSpeed: 1.8, style: 'jupiter' },
+  saturn: { voxelRadius: 3, color: 0xe4c886, bodyScale: 0.84, orbitRadius: 22.2, orbitSpeed: 0.34, rotationSpeed: 1.55, style: 'solid' },
+  uranus: { voxelRadius: 3, color: 0x8cd8d7, bodyScale: 0.74, orbitRadius: 25.9, orbitSpeed: 0.26, rotationSpeed: 1.12, style: 'solid' },
+  neptune: { voxelRadius: 3, color: 0x5c74dd, bodyScale: 0.73, orbitRadius: 29.7, orbitSpeed: 0.22, rotationSpeed: 1.09, style: 'solid' },
 };
 
 const SUN_COLOR = 0xffc15e;
@@ -83,9 +91,9 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 140);
-  camera.position.set(0, 5.5, 25);
-  camera.lookAt(0, 0.6, 0);
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 180);
+  camera.position.set(2.5, 18, 30);
+  camera.lookAt(2, 0, 0);
 
   const ambient = new THREE.AmbientLight(0xbcd2ff, 0.75);
   const keyLight = new THREE.DirectionalLight(0xffddb4, 1.15);
@@ -113,9 +121,12 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   const visualsById = new Map<PlanetId, PlanetVisual>();
   const pickables: THREE.Object3D[] = [];
 
-  const sun = createVoxelBody(5, SUN_COLOR);
-  sun.position.set(0, 0, 0);
-  scene.add(sun);
+  const sunRoot = new THREE.Object3D();
+  sunRoot.position.set(-20.5, 3.1, -3.2);
+  const sun = createVoxelBody(6, SUN_COLOR, 'solid');
+  sun.scale.setScalar(1.45);
+  sunRoot.add(sun);
+  scene.add(sunRoot);
   registerMesh(sun);
 
   for (const [index, id] of PLANET_ORDER.entries()) {
@@ -124,26 +135,26 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     if (!planet) continue;
 
     const planetRoot = new THREE.Object3D();
-    const body = createVoxelBody(config.voxelRadius, config.color);
+    const body = createVoxelBody(config.voxelRadius, config.color, config.style);
     const halo = new THREE.Mesh(
-      new THREE.RingGeometry(config.voxelRadius * 0.65, config.voxelRadius * 1.05, 32),
+      new THREE.RingGeometry(config.voxelRadius * 0.85, config.voxelRadius * 1.35, 40),
       new THREE.MeshBasicMaterial({ color: 0xffde9f, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
     );
     halo.rotation.x = Math.PI * 0.5;
-    body.scale.setScalar(0.35);
-    halo.scale.setScalar(0.36);
+    body.scale.setScalar(config.bodyScale);
+    halo.scale.setScalar(config.bodyScale);
     planetRoot.add(halo, body);
     scene.add(planetRoot);
 
     registerMesh(body);
     registerMesh(halo);
 
-    const basePosition = new THREE.Vector3((index - 3.5) * 2.45, index % 2 === 0 ? 0.35 : -0.15, index % 3 === 0 ? -0.8 : 0.5);
+    const basePosition = new THREE.Vector3(-15 + index * 4.85, index % 2 === 0 ? 0.5 : -0.1, -5 + Math.sin(index * 0.65) * 0.85);
     planetRoot.position.copy(basePosition);
 
     if (id === 'saturn') {
       const saturnRing = createSaturnRing(config.voxelRadius);
-      saturnRing.scale.setScalar(0.35);
+      saturnRing.scale.setScalar(config.bodyScale);
       planetRoot.add(saturnRing);
       registerMesh(saturnRing);
     }
@@ -155,7 +166,11 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
       id,
       root: planetRoot,
       mesh: body,
+      bodyRadius: config.voxelRadius,
+      bodyScale: config.bodyScale,
       halo,
+      labelText: options.planetLabel(id),
+      labelAnchor: new THREE.Vector3(),
       available: planet.available,
       basePosition,
       orbitRadius: config.orbitRadius,
@@ -179,13 +194,20 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   let sampleStart = performance.now();
   let drawCalls = 0;
   let triangles = 0;
-  let timeSinceRender = 0;
+
+  const label = document.createElement('div');
+  label.className = 'ui-map-planet-label';
+  label.hidden = true;
+  mapRoot.append(label);
+  const labelWorld = new THREE.Vector3();
+  const labelScreen = new THREE.Vector3();
 
   const syncModeInteractivity = (): void => {
     mapRoot.dataset.mode = mode;
     mapRoot.tabIndex = mode === 'planet-select' ? 0 : -1;
     mapRoot.setAttribute('aria-hidden', mode === 'landing' ? 'true' : 'false');
     mapRoot.style.pointerEvents = mode === 'planet-select' ? 'auto' : 'none';
+    if (mode === 'landing') label.hidden = true;
   };
 
   const setHover = (planetId: PlanetId | null): void => {
@@ -197,14 +219,22 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   const highlightId = (): PlanetId | null => hoveredId ?? focusedId;
 
   const refreshHighlights = (): void => {
-    const activeId = highlightId();
+    const activeId = mode === 'planet-select' ? highlightId() : null;
     for (const visual of visualsById.values()) {
       const isActive = visual.id === activeId;
-      visual.targetScale = isActive ? 1.12 : 1;
+      visual.targetScale = isActive ? 1.15 : 1;
       const haloMaterial = visual.halo.material as THREE.MeshBasicMaterial;
-      haloMaterial.opacity = isActive ? 0.78 : 0;
+      haloMaterial.opacity = isActive ? 0.85 : 0;
       haloMaterial.color.setHex(visual.available ? 0xffe6b8 : 0x8c98b6);
     }
+    if (!activeId) {
+      label.hidden = true;
+      return;
+    }
+    const visual = visualsById.get(activeId);
+    if (!visual) return;
+    label.textContent = visual.labelText;
+    label.hidden = false;
   };
 
   const updateHoverFromPointer = (): void => {
@@ -313,14 +343,18 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     if (disposed) return;
     const dt = Math.min((now - lastTime) * 0.001, 0.05);
     lastTime = now;
-    timeSinceRender += dt;
-    const motion = reducedMotion ? 0 : 1;
+    const motion = reducedMotion ? 0.2 : 1;
     const smooth = reducedMotion ? 1 : 1 - Math.exp(-10 * dt);
+    sunRoot.rotation.y += dt * 0.08 * motion;
 
     for (const visual of visualsById.values()) {
       if (mode === 'landing') {
-        visual.orbitAngle += dt * visual.orbitSpeed * 0.55 * (reducedMotion ? 0.2 : 1);
-        visual.root.position.set(Math.cos(visual.orbitAngle) * visual.orbitRadius * 0.65, visual.basePosition.y, Math.sin(visual.orbitAngle) * visual.orbitRadius * 0.36);
+        visual.orbitAngle += dt * visual.orbitSpeed * 0.45 * motion;
+        visual.root.position.set(
+          sunRoot.position.x + Math.cos(visual.orbitAngle) * visual.orbitRadius,
+          visual.basePosition.y + 0.2 * Math.sin(visual.orbitAngle * 1.3),
+          sunRoot.position.z + Math.sin(visual.orbitAngle) * visual.orbitRadius * 0.42,
+        );
       } else {
         visual.root.position.lerp(visual.basePosition, smooth);
       }
@@ -329,17 +363,9 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
       const target = visual.targetScale;
       const current = visual.mesh.scale.x;
       const next = reducedMotion ? target : current + (target - current) * Math.min(1, dt * 10);
-      visual.mesh.scale.setScalar(next * 0.35);
-      visual.halo.scale.setScalar(next * 0.36);
+      visual.mesh.scale.setScalar(next * visual.bodyScale);
+      visual.halo.scale.setScalar(next * visual.bodyScale);
     }
-
-    const targetFps = import.meta.env.VITE_E2E === '1' ? 30 : 60;
-    const renderStep = reducedMotion ? 1 / 12 : 1 / targetFps;
-    if (timeSinceRender < renderStep) {
-      if (!disposed) rafId = window.requestAnimationFrame(tick);
-      return;
-    }
-    timeSinceRender = 0;
 
     renderer.render(scene, camera);
     drawCalls = renderer.info.render.calls;
@@ -350,6 +376,26 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
       fps = (sampleFrames * 1000) / elapsed;
       sampleFrames = 0;
       sampleStart = now;
+    }
+
+    const activeId = mode === 'planet-select' ? highlightId() : null;
+    if (activeId) {
+      const active = visualsById.get(activeId);
+      if (active) {
+        labelWorld.set(0, active.bodyRadius * active.bodyScale * 1.55, 0);
+        active.root.localToWorld(labelWorld);
+        labelScreen.copy(labelWorld).project(camera);
+        const visible = labelScreen.z <= 1 && labelScreen.z >= -1;
+        if (visible) {
+          const x = (labelScreen.x * 0.5 + 0.5) * canvas.clientWidth;
+          const y = (-labelScreen.y * 0.5 + 0.5) * canvas.clientHeight;
+          label.style.left = `${x}px`;
+          label.style.top = `${y}px`;
+          label.hidden = false;
+        } else {
+          label.hidden = true;
+        }
+      }
     }
 
     if (!disposed) rafId = window.requestAnimationFrame(tick);
@@ -403,7 +449,7 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   };
 }
 
-function createVoxelBody(radius: number, color: number): THREE.InstancedMesh {
+function createVoxelBody(radius: number, color: number, style: 'solid' | 'jupiter' | 'earth'): THREE.InstancedMesh {
   const points = voxelSpherePoints(radius);
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const material = new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0.04, flatShading: true });
@@ -411,11 +457,21 @@ function createVoxelBody(radius: number, color: number): THREE.InstancedMesh {
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const matrix = new THREE.Matrix4();
   const colorMixer = new THREE.Color(color);
+  const stripeA = new THREE.Color(0xe4c49f);
+  const stripeB = new THREE.Color(0xb6845f);
+  const ocean = new THREE.Color(0x4ea2e8);
+  const land = new THREE.Color(0x6ecb7d);
   for (const [index, point] of points.entries()) {
     matrix.makeTranslation(point.x, point.y, point.z);
     mesh.setMatrixAt(index, matrix);
-    const shade = 0.85 + ((index % 7) / 7) * 0.3;
-    mesh.setColorAt(index, colorMixer.clone().multiplyScalar(shade));
+    const shade = 0.84 + ((index % 7) / 7) * 0.28;
+    let tint = colorMixer.clone();
+    if (style === 'jupiter') {
+      tint = (Math.abs(point.y) % 2 === 0 ? stripeA : stripeB).clone();
+    } else if (style === 'earth') {
+      tint = (point.x + point.z + point.y) % 3 === 0 ? land.clone() : ocean.clone();
+    }
+    mesh.setColorAt(index, tint.multiplyScalar(shade));
   }
   mesh.instanceColor!.needsUpdate = true;
   return mesh;
@@ -471,10 +527,12 @@ function addAsteroidBelt(scene: THREE.Scene, registerMesh: (mesh: THREE.Mesh | T
   const quaternion = new THREE.Quaternion();
   const scale = new THREE.Vector3();
   const axis = new THREE.Vector3(0, 1, 0);
+  const centerX = 0.9;
+  const centerZ = -2.7;
   for (let index = 0; index < count; index += 1) {
     const angle = (index / count) * Math.PI * 2;
-    const radius = 11 + (index % 9) * 0.22;
-    position.set(Math.cos(angle) * radius, THREE.MathUtils.randFloatSpread(0.45), Math.sin(angle) * radius * 0.45);
+    const radius = 4.6 + (index % 7) * 0.2;
+    position.set(centerX + Math.cos(angle) * radius, THREE.MathUtils.randFloatSpread(0.35), centerZ + Math.sin(angle) * radius * 0.42);
     quaternion.setFromAxisAngle(axis, angle * 0.4);
     const scalar = 0.85 + (index % 4) * 0.2;
     scale.set(scalar, scalar, scalar);

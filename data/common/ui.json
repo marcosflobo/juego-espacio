@@ -18,10 +18,10 @@
     "es": "Elige un planeta"
   },
   "planet.hint": {
-    "es": "Por ahora puedes explorar Marte. ¡Pronto llegarán más planetas!"
+    "es": "Selecciona un planeta para iniciar la exploración."
   },
   "planet.soon": {
-    "es": "Próximamente"
+    "es": "No disponible"
   },
   "planet.previewHint": {
     "es": "Pasa el cursor o usa Tab para ver información del planeta."
@@ -30,13 +30,13 @@
     "es": "Mapa interactivo del Sistema Solar"
   },
   "planet.accessibleListTitle": {
-    "es": "Selección accesible por lista"
+    "es": "Planetas"
   },
   "planet.scaleDisclaimer": {
     "es": "Distancias y tamaños no están a escala."
   },
   "planet.unavailableSummary": {
-    "es": "Este planeta llegará pronto."
+    "es": "Este planeta no está disponible en esta versión."
   },
   "planet.mercury.name": {
     "es": "Mercurio"
