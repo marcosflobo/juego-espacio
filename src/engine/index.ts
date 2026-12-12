@@ -33,7 +33,6 @@ const UPPER_VIEWPORT_RATIO = 0.6;
 const UPPER_VIEWPORT_MAX_MARGIN_PX = 6;
 const MAX_NPC_OVERLAP_RATIO = 0.15;
 const LOS_CLEAR_THRESHOLD = 0.6;
-const LOS_BODY_CLEAR_THRESHOLD = 0.72;
 const NON_OCCLUDING_LAYER = 30;
 const MAX_CAMERA_PITCH_DEG = 35;
 const AVATAR_WINDOW_MAX_Y_RATIO = 0.68;
@@ -47,11 +46,7 @@ const FRAMING_REEVALUATE_FRAMES_FAILING = 1;
 const CAMERA_SETTLE_POSITION_EPS = 0.1;
 const CAMERA_SETTLE_ANGLE_EPS_DEG = 2.5;
 const MAX_FALLBACK_FULL_EVALUATIONS = 24;
-const MAX_PASSING_FULL_EVALUATIONS = 14;
-const LOS_DENSE_SAMPLE_X: readonly number[] = [-0.3, 0, 0.3];
-const LOS_DENSE_SAMPLE_Y: readonly number[] = [0.8, 0.58, 0.36];
-const FRAME_PROFILE_LIMIT = 240;
-const POSE_TIMING_LIMIT = 80;
+const MAX_PASSING_FULL_EVALUATIONS = 36;
 
 interface FramingSearchProfile {
   backOffsets: readonly number[];
@@ -103,24 +98,6 @@ interface FramingLineOfSight {
   clear: boolean;
 }
 
-interface FramePhaseSample {
-  timestamp: number;
-  totalMs: number;
-  playerMs: number;
-  npcMs: number;
-  framingMs: number;
-  proximityMs: number;
-  cameraMs: number;
-  sceneMs: number;
-  renderMs: number;
-  conversation: boolean;
-}
-
-interface DebugTimingSnapshot {
-  framePhases: FramePhaseSample[];
-  poseSelectionMs: number[];
-}
-
 interface ConversationPoseSelection {
   pose: CameraPose | null;
   report: FramingReport | null;
@@ -131,7 +108,6 @@ interface ScoredPoseCandidate {
   pose: CameraPose;
   report: FramingReport;
   score: number;
-  strictOcclusionPass: boolean;
 }
 
 interface QuickPoseCandidate {
@@ -212,7 +188,6 @@ export interface GameEngine {
   cameraPosition(): { x: number; y: number; z: number } | null;
   framingReport(npcId: string): FramingReport | null;
   settleCamera(): FramingReport | null;
-  debugTimings(): DebugTimingSnapshot;
   dispose(): void;
 }
 
@@ -287,18 +262,11 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
   const boxCorner = new Vector3();
   const projected = new Vector3();
   const losTargets = [new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3()];
-  const denseLosTargets = Array.from({ length: LOS_DENSE_SAMPLE_X.length * LOS_DENSE_SAMPLE_Y.length }, () => new Vector3());
   const losNpcCenter = new Vector3();
-  const teleportSightOrigin = new Vector3();
-  const teleportSightHead = new Vector3();
-  const teleportSightChest = new Vector3();
   const settleTargetCamera = new Vector3();
   const settleTargetLook = new Vector3();
   const settleActualForward = new Vector3();
   const settleTargetForward = new Vector3();
-  const isDebugTimingEnabled = import.meta.env.DEV || import.meta.env.VITE_E2E === '1';
-  const framePhases: FramePhaseSample[] = [];
-  const poseSelectionTimings: number[] = [];
 
 
   let drawCalls = 0;
@@ -313,21 +281,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
   let disposed = false;
   let loadToken = 0;
   let conversationFraming: ConversationFramingState | null = null;
-
-  const appendFramePhase = (sample: FramePhaseSample): void => {
-    framePhases.push(sample);
-    if (framePhases.length > FRAME_PROFILE_LIMIT) framePhases.shift();
-  };
-
-  const appendPoseTiming = (valueMs: number): void => {
-    poseSelectionTimings.push(valueMs);
-    if (poseSelectionTimings.length > POSE_TIMING_LIMIT) poseSelectionTimings.shift();
-  };
-
-  const readDebugTimings = (): DebugTimingSnapshot => ({
-    framePhases: framePhases.map((sample) => ({ ...sample })),
-    poseSelectionMs: [...poseSelectionTimings],
-  });
 
   const findAvatarEntry = (id: string | null) => {
     const fallback = manifest.avatars[0];
@@ -645,47 +598,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     };
   };
 
-  const denseLineOfSightClear = (cameraPosition: Vector3, npcObject: Object3D): boolean => {
-    boxA.setFromObject(npcObject);
-    if (boxA.isEmpty()) return false;
-
-    const min = boxA.min;
-    const max = boxA.max;
-    const height = Math.max(0.01, max.y - min.y);
-    const width = Math.max(0.01, max.x - min.x);
-    losNpcCenter.set((min.x + max.x) * 0.5, (min.y + max.y) * 0.5, (min.z + max.z) * 0.5);
-
-    let visible = 0;
-    let total = 0;
-    let headClear = false;
-    let upperVisible = 0;
-    let upperTotal = 0;
-    let index = 0;
-
-    for (let yIndex = 0; yIndex < LOS_DENSE_SAMPLE_Y.length; yIndex += 1) {
-      const yRatio = LOS_DENSE_SAMPLE_Y[yIndex]!;
-      for (const xRatio of LOS_DENSE_SAMPLE_X) {
-        const target = denseLosTargets[index]!;
-        target.set(losNpcCenter.x + width * xRatio, min.y + height * yRatio, losNpcCenter.z);
-        const clear = !isOccludedByScene(cameraPosition, target, npcObject);
-        if (clear) visible += 1;
-        if (yIndex <= 1) {
-          upperTotal += 1;
-          if (clear) upperVisible += 1;
-        }
-        if (yIndex === 0 && xRatio === 0) {
-          headClear = clear;
-        }
-        total += 1;
-        index += 1;
-      }
-    }
-
-    const clearRatio = total > 0 ? visible / total : 0;
-    const upperRatio = upperTotal > 0 ? upperVisible / upperTotal : 0;
-    return headClear && clearRatio >= LOS_CLEAR_THRESHOLD && upperRatio >= LOS_BODY_CLEAR_THRESHOLD;
-  };
-
   const buildFramingReportFromCamera = (
     npcId: string,
     camera: PerspectiveCamera,
@@ -985,21 +897,15 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
   };
 
   const pickConversationPose = (npc: NpcActor): ConversationPoseSelection => {
-    const selectionStart = isDebugTimingEnabled ? performance.now() : 0;
-    const finishSelection = (selection: ConversationPoseSelection): ConversationPoseSelection => {
-      if (isDebugTimingEnabled) appendPoseTiming(performance.now() - selectionStart);
-      return selection;
-    };
-
     if (!player || !activeScene || !avatar) {
-      return finishSelection({ pose: null, report: null, passed: false });
+      return { pose: null, report: null, passed: false };
     }
 
     const dx = npc.object.position.x - player.x;
     const dz = npc.object.position.z - player.z;
     const dist = Math.hypot(dx, dz);
     if (dist < 1e-4) {
-      return finishSelection({ pose: null, report: null, passed: false });
+      return { pose: null, report: null, passed: false };
     }
 
     const inv = 1 / dist;
@@ -1067,13 +973,12 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         const report = evaluateConversationPose(candidate.pose, npc.npcId);
         if (!report) continue;
         const score = scoreConversationReport(report);
-        const strictOcclusionPass = report.passes ? denseLineOfSightClear(evalCamera.position, npc.object) : false;
-        const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score, strictOcclusionPass };
+        const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score };
         if (bestAny == null || score < bestAny.score) bestAny = fullCandidate;
-        if (report.passes && strictOcclusionPass && score < bestPassingScore) {
+        if (report.passes && score < bestPassingScore) {
           bestPassing = fullCandidate;
           bestPassingScore = score;
-          return finishSelection({ pose: candidate.pose, report, passed: true });
+          return { pose: candidate.pose, report, passed: true };
         }
       }
     }
@@ -1084,10 +989,9 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         const report = evaluateConversationPose(candidate.pose, npc.npcId);
         if (!report) continue;
         const score = scoreConversationReport(report);
-        const strictOcclusionPass = report.passes ? denseLineOfSightClear(evalCamera.position, npc.object) : false;
-        const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score, strictOcclusionPass };
+        const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score };
         if (bestAny == null || score < bestAny.score) bestAny = fullCandidate;
-        if (report.passes && strictOcclusionPass && score < bestPassingScore) {
+        if (report.passes && score < bestPassingScore) {
           bestPassing = fullCandidate;
           bestPassingScore = score;
           break;
@@ -1110,19 +1014,18 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         },
       };
       const fallbackReport = evaluateConversationPose(fallbackPose, npc.npcId);
-      const fallbackStrictOcclusion = fallbackReport ? denseLineOfSightClear(evalCamera.position, npc.object) : false;
-      return finishSelection({
+      return {
         pose: fallbackPose,
         report: fallbackReport,
-        passed: (fallbackReport?.passes ?? false) && fallbackStrictOcclusion,
-      });
+        passed: fallbackReport?.passes ?? false,
+      };
     }
 
-    return finishSelection({
+    return {
       pose: selected.pose,
       report: selected.report,
-      passed: selected.report.passes && selected.strictOcclusionPass,
-    });
+      passed: selected.report.passes,
+    };
   };
 
   const updateConversationFraming = (npc: NpcActor): CameraPose | null => {
@@ -1246,13 +1149,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         const targetDistance = Math.hypot(x - npc.object.position.x, z - npc.object.position.z);
         if (targetDistance < minAcceptedRadius || targetDistance > maxAcceptedRadius) continue;
 
-        teleportSightOrigin.set(x, ground + 1.35, z);
-        teleportSightHead.set(npc.object.position.x, npc.object.position.y + 1.25, npc.object.position.z);
-        teleportSightChest.set(npc.object.position.x, npc.object.position.y + 0.9, npc.object.position.z);
-        const headClear = !isOccludedByScene(teleportSightOrigin, teleportSightHead, npc.object);
-        const chestClear = !isOccludedByScene(teleportSightOrigin, teleportSightChest, npc.object);
-        const visibilityScore = (headClear ? 1 : 0) + (chestClear ? 1 : 0);
-
         let nearestOtherDistance = Number.POSITIVE_INFINITY;
         for (const otherNpc of otherNpcs) {
           const otherDistance = Math.hypot(x - otherNpc.object.position.x, z - otherNpc.object.position.z);
@@ -1263,8 +1159,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         const outsideOthers = nearestOtherDistance > interactionRadius + 0.05;
         const score =
           (outsideOthers ? 30_000 : 0) +
-          visibilityScore * 5_000 -
-          (2 - visibilityScore) * 7_000 +
           nearestOtherDistance * 180 -
           Math.abs(targetDistance - targetRadius) * 120;
         const candidate: Candidate = { x, z, targetDistance, nearestOtherDistance, score };
@@ -1320,14 +1214,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
   };
 
   ctx.renderer.setAnimationLoop((time: number) => {
-    const profileFrameStart = isDebugTimingEnabled ? performance.now() : 0;
-    let playerMs = 0;
-    let npcMs = 0;
-    let framingMs = 0;
-    let proximityMs = 0;
-    let cameraMs = 0;
-    let sceneMs = 0;
-    let renderMs = 0;
     const frameMs = lastTime == null ? 0 : time - lastTime;
     lastTime = time;
     const dt = Math.min(frameMs / 1000, MAX_DELTA_SECONDS);
@@ -1335,19 +1221,15 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     const snapshot = options.getSnapshot();
 
     if (activeScene && player && cameraFollow) {
-      const stepStart = isDebugTimingEnabled ? performance.now() : 0;
       const movementIntent = snapshot.exploration === 'free' ? input.intent() : NO_MOVE_INTENT;
       player.update(dt, movementIntent);
-      if (isDebugTimingEnabled) playerMs = performance.now() - stepStart;
 
       let activeConversationActor: NpcActor | null = null;
-      const npcStart = isDebugTimingEnabled ? performance.now() : 0;
       for (const [npcId, actor] of activeScene.npcActors) {
         const talking = snapshot.activeNpcId === npcId;
         if (talking) activeConversationActor = actor;
         actor.update(dt, player.x, player.z, talking);
       }
-      if (isDebugTimingEnabled) npcMs = performance.now() - npcStart;
 
       if (activeConversationActor && snapshot.exploration === 'conversation') {
         orientPlayerToNpc(dt, activeConversationActor);
@@ -1360,7 +1242,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       }
 
       if (activeConversationActor && snapshot.exploration === 'conversation') {
-        const framingStart = isDebugTimingEnabled ? performance.now() : 0;
         const previousNpcId = conversationFraming?.npcId ?? null;
         const cachedFraming = conversationFraming;
         const framingPose =
@@ -1371,49 +1252,26 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
         if (framingPose && previousNpcId !== activeConversationActor.npcId) {
           cameraFollow.snap(player);
         }
-        if (isDebugTimingEnabled) framingMs = performance.now() - framingStart;
       } else {
         conversationFraming = null;
         cameraFollow.setFramingPose(null);
       }
 
-      const proximityStart = isDebugTimingEnabled ? performance.now() : 0;
       proximity.update(player.x, player.z, activeScene.npcActors);
-      if (isDebugTimingEnabled) proximityMs = performance.now() - proximityStart;
-      const cameraStart = isDebugTimingEnabled ? performance.now() : 0;
       cameraFollow.update(dt, player);
-      if (isDebugTimingEnabled) cameraMs = performance.now() - cameraStart;
 
-      const sceneStart = isDebugTimingEnabled ? performance.now() : 0;
       sceneElapsed += dt;
       activeScene.instance.update?.(dt, sceneElapsed);
-      if (isDebugTimingEnabled) sceneMs = performance.now() - sceneStart;
     }
 
     if ((import.meta.env.DEV || import.meta.env.VITE_E2E === '1') && window.__game && typeof (window.__game as unknown as Record<string, unknown>).framingReport !== 'function') {
       (window.__game as unknown as Record<string, unknown>).framingReport = (npcId: string) => buildFramingReport(npcId);
     }
 
-    const renderStart = isDebugTimingEnabled ? performance.now() : 0;
     ctx.renderer.render(ctx.scene, ctx.camera);
-    if (isDebugTimingEnabled) renderMs = performance.now() - renderStart;
     drawCalls = ctx.renderer.info.render.calls;
     triangles = ctx.renderer.info.render.triangles;
     if (frameMs > 0) frameStats.record(frameMs);
-    if (isDebugTimingEnabled) {
-      appendFramePhase({
-        timestamp: time,
-        totalMs: performance.now() - profileFrameStart,
-        playerMs,
-        npcMs,
-        framingMs,
-        proximityMs,
-        cameraMs,
-        sceneMs,
-        renderMs,
-        conversation: snapshot.exploration === 'conversation',
-      });
-    }
   });
 
   const api: GameEngine = {
@@ -1490,10 +1348,6 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       };
       conversationFraming.passed = true;
       return buildFramingReport(activeNpcId);
-    },
-
-    debugTimings(): DebugTimingSnapshot {
-      return readDebugTimings();
     },
 
     dispose(): void {

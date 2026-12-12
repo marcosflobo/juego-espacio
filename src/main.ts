@@ -82,7 +82,6 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       settleCamera(): FramingReport | null;
       teleportToNpc(npcId: string): DebugTeleportResult;
       endGame(): void;
-      debugTimings(): ReturnType<typeof engine.debugTimings>;
     } = {
       snapshot: () => core.snapshot(),
       frameStats: () => engine.frameStats(),
@@ -137,9 +136,6 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       },
       endGame(): void {
         core.bus.emit('cmd/end-game', {});
-      },
-      debugTimings() {
-        return engine.debugTimings();
       },
     };
 
