@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { InstancedMesh, Matrix4, Vector3 } from "three";
+import type { PlanetSceneInstance } from "../../../src/contracts/planet-scene.ts";
 import { earthScene, reachable, STATION, TENT, WATER_Y } from "../../../src/scenes/planets/earth/index.ts";
 
 const context = { assetUrl: (path: string) => path, loadGltf: async () => { throw new Error("No external assets"); } };
@@ -13,8 +14,11 @@ function instancePositions(mesh: InstancedMesh): Vector3[] {
 }
 
 describe("Earth scene", () => {
+  let scene: PlanetSceneInstance;
+  beforeAll(async () => { scene = await earthScene.load(context); });
+  afterAll(() => scene.dispose());
+
   it("connects every NPC to spawn on the collision grid", async () => {
-    const scene = await earthScene.load(context);
     expect(earthScene.planetId).toBe("earth");
     expect(Object.keys(scene.npcSpawns).sort()).toEqual(["npc-1", "npc-2", "npc-3", "npc-4", "npc-5"]);
     for (const point of Object.values(scene.npcSpawns)) {
@@ -22,11 +26,9 @@ describe("Earth scene", () => {
       expect(scene.collision.isBlocked(point.position.x, point.position.z, 0.3, point.position.y)).toBe(false);
     }
     expect(reachable(scene.playerSpawn.position, { x: -29, z: 29 })).toBe(false);
-    scene.dispose();
   });
 
   it("blocks the world edge and every water cell", async () => {
-    const scene = await earthScene.load(context);
     const { collision } = scene;
     expect(collision.maxStepHeight).toBe(0.5);
     expect(collision.groundHeight(31, 0)).toBeNull();
@@ -43,11 +45,9 @@ describe("Earth scene", () => {
     // Sea and inlet cover a sizeable part of the map.
     expect(water).toBeGreaterThan(1500);
     expect(reachable(scene.playerSpawn.position, { x: 27, z: 0 })).toBe(false);
-    scene.dispose();
   });
 
   it("blocks trees, rocks, the weather station and the tent", async () => {
-    const scene = await earthScene.load(context);
     const { collision } = scene;
     for (const name of ["tree-trunks", "rocks"]) {
       const mesh = scene.root.getObjectByName(name) as InstancedMesh;
@@ -60,11 +60,9 @@ describe("Earth scene", () => {
     for (const prop of [STATION, TENT]) {
       expect(collision.isBlocked(prop.x, prop.z, 0.3, collision.groundHeight(prop.x, prop.z)!)).toBe(true);
     }
-    scene.dispose();
   });
 
   it("leaves flat open ground and no tall props around every NPC", async () => {
-    const scene = await earthScene.load(context);
     const trees = instancePositions(scene.root.getObjectByName("tree-trunks") as InstancedMesh);
     for (const { position } of Object.values(scene.npcSpawns)) {
       expect(trees.every((t) => Math.hypot(t.x - position.x, t.z - position.z) > 2.5)).toBe(true);
@@ -86,27 +84,24 @@ describe("Earth scene", () => {
       }
       expect(open).toBeGreaterThanOrEqual(2);
     }
-    scene.dispose();
   });
 
   it("shows the Sun, the Moon and clouds in the sky", async () => {
-    const scene = await earthScene.load(context);
     for (const name of ["sun", "moon", "clouds", "sea-surface", "voxel-terrain", "weather-station"]) {
       expect(scene.root.getObjectByName(name)).toBeDefined();
     }
     expect(scene.root.getObjectByName("moon")!.position.y).toBeGreaterThan(0);
     expect(scene.root.getObjectByName("sun")!.position.y).toBeGreaterThan(0);
     scene.update?.(0.016, 1);
-    scene.dispose();
   });
 
   it("is deterministic", async () => {
-    const [a, b] = await Promise.all([earthScene.load(context), earthScene.load(context)]);
-    expect(a.npcSpawns).toEqual(b.npcSpawns);
+    const other = await earthScene.load(context);
+    expect(scene.npcSpawns).toEqual(other.npcSpawns);
     for (const name of ["tree-trunks", "tree-canopy", "rocks", "grass-tufts"]) {
-      const ma = a.root.getObjectByName(name) as InstancedMesh, mb = b.root.getObjectByName(name) as InstancedMesh;
+      const ma = scene.root.getObjectByName(name) as InstancedMesh, mb = other.root.getObjectByName(name) as InstancedMesh;
       expect(Array.from(ma.instanceMatrix.array)).toEqual(Array.from(mb.instanceMatrix.array));
     }
-    a.dispose(); b.dispose();
+    other.dispose();
   });
 });

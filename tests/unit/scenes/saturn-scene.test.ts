@@ -1,13 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Vector3, type Mesh } from "three";
+import type { PlanetSceneInstance } from "../../../src/contracts/planet-scene.ts";
 import { reachableOnPlatform } from "../../../src/scenes/planets/_giant-platform/index.ts";
 import { saturnScene } from "../../../src/scenes/planets/saturn/index.ts";
 
 const context = { assetUrl: (path: string) => path, loadGltf: async () => { throw new Error("No external assets"); } };
 
 describe("Saturn scene", () => {
+  let scene: PlanetSceneInstance;
+  beforeAll(async () => { scene = await saturnScene.load(context); });
+  afterAll(() => scene.dispose());
+
   it("connects every NPC to spawn across both deck levels", async () => {
-    const scene = await saturnScene.load(context);
     expect(saturnScene.id).toBe("saturn");
     expect(saturnScene.planetId).toBe("saturn");
     expect(Object.keys(scene.npcSpawns).sort()).toEqual(["npc-1", "npc-2", "npc-3", "npc-4", "npc-5"]);
@@ -19,11 +23,9 @@ describe("Saturn scene", () => {
       expect(reachableOnPlatform(collision, playerSpawn.position, point.position)).toBe(true);
     }
     expect(scene.npcSpawns["npc-1"]!.position.y).toBe(1.5);
-    scene.dispose();
   });
 
   it("blocks railings and has no ground beyond the deck", async () => {
-    const scene = await saturnScene.load(context);
     const { collision } = scene;
     expect(collision.maxStepHeight).toBe(0.5);
     for (const [x, z] of [[20, 0], [0, -20], [-16.5, 3], [14, 14], [0, 40], [60, -80]] as const) {
@@ -35,11 +37,9 @@ describe("Saturn scene", () => {
       expect(collision.isBlocked(x, z, 0.3, y)).toBe(true);
     }
     expect(reachableOnPlatform(collision, scene.playerSpawn.position, { x: 15.25, z: 0 })).toBe(false);
-    scene.dispose();
   });
 
   it("shows rings and Titan in the southern sky within the camera range, without a Jupiter-style storm", async () => {
-    const scene = await saturnScene.load(context);
     scene.root.updateMatrixWorld(true);
     let meshes = 0, triangles = 0;
     scene.root.traverse((node) => {
@@ -74,6 +74,5 @@ describe("Saturn scene", () => {
     expect(titanPos.y).toBeGreaterThan(0);
     expect(titanPos.length()).toBeLessThan(118);
     scene.update?.(0.016, 12);
-    scene.dispose();
   });
 });

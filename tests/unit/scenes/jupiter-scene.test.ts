@@ -1,13 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Mesh } from "three";
+import type { PlanetSceneInstance } from "../../../src/contracts/planet-scene.ts";
 import { createGiantPlatformScene, reachableOnPlatform } from "../../../src/scenes/planets/_giant-platform/index.ts";
 import { jupiterScene } from "../../../src/scenes/planets/jupiter/index.ts";
 
 const context = { assetUrl: (path: string) => path, loadGltf: async () => { throw new Error("No external assets"); } };
 
 describe("Jupiter scene", () => {
+  let scene: PlanetSceneInstance;
+  beforeAll(async () => { scene = await jupiterScene.load(context); });
+  afterAll(() => scene.dispose());
+
   it("connects every NPC to spawn across both deck levels", async () => {
-    const scene = await jupiterScene.load(context);
     expect(jupiterScene.planetId).toBe("jupiter");
     expect(Object.keys(scene.npcSpawns).sort()).toEqual(["npc-1", "npc-2", "npc-3", "npc-4", "npc-5"]);
     const { collision, playerSpawn } = scene;
@@ -19,11 +23,9 @@ describe("Jupiter scene", () => {
     }
     // npc-1 stands on the upper observation deck, reached only via the 0.5 m steps.
     expect(scene.npcSpawns["npc-1"]!.position.y).toBe(1.5);
-    scene.dispose();
   });
 
   it("blocks railings and has no ground beyond the deck", async () => {
-    const scene = await jupiterScene.load(context);
     const { collision } = scene;
     expect(collision.maxStepHeight).toBe(0.5);
     for (const [x, z] of [[20, 0], [0, -20], [-16.5, 3], [14, 14], [0, 40], [60, -80]] as const) {
@@ -39,11 +41,9 @@ describe("Jupiter scene", () => {
     expect(reachableOnPlatform(collision, scene.playerSpawn.position, { x: 15.25, z: 0 })).toBe(false);
     // Upper deck face cannot be climbed from the main deck.
     expect(collision.isBlocked(5, -8.8, 0.3, 0)).toBe(true);
-    scene.dispose();
   });
 
   it("stays within the scene budget and only adds rings when configured", async () => {
-    const scene = await jupiterScene.load(context);
     let meshes = 0, triangles = 0;
     scene.root.traverse((node) => {
       const mesh = node as Mesh;
@@ -57,7 +57,6 @@ describe("Jupiter scene", () => {
     expect(scene.root.getObjectByName("storm")).toBeDefined();
     expect(scene.root.getObjectByName("sky-rings")).toBeUndefined();
     scene.update?.(0.016, 12);
-    scene.dispose();
 
     const ringed = await createGiantPlatformScene({
       id: "ringed-test", planetId: "saturn", seed: 1, cloudDeckY: -30,

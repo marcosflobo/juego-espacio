@@ -1,21 +1,23 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { InstancedMesh, Matrix4, Vector3 } from "three";
+import type { PlanetSceneInstance } from "../../../src/contracts/planet-scene.ts";
 import { marsScene, reachable } from "../../../src/scenes/planets/mars/index.ts";
 
 const context = { assetUrl: (path: string) => path, loadGltf: async () => { throw new Error("No external assets"); } };
 describe("Mars scene", () => {
+  let scene: PlanetSceneInstance;
+  beforeAll(async () => { scene = await marsScene.load(context); });
+  afterAll(() => scene.dispose());
+
   it("connects every NPC to spawn on the collision grid", async () => {
-    const scene = await marsScene.load(context);
     expect(Object.keys(scene.npcSpawns)).toHaveLength(5);
     for (const point of Object.values(scene.npcSpawns)) {
       expect(reachable(scene.playerSpawn.position, point.position)).toBe(true);
       expect(scene.collision.isBlocked(point.position.x, point.position.z, 0.3, point.position.y)).toBe(false);
     }
     expect(reachable(scene.playerSpawn.position, { x: 31, z: 0 })).toBe(false);
-    scene.dispose();
   });
   it("blocks the world edge and all rock centres", async () => {
-    const scene = await marsScene.load(context);
     expect(scene.collision.maxStepHeight).toBe(0.5);
     expect(scene.collision.groundHeight(31, 0)).toBeNull();
     expect(scene.collision.isBlocked(29.9, 0, 0.3, 2)).toBe(true);
@@ -28,6 +30,5 @@ describe("Mars scene", () => {
       expect(ground).not.toBeNull();
       expect(scene.collision.isBlocked(position.x, position.z, 0.3, ground!)).toBe(true);
     }
-    scene.dispose();
   });
 });

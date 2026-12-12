@@ -1,12 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { InstancedMesh, Matrix4, Vector3 } from "three";
+import type { PlanetSceneInstance } from "../../../src/contracts/planet-scene.ts";
 import { LANDER, reachable, venusScene } from "../../../src/scenes/planets/venus/index.ts";
 
 const context = { assetUrl: (path: string) => path, loadGltf: async () => { throw new Error("No external assets"); } };
 
 describe("Venus scene", () => {
+  let scene: PlanetSceneInstance;
+  beforeAll(async () => { scene = await venusScene.load(context); });
+  afterAll(() => scene.dispose());
+
   it("connects every NPC to spawn on the collision grid", async () => {
-    const scene = await venusScene.load(context);
     expect(scene.root.getObjectByName("drifting-haze")).toBeDefined();
     expect(Object.keys(scene.npcSpawns).sort()).toEqual(["npc-1", "npc-2", "npc-3", "npc-4", "npc-5"]);
     for (const point of Object.values(scene.npcSpawns)) {
@@ -14,11 +18,9 @@ describe("Venus scene", () => {
       expect(scene.collision.isBlocked(point.position.x, point.position.z, 0.3, point.position.y)).toBe(false);
     }
     expect(reachable(scene.playerSpawn.position, { x: 31, z: 0 })).toBe(false);
-    scene.dispose();
   });
 
   it("blocks the world edge, the lander and all slab centres", async () => {
-    const scene = await venusScene.load(context);
     expect(scene.collision.maxStepHeight).toBe(0.5);
     expect(scene.collision.groundHeight(31, 0)).toBeNull();
     expect(scene.collision.isBlocked(29.9, 0, 0.3, 2)).toBe(true);
@@ -32,11 +34,9 @@ describe("Venus scene", () => {
       expect(ground).not.toBeNull();
       expect(scene.collision.isBlocked(position.x, position.z, 0.3, ground!)).toBe(true);
     }
-    scene.dispose();
   });
 
   it("leaves flat open ground around every NPC for conversation framing", async () => {
-    const scene = await venusScene.load(context);
     for (const { position } of Object.values(scene.npcSpawns)) {
       // No solid prop within 2.5 m of the spawn.
       for (let dz = -2.5; dz <= 2.5; dz += 0.25) for (let dx = -2.5; dx <= 2.5; dx += 0.25) {
@@ -57,14 +57,13 @@ describe("Venus scene", () => {
       }
       expect(open).toBeGreaterThanOrEqual(2);
     }
-    scene.dispose();
   });
 
   it("is deterministic", async () => {
-    const [a, b] = await Promise.all([venusScene.load(context), venusScene.load(context)]);
-    expect(a.npcSpawns).toEqual(b.npcSpawns);
-    const ra = a.root.getObjectByName("rocks") as InstancedMesh, rb = b.root.getObjectByName("rocks") as InstancedMesh;
+    const other = await venusScene.load(context);
+    expect(scene.npcSpawns).toEqual(other.npcSpawns);
+    const ra = scene.root.getObjectByName("rocks") as InstancedMesh, rb = other.root.getObjectByName("rocks") as InstancedMesh;
     expect(Array.from(ra.instanceMatrix.array)).toEqual(Array.from(rb.instanceMatrix.array));
-    a.dispose(); b.dispose();
+    other.dispose();
   });
 });
