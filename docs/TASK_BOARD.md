@@ -87,17 +87,17 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | ID | Tarea | Responsable | Depende de |
 |---|---|---|---|
 | F4-01 | Seis avatares definitivos (diversidad real) sobre el rig común — HECHA (6 pieles, 6 trajes; ≤554 tris; en el manifiesto) | character-artist | PIPELINE |
-| F4-02 | Diseño final del robot y 5+ variantes con piezas | character-artist | F1-04a |
+| F4-02 | Diseño final del robot y 5+ variantes (GLB completos, ADR-010) — EN CURSO en `wt/f4-02` | character-artist | F1-04a |
 | F5-01 | Plataforma atmosférica común para gigantes — HECHA; Júpiter, Saturno, Urano y Neptuno registrados (framing 5/5 cada uno) | environment-artist | F3-02 |
 | F5-02 | Escenarios de Mercurio, Venus y Tierra — HECHA (registrados; framing 5/5 cada uno) | environment-artist ×3 | F3-02 |
 | F6-01 | Contenido de los 7 planetas restantes + revisión — HECHA: 8/8 planetas, 40 NPC, 40 preguntas aprobadas por revisión independiente | science-author ×N → science-reviewer | esquema |
-| F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012) | ui-engineer | F3-01 |
+| F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012, ADR-010) — EN CURSO en `wt/f7-01` | ui-engineer | F3-01 |
 | F8-01 | Música de los 7 planetas restantes — HECHA (14/14 PASS, determinista) | audio-designer | F1-03 |
 | D-015 | Overlay de depuración | game-engineer | — |
 | D-016 | Alto | En Júpiter el encuadre de conversación falla para los 5 NPC (`framingReport.passes=false`; solape 0,6–1 o NPC fuera del 60 % superior): los props de la plataforma y el avatar tapan al robot | game-engineer | Cerrado en motor (framing 20/20 Marte+Júpiter, 2 resoluciones); E2E multi-planeta pendiente (D-018) |
 | D-017 | Medio | Júpiter: frame medio ≫ p95 (58 ms frente a 17,7 ms en el navegador integrado) → picos puntuales; medir en Chrome real y eliminar los tirones | game-engineer | Cerrado (Chrome: media 16,67 ms, máx 17,8 ms en Júpiter y Marte) |
 | D-018 | Alto | `main` en rojo (14 E2E): (1) el escaneo de URLs trata como externas las URLs de fuentes citadas en el contenido; (2) `vertical-slice.spec.ts` asume que solo Marte está habilitado; (3) el test de encuadre multi-planeta agota el tiempo en `quickStart` | qa-engineer (+ game-engineer si (3) es del motor) | Cerrado (E2E data-driven; 47–48/48 en 3 ejecuciones; resto = D-021) |
-| D-019 | Medio | Encuadre de conversación en plataformas: cumple las métricas pero elige vistas casi cenitales (solo cubierta, sin cielo/anillos; avatar bajo la ventana de preguntas). Añadir criterio estético: inclinación máxima de cámara y horizonte/cielo visible | game-engineer | EN CURSO — WIP en `wt/d019` (`d54a1bf`), E2E aún en rojo |
+| D-019 | Medio | Encuadre de conversación en plataformas: cumple las métricas pero elige vistas casi cenitales (solo cubierta, sin cielo/anillos; avatar bajo la ventana de preguntas). Añadir criterio estético: inclinación máxima de cámara y horizonte/cielo visible | game-engineer | EN CURSO — relanzado 2026-12-12 en `wt/d019` (rebasada sobre `main`) |
 | D-020 | Bajo | Propuestas de parámetros para `_giant-platform`: `moons`, opacidad por banda de anillos, inclinación de cámara | environment-artist | Abierto |
 | D-021 | Medio | Encuadre en Venus `venus-npc-04` a 1920×1080 (Chromium): `lineOfSightClear:false`, solape 0,24 en 2 de 3 ejecuciones. Reproducido en `main` `22cf83a` también en Firefox 1366×768 (solape 0,24) | game-engineer | EN CURSO (con D-019, rama `wt/d019`) |
 | D-022 | Bajo | `tests/unit/scenes/mercury-scene.test.ts`: la primera carga tarda ~5 s y agota el tiempo bajo carga | qa-engineer | Abierto |

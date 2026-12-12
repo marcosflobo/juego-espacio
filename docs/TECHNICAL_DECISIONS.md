@@ -64,6 +64,11 @@ Un `content.json` por planeta (`data/content/<id>/`) validado con JSON Schema y 
 
 Las tres respuestas se barajan una vez por NPC y partida, y el orden se mantiene en cada reintento (D10).
 
+## ADR-010 · Mapa del Sistema Solar y variantes de robot — Aceptada (2026-12-12)
+
+- El mapa (F7-01) y la portada voxel los implementa `ui-engineer` en `src/scenes/map/` con su **propio** `WebGLRenderer` sobre un canvas del overlay de UI. Solo existe en `landing` y `planet-select`; al salir se libera (`dispose` + `forceContextLoss`). Sin cambios en `src/engine` ni en los contratos; los textos salen de `data/`.
+- Las variantes de robot (F4-02) son GLB **completos** sobre el rig común (mismas articulaciones y clips de `robot-animations.glb`), con cabeza, pantalla y accesorios integrados en la malla. No se montan piezas por socket en tiempo de ejecución. Se conservan los ids `robot-red|ochre|white|teal|blue` referenciados por el contenido; el recoloreado por paleta sigue aplicándose en el motor.
+
 ## Resultados de validación de la Fase 0 (2026-12-10)
 
 | Validación | Resultado | Evidencia |
