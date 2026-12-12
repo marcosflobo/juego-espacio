@@ -8,10 +8,20 @@ export interface SolarMapPlanet {
   available: boolean;
 }
 
+export interface ProjectedCircle {
+  id: PlanetId;
+  x: number;
+  y: number;
+  r: number;
+}
+
 export interface SolarMapMetrics {
   fps: number;
   drawCalls: number;
   triangles: number;
+  canvas: { width: number; height: number };
+  planets: ProjectedCircle[];
+  sun: { x: number; y: number; r: number } | null;
 }
 
 export interface SolarMapCallbacks {
@@ -32,17 +42,16 @@ interface PlanetVisual {
   id: PlanetId;
   root: THREE.Object3D;
   mesh: THREE.InstancedMesh;
-  bodyRadius: number;
-  bodyScale: number;
   halo: THREE.Mesh;
   labelText: string;
-  labelAnchor: THREE.Vector3;
   available: boolean;
   basePosition: THREE.Vector3;
-  orbitRadius: number;
   orbitAngle: number;
   orbitSpeed: number;
   rotationSpeed: number;
+  bodyRadius: number;
+  bodyScale: number;
+  radiusMultiplier: number;
   targetScale: number;
 }
 
@@ -50,16 +59,24 @@ const PLANET_ORDER: readonly PlanetId[] = ['mercury', 'venus', 'earth', 'mars', 
 
 const PLANET_CONFIG: Record<
   PlanetId,
-  { voxelRadius: number; color: number; bodyScale: number; orbitRadius: number; orbitSpeed: number; rotationSpeed: number; style: 'solid' | 'jupiter' | 'earth' }
+  {
+    voxelRadius: number;
+    color: number;
+    bodyScale: number;
+    orbitSpeed: number;
+    rotationSpeed: number;
+    radiusMultiplier: number;
+    style: 'solid' | 'earth' | 'jupiter';
+  }
 > = {
-  mercury: { voxelRadius: 2, color: 0xb8a287, bodyScale: 0.52, orbitRadius: 7.5, orbitSpeed: 0.9, rotationSpeed: 1.3, style: 'solid' },
-  venus: { voxelRadius: 2, color: 0xe8b88f, bodyScale: 0.62, orbitRadius: 10.1, orbitSpeed: 0.78, rotationSpeed: 1.05, style: 'solid' },
-  earth: { voxelRadius: 2, color: 0x4ea2e8, bodyScale: 0.66, orbitRadius: 12.8, orbitSpeed: 0.65, rotationSpeed: 1.35, style: 'earth' },
-  mars: { voxelRadius: 2, color: 0xcf6648, bodyScale: 0.57, orbitRadius: 15.3, orbitSpeed: 0.57, rotationSpeed: 1.22, style: 'solid' },
-  jupiter: { voxelRadius: 3, color: 0xcda079, bodyScale: 0.9, orbitRadius: 18.3, orbitSpeed: 0.42, rotationSpeed: 1.8, style: 'jupiter' },
-  saturn: { voxelRadius: 3, color: 0xe4c886, bodyScale: 0.84, orbitRadius: 22.2, orbitSpeed: 0.34, rotationSpeed: 1.55, style: 'solid' },
-  uranus: { voxelRadius: 3, color: 0x8cd8d7, bodyScale: 0.74, orbitRadius: 25.9, orbitSpeed: 0.26, rotationSpeed: 1.12, style: 'solid' },
-  neptune: { voxelRadius: 3, color: 0x5c74dd, bodyScale: 0.73, orbitRadius: 29.7, orbitSpeed: 0.22, rotationSpeed: 1.09, style: 'solid' },
+  mercury: { voxelRadius: 2, color: 0xb9a38b, bodyScale: 0.58, orbitSpeed: 0.72, rotationSpeed: 1.3, radiusMultiplier: 1, style: 'solid' },
+  venus: { voxelRadius: 2, color: 0xe7b48b, bodyScale: 0.62, orbitSpeed: 0.65, rotationSpeed: 1.12, radiusMultiplier: 1, style: 'solid' },
+  earth: { voxelRadius: 2, color: 0x4ea2e8, bodyScale: 0.66, orbitSpeed: 0.62, rotationSpeed: 1.24, radiusMultiplier: 1, style: 'earth' },
+  mars: { voxelRadius: 2, color: 0xcb6548, bodyScale: 0.6, orbitSpeed: 0.59, rotationSpeed: 1.11, radiusMultiplier: 1, style: 'solid' },
+  jupiter: { voxelRadius: 3, color: 0xcd9f77, bodyScale: 0.82, orbitSpeed: 0.5, rotationSpeed: 1.02, radiusMultiplier: 1, style: 'jupiter' },
+  saturn: { voxelRadius: 3, color: 0xe4c887, bodyScale: 0.76, orbitSpeed: 0.46, rotationSpeed: 1.04, radiusMultiplier: 1.42, style: 'solid' },
+  uranus: { voxelRadius: 3, color: 0x8dd8d8, bodyScale: 0.68, orbitSpeed: 0.41, rotationSpeed: 1, radiusMultiplier: 1, style: 'solid' },
+  neptune: { voxelRadius: 3, color: 0x5c75dd, bodyScale: 0.67, orbitSpeed: 0.37, rotationSpeed: 0.98, radiusMultiplier: 1, style: 'solid' },
 };
 
 const SUN_COLOR = 0xffc15e;
@@ -84,6 +101,11 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   const canvas = document.createElement('canvas');
   canvas.className = 'ui-solar-map-canvas';
   mapRoot.append(canvas);
+
+  const label = document.createElement('div');
+  label.className = 'ui-map-planet-label';
+  label.hidden = true;
+  mapRoot.append(label);
   root.append(mapRoot);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -92,19 +114,25 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 180);
-  camera.position.set(2.5, 18, 30);
-  camera.lookAt(2, 0, 0);
+  camera.position.set(1.8, 18.5, 33);
+  camera.lookAt(3.2, 0, -6.5);
 
-  const ambient = new THREE.AmbientLight(0xbcd2ff, 0.75);
+  const ambient = new THREE.AmbientLight(0xb9d1ff, 0.78);
   const keyLight = new THREE.DirectionalLight(0xffddb4, 1.15);
-  keyLight.position.set(11, 16, 8);
+  keyLight.position.set(13, 16, 8);
   scene.add(ambient, keyLight);
 
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2(10, 10);
+  const starField = createStarField();
+  scene.add(starField.points);
+
+  const beltRoot = new THREE.Object3D();
+  const asteroidBelt = createAsteroidBelt();
+  beltRoot.add(asteroidBelt);
+  scene.add(beltRoot);
+
+  const trackedGeometries = new Set<THREE.BufferGeometry>([starField.geometry, asteroidBelt.geometry]);
+  const trackedMaterials = new Set<THREE.Material>([starField.material, asteroidBelt.material as THREE.Material]);
   const disposers: Array<() => void> = [];
-  const trackedGeometries = new Set<THREE.BufferGeometry>();
-  const trackedMaterials = new Set<THREE.Material>();
 
   const registerMesh = (mesh: THREE.Mesh | THREE.InstancedMesh): void => {
     trackedGeometries.add(mesh.geometry);
@@ -115,16 +143,12 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     }
   };
 
-  addStarField(scene, registerMesh);
-  addAsteroidBelt(scene, registerMesh);
-
   const visualsById = new Map<PlanetId, PlanetVisual>();
   const pickables: THREE.Object3D[] = [];
 
   const sunRoot = new THREE.Object3D();
-  sunRoot.position.set(-20.5, 3.1, -3.2);
   const sun = createVoxelBody(6, SUN_COLOR, 'solid');
-  sun.scale.setScalar(1.45);
+  sun.scale.setScalar(1.12);
   sunRoot.add(sun);
   scene.add(sunRoot);
   registerMesh(sun);
@@ -134,54 +158,62 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     const planet = planets.find((entry) => entry.id === id);
     if (!planet) continue;
 
-    const planetRoot = new THREE.Object3D();
+    const rootNode = new THREE.Object3D();
     const body = createVoxelBody(config.voxelRadius, config.color, config.style);
+    body.scale.setScalar(config.bodyScale);
+
     const halo = new THREE.Mesh(
-      new THREE.RingGeometry(config.voxelRadius * 0.85, config.voxelRadius * 1.35, 40),
-      new THREE.MeshBasicMaterial({ color: 0xffde9f, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.RingGeometry(config.voxelRadius * 0.95, config.voxelRadius * 1.42, 42),
+      new THREE.MeshBasicMaterial({ color: 0xffe6b8, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
     );
     halo.rotation.x = Math.PI * 0.5;
-    body.scale.setScalar(config.bodyScale);
     halo.scale.setScalar(config.bodyScale);
-    planetRoot.add(halo, body);
-    scene.add(planetRoot);
-
-    registerMesh(body);
-    registerMesh(halo);
-
-    const basePosition = new THREE.Vector3(-15 + index * 4.85, index % 2 === 0 ? 0.5 : -0.1, -5 + Math.sin(index * 0.65) * 0.85);
-    planetRoot.position.copy(basePosition);
+    rootNode.add(halo, body);
 
     if (id === 'saturn') {
       const saturnRing = createSaturnRing(config.voxelRadius);
       saturnRing.scale.setScalar(config.bodyScale);
-      planetRoot.add(saturnRing);
+      rootNode.add(saturnRing);
       registerMesh(saturnRing);
     }
-    if (id === 'uranus') {
-      body.rotation.z = THREE.MathUtils.degToRad(98);
-    }
+    if (id === 'uranus') body.rotation.z = THREE.MathUtils.degToRad(98);
+
+    scene.add(rootNode);
+    registerMesh(body);
+    registerMesh(halo);
 
     const visual: PlanetVisual = {
       id,
-      root: planetRoot,
+      root: rootNode,
       mesh: body,
-      bodyRadius: config.voxelRadius,
-      bodyScale: config.bodyScale,
       halo,
       labelText: options.planetLabel(id),
-      labelAnchor: new THREE.Vector3(),
       available: planet.available,
-      basePosition,
-      orbitRadius: config.orbitRadius,
-      orbitAngle: index * 0.68,
+      basePosition: new THREE.Vector3(-15 + index * 4.8, 0, -6),
+      orbitAngle: index * 0.7,
       orbitSpeed: config.orbitSpeed,
       rotationSpeed: config.rotationSpeed,
+      bodyRadius: config.voxelRadius,
+      bodyScale: config.bodyScale,
+      radiusMultiplier: config.radiusMultiplier,
       targetScale: 1,
     };
     visualsById.set(id, visual);
     pickables.push(body);
   }
+
+  const pointerRaycaster = new THREE.Raycaster();
+  const layoutRaycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2(10, 10);
+  const ndcPoint = new THREE.Vector2();
+  const layoutPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const layoutHit = new THREE.Vector3();
+  const tempWorld = new THREE.Vector3();
+  const tempRight = new THREE.Vector3();
+  const tempProjected = new THREE.Vector3();
+  const tempProjectedEdge = new THREE.Vector3();
+  const projectedPlanets: ProjectedCircle[] = [];
+  let projectedSun: { x: number; y: number; r: number } | null = null;
 
   let mode: SolarMapMode = options.mode;
   let rafId = 0;
@@ -190,43 +222,56 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   let hoveredId: PlanetId | null = null;
   let focusedId: PlanetId | null = null;
   let fps = 0;
-  let sampleFrames = 0;
-  let sampleStart = performance.now();
   let drawCalls = 0;
   let triangles = 0;
+  let sampleFrames = 0;
+  let sampleStart = performance.now();
 
-  const label = document.createElement('div');
-  label.className = 'ui-map-planet-label';
-  label.hidden = true;
-  mapRoot.append(label);
-  const labelWorld = new THREE.Vector3();
-  const labelScreen = new THREE.Vector3();
+  const updateLayout = (): void => {
+    const visuals = PLANET_ORDER.map((id) => visualsById.get(id)).filter((entry): entry is PlanetVisual => Boolean(entry));
+    if (visuals.length === 0) return;
+    const left = -0.66;
+    const right = 0.8;
+    const rowY = mode === 'landing' ? 0.11 : 0.14;
+    for (const [index, visual] of visuals.entries()) {
+      const t = visuals.length <= 1 ? 0 : index / (visuals.length - 1);
+      const ndcX = left + (right - left) * t;
+      const point = pointOnGroundFromNdc(ndcX, rowY);
+      if (!point) continue;
+      visual.basePosition.copy(point);
+      visual.basePosition.z += Math.sin(index * 0.6) * 0.46;
+      visual.basePosition.y = 0.18 + (index % 2 === 0 ? 0.06 : -0.02);
+      if (mode === 'planet-select') visual.root.position.copy(visual.basePosition);
+    }
 
-  const syncModeInteractivity = (): void => {
-    mapRoot.dataset.mode = mode;
-    mapRoot.tabIndex = mode === 'planet-select' ? 0 : -1;
-    mapRoot.setAttribute('aria-hidden', mode === 'landing' ? 'true' : 'false');
-    mapRoot.style.pointerEvents = mode === 'planet-select' ? 'auto' : 'none';
-    if (mode === 'landing') label.hidden = true;
+    const mars = visualsById.get('mars');
+    const jupiter = visualsById.get('jupiter');
+    if (mars && jupiter) {
+      beltRoot.position.copy(mars.basePosition).lerp(jupiter.basePosition, 0.5);
+      beltRoot.position.y = -0.12;
+      beltRoot.position.z -= 0.32;
+    }
+
+    const sunAnchor = pointOnGroundFromNdc(-1.2, 0.09);
+    if (sunAnchor) {
+      sunRoot.position.copy(sunAnchor);
+      sunRoot.position.y = 3.15;
+      sunRoot.position.z -= 3.1;
+    }
   };
 
-  const setHover = (planetId: PlanetId | null): void => {
-    if (hoveredId === planetId) return;
-    hoveredId = planetId;
-    options.onHoverChange?.(planetId);
-  };
-
-  const highlightId = (): PlanetId | null => hoveredId ?? focusedId;
+  const highlightId = (): PlanetId | null => (mode === 'planet-select' ? hoveredId ?? focusedId : null);
 
   const refreshHighlights = (): void => {
-    const activeId = mode === 'planet-select' ? highlightId() : null;
+    const activeId = highlightId();
     for (const visual of visualsById.values()) {
-      const isActive = visual.id === activeId;
-      visual.targetScale = isActive ? 1.15 : 1;
+      const active = visual.id === activeId;
+      visual.targetScale = active ? 1.15 : 1;
       const haloMaterial = visual.halo.material as THREE.MeshBasicMaterial;
-      haloMaterial.opacity = isActive ? 0.85 : 0;
-      haloMaterial.color.setHex(visual.available ? 0xffe6b8 : 0x8c98b6);
+      haloMaterial.opacity = active ? 0.86 : 0;
+      haloMaterial.color.setHex(visual.available ? 0xffe6b8 : 0x8b9ab9);
     }
+
     if (!activeId) {
       label.hidden = true;
       return;
@@ -237,56 +282,61 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     label.hidden = false;
   };
 
+  const setHover = (planetId: PlanetId | null): void => {
+    if (hoveredId === planetId) return;
+    hoveredId = planetId;
+    options.onHoverChange?.(planetId);
+    refreshHighlights();
+  };
+
   const updateHoverFromPointer = (): void => {
     if (mode !== 'planet-select') return;
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(pickables, false);
-    const top = hits[0];
-    if (!top || !(top.object instanceof THREE.InstancedMesh)) {
+    pointerRaycaster.setFromCamera(pointer, camera);
+    const hit = pointerRaycaster.intersectObjects(pickables, false)[0];
+    if (!hit || !(hit.object instanceof THREE.InstancedMesh)) {
       setHover(null);
-      refreshHighlights();
       return;
     }
-    const id = [...visualsById.values()].find((entry) => entry.mesh === top.object)?.id ?? null;
-    setHover(id);
+    const id = [...visualsById.values()].find((visual) => visual.mesh === hit.object)?.id ?? null;
     if (id) focusedId = id;
-    refreshHighlights();
+    setHover(id);
   };
 
-  const getPointer = (event: PointerEvent): void => {
-    const bounds = canvas.getBoundingClientRect();
-    if (bounds.width <= 0 || bounds.height <= 0) return;
-    pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-    pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
-  };
-
-  const onPointerMove = (event: PointerEvent): void => {
-    getPointer(event);
-    updateHoverFromPointer();
-  };
-
-  const onPointerLeave = (): void => {
-    setHover(null);
-    refreshHighlights();
-  };
-
-  const onClick = (): void => {
-    const selected = hoveredId ?? focusedId;
-    if (!selected) return;
-    if (!visualsById.get(selected)?.available) return;
-    options.onActivate?.(selected);
+  const syncModeInteractivity = (): void => {
+    mapRoot.dataset.mode = mode;
+    mapRoot.tabIndex = mode === 'planet-select' ? 0 : -1;
+    mapRoot.setAttribute('aria-hidden', mode === 'landing' ? 'true' : 'false');
+    mapRoot.style.pointerEvents = mode === 'planet-select' ? 'auto' : 'none';
+    if (mode === 'landing') label.hidden = true;
   };
 
   const selectStep = (step: 1 | -1): PlanetId => {
-    const ids = PLANET_ORDER;
-    const currentIndex = focusedId ? ids.indexOf(focusedId) : -1;
-    const base = currentIndex < 0 ? (step === 1 ? 0 : ids.length - 1) : (currentIndex + step + ids.length) % ids.length;
-    focusedId = ids[base] ?? ids[0]!;
+    const currentIndex = focusedId ? PLANET_ORDER.indexOf(focusedId) : -1;
+    const nextIndex = currentIndex < 0 ? (step === 1 ? 0 : PLANET_ORDER.length - 1) : (currentIndex + step + PLANET_ORDER.length) % PLANET_ORDER.length;
+    focusedId = PLANET_ORDER[nextIndex] ?? PLANET_ORDER[0]!;
     options.onFocusChange?.(focusedId);
     refreshHighlights();
     return focusedId;
   };
 
+  const onPointerMove = (event: PointerEvent): void => {
+    const bounds = canvas.getBoundingClientRect();
+    pointer.x = ((event.clientX - bounds.left) / Math.max(1, bounds.width)) * 2 - 1;
+    pointer.y = -((event.clientY - bounds.top) / Math.max(1, bounds.height)) * 2 + 1;
+    updateHoverFromPointer();
+  };
+  const onPointerLeave = (): void => setHover(null);
+  const onClick = (): void => {
+    const selected = hoveredId ?? focusedId;
+    if (!selected || !visualsById.get(selected)?.available) return;
+    options.onActivate?.(selected);
+  };
+  const onFocus = (): void => {
+    if (mode !== 'planet-select') return;
+    if (!focusedId) focusedId = PLANET_ORDER[0]!;
+    options.onFocusChange?.(focusedId);
+    refreshHighlights();
+  };
   const onKeyDown = (event: KeyboardEvent): void => {
     if (mode !== 'planet-select') return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
@@ -301,30 +351,23 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     }
     if (event.key === 'Enter' || event.key === ' ') {
       const selected = focusedId ?? hoveredId;
-      if (!selected) return;
+      if (!selected || !visualsById.get(selected)?.available) return;
       event.preventDefault();
-      if (visualsById.get(selected)?.available) options.onActivate?.(selected);
+      options.onActivate?.(selected);
     }
-  };
-
-  const onFocus = (): void => {
-    if (mode !== 'planet-select') return;
-    if (!focusedId) focusedId = PLANET_ORDER[0]!;
-    options.onFocusChange?.(focusedId);
-    refreshHighlights();
   };
 
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerleave', onPointerLeave);
   canvas.addEventListener('click', onClick);
-  mapRoot.addEventListener('keydown', onKeyDown);
   mapRoot.addEventListener('focus', onFocus);
+  mapRoot.addEventListener('keydown', onKeyDown);
   disposers.push(
     () => canvas.removeEventListener('pointermove', onPointerMove),
     () => canvas.removeEventListener('pointerleave', onPointerLeave),
     () => canvas.removeEventListener('click', onClick),
-    () => mapRoot.removeEventListener('keydown', onKeyDown),
     () => mapRoot.removeEventListener('focus', onFocus),
+    () => mapRoot.removeEventListener('keydown', onKeyDown),
   );
 
   const resize = (): void => {
@@ -333,9 +376,10 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    updateLayout();
   };
   resize();
-  const resizeObserver = new ResizeObserver(() => resize());
+  const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(mapRoot);
   disposers.push(() => resizeObserver.disconnect());
 
@@ -345,26 +389,28 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     lastTime = now;
     const motion = reducedMotion ? 0.2 : 1;
     const smooth = reducedMotion ? 1 : 1 - Math.exp(-10 * dt);
-    sunRoot.rotation.y += dt * 0.08 * motion;
 
+    sunRoot.rotation.y += dt * 0.1 * motion;
+
+    let visualIndex = 0;
     for (const visual of visualsById.values()) {
       if (mode === 'landing') {
-        visual.orbitAngle += dt * visual.orbitSpeed * 0.45 * motion;
+        visual.orbitAngle += dt * visual.orbitSpeed * 0.42 * motion;
         visual.root.position.set(
-          sunRoot.position.x + Math.cos(visual.orbitAngle) * visual.orbitRadius,
-          visual.basePosition.y + 0.2 * Math.sin(visual.orbitAngle * 1.3),
-          sunRoot.position.z + Math.sin(visual.orbitAngle) * visual.orbitRadius * 0.42,
+          visual.basePosition.x + Math.cos(visual.orbitAngle) * 0.38,
+          visual.basePosition.y + Math.sin(visual.orbitAngle * 1.3) * 0.16,
+          visual.basePosition.z + Math.sin(visual.orbitAngle) * 0.32,
         );
       } else {
         visual.root.position.lerp(visual.basePosition, smooth);
       }
 
       visual.mesh.rotation.y += dt * visual.rotationSpeed * motion;
-      const target = visual.targetScale;
-      const current = visual.mesh.scale.x;
-      const next = reducedMotion ? target : current + (target - current) * Math.min(1, dt * 10);
+      const next = reducedMotion ? visual.targetScale : visual.mesh.scale.x / visual.bodyScale + (visual.targetScale - visual.mesh.scale.x / visual.bodyScale) * Math.min(1, dt * 10);
       visual.mesh.scale.setScalar(next * visual.bodyScale);
       visual.halo.scale.setScalar(next * visual.bodyScale);
+      if (visualIndex === 0 && mode === 'planet-select' && !focusedId && !hoveredId) focusedId = visual.id;
+      visualIndex += 1;
     }
 
     renderer.render(scene, camera);
@@ -378,30 +424,67 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
       sampleStart = now;
     }
 
-    const activeId = mode === 'planet-select' ? highlightId() : null;
-    if (activeId) {
-      const active = visualsById.get(activeId);
-      if (active) {
-        labelWorld.set(0, active.bodyRadius * active.bodyScale * 1.55, 0);
-        active.root.localToWorld(labelWorld);
-        labelScreen.copy(labelWorld).project(camera);
-        const visible = labelScreen.z <= 1 && labelScreen.z >= -1;
-        if (visible) {
-          const x = (labelScreen.x * 0.5 + 0.5) * canvas.clientWidth;
-          const y = (-labelScreen.y * 0.5 + 0.5) * canvas.clientHeight;
-          label.style.left = `${x}px`;
-          label.style.top = `${y}px`;
-          label.hidden = false;
-        } else {
-          label.hidden = true;
-        }
-      }
-    }
+    updateProjectedMetrics();
+    updateFloatingLabel();
 
-    if (!disposed) rafId = window.requestAnimationFrame(tick);
+    rafId = window.requestAnimationFrame(tick);
   };
 
+  const updateProjectedMetrics = (): void => {
+    projectedPlanets.length = 0;
+    for (const id of PLANET_ORDER) {
+      const visual = visualsById.get(id);
+      if (!visual) continue;
+      const scaleFactor = visual.mesh.scale.x / visual.bodyScale;
+      const circle = projectCircle(visual.root.getWorldPosition(tempWorld), visual.bodyRadius * visual.bodyScale * visual.radiusMultiplier * scaleFactor);
+      if (circle) projectedPlanets.push({ id, ...circle });
+    }
+    const sunCircle = projectCircle(sunRoot.getWorldPosition(tempWorld), 6 * 1.12);
+    projectedSun = sunCircle ? { ...sunCircle } : null;
+  };
+
+  const updateFloatingLabel = (): void => {
+    const activeId = highlightId();
+    if (!activeId) {
+      label.hidden = true;
+      return;
+    }
+    const visual = visualsById.get(activeId);
+    if (!visual) return;
+    const scaleFactor = visual.mesh.scale.x / visual.bodyScale;
+    const projected = projectCircle(visual.root.getWorldPosition(tempWorld), visual.bodyRadius * visual.bodyScale * scaleFactor);
+    if (!projected) {
+      label.hidden = true;
+      return;
+    }
+    label.style.left = `${projected.x}px`;
+    label.style.top = `${projected.y - projected.r - 8}px`;
+    label.hidden = false;
+  };
+
+  function pointOnGroundFromNdc(x: number, y: number): THREE.Vector3 | null {
+    ndcPoint.set(x, y);
+    layoutRaycaster.setFromCamera(ndcPoint, camera);
+    return layoutRaycaster.ray.intersectPlane(layoutPlane, layoutHit) ? layoutHit.clone() : null;
+  }
+
+  function projectCircle(center: THREE.Vector3, radiusWorld: number): { x: number; y: number; r: number } | null {
+    tempProjected.copy(center).project(camera);
+    if (tempProjected.z < -1 || tempProjected.z > 1) return null;
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    const x = (tempProjected.x * 0.5 + 0.5) * width;
+    const y = (-tempProjected.y * 0.5 + 0.5) * height;
+    tempRight.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    tempProjectedEdge.copy(center).addScaledVector(tempRight, radiusWorld).project(camera);
+    const edgeX = (tempProjectedEdge.x * 0.5 + 0.5) * width;
+    const edgeY = (-tempProjectedEdge.y * 0.5 + 0.5) * height;
+    const r = Math.max(1, Math.hypot(edgeX - x, edgeY - y));
+    return { x, y, r };
+  }
+
   syncModeInteractivity();
+  updateLayout();
   refreshHighlights();
   rafId = window.requestAnimationFrame(tick);
 
@@ -411,8 +494,9 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
       if (mode === nextMode) return;
       mode = nextMode;
       hoveredId = null;
-      refreshHighlights();
+      updateLayout();
       syncModeInteractivity();
+      refreshHighlights();
     },
     setFocusedPlanet(planetId: PlanetId | null): void {
       focusedId = planetId;
@@ -423,22 +507,25 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
     },
     activateFocusedPlanet(): void {
       const selected = focusedId ?? hoveredId;
-      if (!selected) return;
-      if (!visualsById.get(selected)?.available) return;
+      if (!selected || !visualsById.get(selected)?.available) return;
       options.onActivate?.(selected);
     },
     getFocusedPlanet(): PlanetId | null {
       return focusedId;
     },
     getMetrics(): SolarMapMetrics {
-      return { fps, drawCalls, triangles };
+      return {
+        fps,
+        drawCalls,
+        triangles,
+        canvas: { width: canvas.clientWidth, height: canvas.clientHeight },
+        planets: projectedPlanets.map((entry) => ({ ...entry })),
+        sun: projectedSun ? { ...projectedSun } : null,
+      };
     },
     dispose(): void {
       disposed = true;
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
+      window.cancelAnimationFrame(rafId);
       for (const dispose of disposers) dispose();
       for (const geometry of trackedGeometries) geometry.dispose();
       for (const material of trackedMaterials) material.dispose();
@@ -449,28 +536,25 @@ export function createSolarMapScene(options: SolarMapSceneOptions): SolarMapScen
   };
 }
 
-function createVoxelBody(radius: number, color: number, style: 'solid' | 'jupiter' | 'earth'): THREE.InstancedMesh {
+function createVoxelBody(radius: number, color: number, style: 'solid' | 'earth' | 'jupiter'): THREE.InstancedMesh {
   const points = voxelSpherePoints(radius);
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const material = new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0.04, flatShading: true });
   const mesh = new THREE.InstancedMesh(geometry, material, points.length);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const matrix = new THREE.Matrix4();
-  const colorMixer = new THREE.Color(color);
-  const stripeA = new THREE.Color(0xe4c49f);
-  const stripeB = new THREE.Color(0xb6845f);
-  const ocean = new THREE.Color(0x4ea2e8);
-  const land = new THREE.Color(0x6ecb7d);
+  const base = new THREE.Color(color);
+  const jupA = new THREE.Color(0xe4c49f);
+  const jupB = new THREE.Color(0xb6845f);
+  const earthOcean = new THREE.Color(0x4ea2e8);
+  const earthLand = new THREE.Color(0x6ecb7d);
   for (const [index, point] of points.entries()) {
     matrix.makeTranslation(point.x, point.y, point.z);
     mesh.setMatrixAt(index, matrix);
     const shade = 0.84 + ((index % 7) / 7) * 0.28;
-    let tint = colorMixer.clone();
-    if (style === 'jupiter') {
-      tint = (Math.abs(point.y) % 2 === 0 ? stripeA : stripeB).clone();
-    } else if (style === 'earth') {
-      tint = (point.x + point.z + point.y) % 3 === 0 ? land.clone() : ocean.clone();
-    }
+    let tint = base.clone();
+    if (style === 'jupiter') tint = (Math.abs(point.y) % 2 === 0 ? jupA : jupB).clone();
+    if (style === 'earth') tint = (point.x + point.y + point.z) % 3 === 0 ? earthLand.clone() : earthOcean.clone();
     mesh.setColorAt(index, tint.multiplyScalar(shade));
   }
   mesh.instanceColor!.needsUpdate = true;
@@ -478,9 +562,9 @@ function createVoxelBody(radius: number, color: number, style: 'solid' | 'jupite
 }
 
 function createSaturnRing(radius: number): THREE.InstancedMesh {
-  const count = 72;
-  const geometry = new THREE.BoxGeometry(0.58, 0.12, 0.28);
-  const material = new THREE.MeshStandardMaterial({ color: 0xe7d6a5, roughness: 0.95, metalness: 0.01, flatShading: true });
+  const count = 84;
+  const geometry = new THREE.BoxGeometry(0.5, 0.1, 0.22);
+  const material = new THREE.MeshStandardMaterial({ color: 0xe9d8a9, roughness: 0.95, metalness: 0.01, flatShading: true });
   const ring = new THREE.InstancedMesh(geometry, material, count);
   const matrix = new THREE.Matrix4();
   const position = new THREE.Vector3();
@@ -489,37 +573,32 @@ function createSaturnRing(radius: number): THREE.InstancedMesh {
   const up = new THREE.Vector3(0, 1, 0);
   for (let index = 0; index < count; index += 1) {
     const angle = (index / count) * Math.PI * 2;
-    position.set(Math.cos(angle) * radius * 1.9, 0, Math.sin(angle) * radius * 1.9);
+    position.set(Math.cos(angle) * radius * 1.35, 0, Math.sin(angle) * radius * 1.35);
     quaternion.setFromAxisAngle(up, angle);
     matrix.compose(position, quaternion, scale);
     ring.setMatrixAt(index, matrix);
   }
-  ring.rotation.x = THREE.MathUtils.degToRad(12);
+  ring.rotation.x = THREE.MathUtils.degToRad(13);
   return ring;
 }
 
-function addStarField(scene: THREE.Scene, registerMesh: (mesh: THREE.Mesh | THREE.InstancedMesh) => void): void {
+function createStarField(): { points: THREE.Points; geometry: THREE.BufferGeometry; material: THREE.PointsMaterial } {
   const count = 220;
   const positions = new Float32Array(count * 3);
   for (let index = 0; index < count; index += 1) {
-    const x = THREE.MathUtils.randFloatSpread(120);
-    const y = THREE.MathUtils.randFloatSpread(70);
-    const z = THREE.MathUtils.randFloatSpread(120);
-    positions[index * 3] = x;
-    positions[index * 3 + 1] = y;
-    positions[index * 3 + 2] = z;
+    positions[index * 3] = THREE.MathUtils.randFloatSpread(140);
+    positions[index * 3 + 1] = THREE.MathUtils.randFloatSpread(76);
+    positions[index * 3 + 2] = THREE.MathUtils.randFloatSpread(140);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const material = new THREE.PointsMaterial({ size: 0.23, color: 0xf3f8ff, transparent: true, opacity: 0.75 });
-  const points = new THREE.Points(geometry, material);
-  scene.add(points);
-  registerMesh(points as unknown as THREE.Mesh);
+  const material = new THREE.PointsMaterial({ size: 0.22, color: 0xf3f8ff, transparent: true, opacity: 0.72 });
+  return { points: new THREE.Points(geometry, material), geometry, material };
 }
 
-function addAsteroidBelt(scene: THREE.Scene, registerMesh: (mesh: THREE.Mesh | THREE.InstancedMesh) => void): void {
-  const count = 96;
-  const geometry = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+function createAsteroidBelt(): THREE.InstancedMesh {
+  const count = 88;
+  const geometry = new THREE.BoxGeometry(0.14, 0.14, 0.14);
   const material = new THREE.MeshStandardMaterial({ color: 0x8b8da6, roughness: 1, metalness: 0.01, flatShading: true });
   const belt = new THREE.InstancedMesh(geometry, material, count);
   const matrix = new THREE.Matrix4();
@@ -527,20 +606,17 @@ function addAsteroidBelt(scene: THREE.Scene, registerMesh: (mesh: THREE.Mesh | T
   const quaternion = new THREE.Quaternion();
   const scale = new THREE.Vector3();
   const axis = new THREE.Vector3(0, 1, 0);
-  const centerX = 0.9;
-  const centerZ = -2.7;
   for (let index = 0; index < count; index += 1) {
     const angle = (index / count) * Math.PI * 2;
-    const radius = 4.6 + (index % 7) * 0.2;
-    position.set(centerX + Math.cos(angle) * radius, THREE.MathUtils.randFloatSpread(0.35), centerZ + Math.sin(angle) * radius * 0.42);
-    quaternion.setFromAxisAngle(axis, angle * 0.4);
-    const scalar = 0.85 + (index % 4) * 0.2;
+    const radius = 4.2 + (index % 7) * 0.17;
+    position.set(Math.cos(angle) * radius, THREE.MathUtils.randFloatSpread(0.3), Math.sin(angle) * radius * 0.48);
+    quaternion.setFromAxisAngle(axis, angle * 0.45);
+    const scalar = 0.84 + (index % 4) * 0.18;
     scale.set(scalar, scalar, scalar);
     matrix.compose(position, quaternion, scale);
     belt.setMatrixAt(index, matrix);
   }
-  scene.add(belt);
-  registerMesh(belt);
+  return belt;
 }
 
 function voxelSpherePoints(radius: number): THREE.Vector3[] {
@@ -549,9 +625,7 @@ function voxelSpherePoints(radius: number): THREE.Vector3[] {
   for (let x = -radius; x <= radius; x += 1) {
     for (let y = -radius; y <= radius; y += 1) {
       for (let z = -radius; z <= radius; z += 1) {
-        const distanceSq = x * x + y * y + z * z;
-        if (distanceSq > limit) continue;
-        points.push(new THREE.Vector3(x, y, z));
+        if (x * x + y * y + z * z <= limit) points.push(new THREE.Vector3(x, y, z));
       }
     }
   }

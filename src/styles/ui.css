@@ -18,7 +18,7 @@
 }
 
 .ui-panel-wide {
-  width: min(96vw, 1120px);
+  width: min(96vw, 1460px);
 }
 
 .ui-panel-landing {
@@ -138,7 +138,7 @@
 
 .ui-planet-layout {
   display: grid;
-  grid-template-columns: 1.8fr 1fr;
+  grid-template-columns: 2.2fr 1fr;
   gap: var(--space-4);
   align-items: start;
 }
