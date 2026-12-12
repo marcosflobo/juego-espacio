@@ -18,7 +18,7 @@
 }
 
 .ui-panel-wide {
-  width: min(96vw, 1120px);
+  width: min(96vw, 1460px);
 }
 
 .ui-panel-landing {
@@ -36,13 +36,17 @@
   font-size: 1.125rem;
 }
 
-.ui-cover-art svg {
-  width: min(100%, 640px);
-  height: auto;
+.ui-cover-art {
+  width: min(100%, 760px);
+  margin: 0 auto var(--space-4);
   border: 2px solid rgba(255, 211, 127, 0.5);
   border-radius: var(--radius-md);
   background: rgba(15, 20, 45, 0.7);
-  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+
+.ui-cover-art .ui-solar-map {
+  height: clamp(220px, 42vh, 360px);
 }
 
 .ui-btn {
@@ -107,7 +111,8 @@
 .ui-avatar-thumb {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: radial-gradient(circle at 50% 20%, rgba(84, 112, 184, 0.36), rgba(7, 12, 31, 0.86));
 }
 
 .ui-avatar-placeholder {
@@ -133,8 +138,68 @@
 
 .ui-planet-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2.2fr 1fr;
   gap: var(--space-4);
+  align-items: start;
+}
+
+.ui-map-shell {
+  border: 2px solid rgba(151, 210, 180, 0.6);
+  border-radius: var(--radius-md);
+  background: rgba(12, 18, 44, 0.7);
+  padding: var(--space-3);
+}
+
+.ui-map-host {
+  height: clamp(260px, 46vh, 460px);
+}
+
+.ui-solar-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius-md) - 0.125rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 211, 127, 0.45);
+  background: radial-gradient(circle at 30% 10%, rgba(251, 191, 93, 0.18), rgba(7, 14, 33, 0.88));
+}
+
+.ui-solar-map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-map-planet-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgba(255, 211, 127, 0.9);
+  border-radius: 999px;
+  background: rgba(8, 11, 31, 0.92);
+  color: #fff3d4;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ui-map-hint,
+.ui-scale-note {
+  margin: var(--space-2) 0 0;
+  font-size: 1rem;
+  color: var(--color-ink-200);
+}
+
+.ui-scale-note {
+  color: #ffd37f;
+}
+
+.ui-planet-controls {
+  display: grid;
+  gap: var(--space-3);
 }
 
 .ui-planet-list {
@@ -148,7 +213,12 @@
   border-radius: var(--radius-md);
   background: rgba(12, 18, 44, 0.7);
   padding: var(--space-4);
-  min-height: 180px;
+  height: 220px;
+  overflow: auto;
+}
+
+.ui-preview p {
+  margin: 0;
 }
 
 .ui-preview-title {
