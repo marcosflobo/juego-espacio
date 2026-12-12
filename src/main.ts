@@ -180,8 +180,8 @@ function mountDevOverlay(
   const overlay = document.createElement('pre');
   Object.assign(overlay.style, {
     position: 'fixed',
-    top: '8px',
-    right: '8px',
+    bottom: '8px',
+    left: '8px',
     margin: '0',
     padding: '6px 8px',
     font: '12px/1.35 ui-monospace, Menlo, Consolas, monospace',
