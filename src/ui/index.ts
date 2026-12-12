@@ -1,7 +1,8 @@
-import type { AnswerId, Npc, PlanetContentFile, Question } from '../contracts/content.ts';
+import type { AnswerId, Npc, PlanetContentFile, PlanetId, Question } from '../contracts/content.ts';
 import { PLANET_IDS } from '../contracts/content.ts';
 import type { MountUi, UiContext } from '../contracts/ui-bridge.ts';
 import type { GameSessionSnapshot } from '../contracts/session.ts';
+import { createSolarMapScene, type SolarMapMode, type SolarMapSceneHandle } from '../scenes/map/solarMapScene.ts';
 import '../styles/ui.css';
 
 const LOCALE = 'es';
@@ -32,12 +33,13 @@ class UiRuntime {
 
   private snapshot: GameSessionSnapshot;
   private conversation: ConversationState | null = null;
-  private planetPreviewId: string | null = null;
+  private planetPreviewId: PlanetId | null = null;
   private restoreFocusTarget: HTMLElement | null = null;
   private focusTrapDisposer: (() => void) | null = null;
   private bubbleRafId: number | null = null;
   private audioPanelOpen = false;
   private focusAudioToggleOnRender = false;
+  private solarMap: SolarMapSceneHandle | null = null;
 
   constructor(ctx: UiContext) {
     this.ctx = ctx;
@@ -106,6 +108,7 @@ class UiRuntime {
     for (const unsubscribe of this.unsubscribers) unsubscribe();
     this.unsubscribers.length = 0;
     this.clearConversation();
+    this.disposeSolarMap();
     this.layer.replaceChildren();
     this.bubble.remove();
   }
@@ -147,6 +150,7 @@ class UiRuntime {
   }
 
   private render(): void {
+    if (this.snapshot.screen !== 'landing' && this.snapshot.screen !== 'planet-select') this.disposeSolarMap();
     this.layer.replaceChildren();
     if (this.snapshot.screen === 'landing') this.renderLanding();
     if (this.snapshot.screen === 'avatar-select') this.renderAvatarSelection();
@@ -183,16 +187,7 @@ class UiRuntime {
     const artwork = document.createElement('div');
     artwork.className = 'ui-cover-art';
     artwork.setAttribute('aria-hidden', 'true');
-    artwork.innerHTML =
-      '<svg viewBox="0 0 640 240" role="presentation" focusable="false">' +
-      '<rect x="0" y="180" width="640" height="60" fill="#1f2c5e"/>' +
-      '<circle cx="92" cy="74" r="38" fill="#f4b65b"/>' +
-      '<circle cx="214" cy="140" r="24" fill="#ca5b3f"/>' +
-      '<circle cx="364" cy="112" r="28" fill="#5da7d8"/>' +
-      '<circle cx="502" cy="146" r="20" fill="#86d4a9"/>' +
-      '<polygon points="282,176 298,124 314,176" fill="#ffd37f"/>' +
-      '<rect x="334" y="130" width="12" height="48" fill="#ffd37f"/>' +
-      '</svg>';
+    this.ensureSolarMap('landing', artwork);
 
     const startButton = document.createElement('button');
     startButton.type = 'button';
@@ -265,6 +260,27 @@ class UiRuntime {
 
     const content = document.createElement('div');
     content.className = 'ui-planet-layout';
+    const mapShell = document.createElement('section');
+    mapShell.className = 'ui-map-shell interactive';
+    mapShell.setAttribute('aria-label', this.uiText('planet.mapAriaLabel'));
+    const mapHost = document.createElement('div');
+    mapHost.className = 'ui-map-host';
+    mapShell.append(mapHost);
+    this.ensureSolarMap('planet-select', mapHost);
+
+    const mapHint = document.createElement('p');
+    mapHint.className = 'ui-map-hint';
+    mapHint.textContent = this.uiText('planet.previewHint');
+    const scaleDisclaimer = document.createElement('p');
+    scaleDisclaimer.className = 'ui-scale-note';
+    scaleDisclaimer.textContent = this.uiText('planet.scaleDisclaimer');
+    mapShell.append(mapHint, scaleDisclaimer);
+
+    const controls = document.createElement('div');
+    controls.className = 'ui-planet-controls';
+    const controlsTitle = document.createElement('h2');
+    controlsTitle.className = 'ui-preview-title';
+    controlsTitle.textContent = this.uiText('planet.accessibleListTitle');
     const list = document.createElement('div');
     list.className = 'ui-planet-list';
 
@@ -273,6 +289,7 @@ class UiRuntime {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'ui-card ui-planet-item interactive';
+      button.dataset.planetId = planetId;
       button.disabled = !available;
 
       const name = document.createElement('span');
@@ -285,39 +302,54 @@ class UiRuntime {
       if (!available) button.classList.add('is-disabled');
 
       const setPreview = () => {
-        this.planetPreviewId = planetId;
-        this.updatePlanetPreview();
+        this.setPlanetPreviewId(planetId);
       };
       button.addEventListener('focus', setPreview);
       button.addEventListener('mouseenter', setPreview);
-      button.addEventListener('blur', () => {
-        if (this.planetPreviewId === planetId) {
-          this.planetPreviewId = null;
-          this.updatePlanetPreview();
-        }
-      });
-      button.addEventListener('mouseleave', () => {
-        if (this.planetPreviewId === planetId) {
-          this.planetPreviewId = null;
-          this.updatePlanetPreview();
-        }
-      });
-      button.addEventListener('click', () => {
-        if (available) this.ctx.bus.emit('cmd/select-planet', { planetId: available.planet.planet.id });
-      });
+      button.addEventListener('click', () => this.selectPlanet(planetId));
 
       button.append(name, status);
       list.append(button);
     }
 
+    list.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const direct = target?.closest<HTMLButtonElement>('button[data-planet-id]');
+      const atPoint =
+        event instanceof MouseEvent
+          ? (document.elementFromPoint(event.clientX, event.clientY)?.closest('button[data-planet-id]') as HTMLButtonElement | null)
+          : null;
+      const button = direct ?? atPoint;
+      const planetId = button?.dataset.planetId;
+      if (!planetId || !PLANET_IDS.includes(planetId as PlanetId)) return;
+      this.selectPlanet(planetId as PlanetId);
+    });
+    list.addEventListener('pointerup', (event) => {
+      if (!(event instanceof PointerEvent) || event.button !== 0) return;
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('button[data-planet-id]');
+      const planetId = button?.dataset.planetId;
+      if (!planetId || !PLANET_IDS.includes(planetId as PlanetId)) return;
+      this.selectPlanet(planetId as PlanetId);
+    });
+
+    this.installPlanetListArrowNavigation(list);
+
     const preview = document.createElement('aside');
     preview.className = 'ui-preview';
     preview.dataset.testid = 'ui-planet-preview';
-    content.append(list, preview);
+    controls.append(controlsTitle, list, preview);
+    content.append(mapShell, controls);
 
     panel.append(hint, content);
     this.layer.append(panel);
     this.updatePlanetPreview();
+  }
+
+  private setPlanetPreviewId(planetId: PlanetId | null): void {
+    this.planetPreviewId = planetId;
+    this.updatePlanetPreview();
+    this.solarMap?.setFocusedPlanet(planetId);
   }
 
   private updatePlanetPreview(): void {
@@ -341,7 +373,72 @@ class UiRuntime {
     }
 
     preview.innerHTML =
-      '<h2 class="ui-preview-title">' + this.localized(available.planet.planet.name) + '</h2><p>' + this.localized(available.planet.planet.summary) + '</p>';
+      '<h2 class="ui-preview-title">' +
+      this.localized(available.planet.planet.name) +
+      '</h2><p>' +
+      this.briefPlanetDescription(this.localized(available.planet.planet.description)) +
+      '</p>';
+  }
+
+  private briefPlanetDescription(description: string): string {
+    const firstSentence = description.split('. ')[0] ?? description;
+    const normalized = firstSentence.trim();
+    return normalized.length > 200 ? normalized.slice(0, 197).trimEnd() + '…' : normalized;
+  }
+
+  private installPlanetListArrowNavigation(list: HTMLElement): void {
+    const buttons = [...list.querySelectorAll<HTMLButtonElement>('button')];
+    buttons.forEach((button, index) => {
+      button.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowDown' && event.key !== 'ArrowLeft' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+        const next = buttons[(index + step + buttons.length) % buttons.length];
+        next?.focus();
+      });
+    });
+  }
+
+  private selectPlanet(planetId: PlanetId): void {
+    if (!this.planetsById.has(planetId)) return;
+    this.ctx.bus.emit('cmd/select-planet', { planetId });
+  }
+
+  private ensureSolarMap(mode: SolarMapMode, host: HTMLElement): void {
+    if (!this.solarMap) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.solarMap = createSolarMapScene({
+        root: host,
+        mode,
+        planets: PLANET_IDS.map((id) => ({ id, available: this.planetsById.has(id) })),
+        reducedMotion,
+        onHoverChange: (planetId) => {
+          if (this.snapshot.screen !== 'planet-select') return;
+          if (!planetId) return;
+          this.setPlanetPreviewId(planetId);
+        },
+        onFocusChange: (planetId) => {
+          if (this.snapshot.screen !== 'planet-select') return;
+          this.setPlanetPreviewId(planetId);
+        },
+        onActivate: (planetId) => {
+          this.selectPlanet(planetId);
+        },
+      });
+    } else {
+      this.solarMap.setMode(mode);
+      host.append(this.solarMap.root);
+    }
+
+    if ((import.meta.env.DEV || import.meta.env.VITE_E2E === '1') && this.solarMap) {
+      const uiWindow = window as Window & { __uiMapStats?: () => unknown };
+      uiWindow.__uiMapStats = () => this.solarMap?.getMetrics();
+    }
+  }
+
+  private disposeSolarMap(): void {
+    this.solarMap?.dispose();
+    this.solarMap = null;
   }
 
   private renderExploring(): void {
