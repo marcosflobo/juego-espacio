@@ -201,6 +201,7 @@ function mountDevOverlay(
   const refresh = (): void => {
     const s = snapshot();
     const f = stats();
+    overlay.style.display = s.screen === 'exploring' ? 'block' : 'none';
     overlay.textContent =
       'screen ' +
       s.screen +
