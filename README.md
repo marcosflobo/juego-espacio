@@ -91,6 +91,14 @@ blender -b --factory-startup -P blender/common/build_test_assets.py -- --out pub
 - [docs/](docs/): decisiones técnicas, contratos, dependencias, presupuesto de rendimiento, tablero, pruebas, licencias y pipeline 3D.
 - `.github/agents/` y `.github/skills/`: agentes y Skills de GitHub Copilot.
 
+## Autor
+
+Desarrollado por **Marcos F. Lobo**, Senior Software Engineer y Tech Lead.
+
+- Web: [marcosflobo.com](https://marcosflobo.com/)
+- LinkedIn: [linkedin.com/in/marcosflobo](https://www.linkedin.com/in/marcosflobo/)
+- Bluesky: [@marcosflobo.com](https://bsky.app/profile/marcosflobo.com)
+
 ## Licencia
 
 MIT. Los recursos incluidos se registran en [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md).
