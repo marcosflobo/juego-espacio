@@ -90,6 +90,12 @@ async function startMars(page: Page, keyboardAvatar = false): Promise<void> {
   expect(enabledPlanetNames).toContain(uiText("planet.mars.name"));
   await page.getByRole("button", { name: uiText("planet.mars.name") }).click();
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe("exploring");
+  await expect
+    .poll(
+      () => page.evaluate(() => (window.__game as unknown as { worldReady: () => boolean }).worldReady()),
+      { timeout: BOOT_TIMEOUT },
+    )
+    .toBe(true);
   await expect(page.locator(".ui-hud-planet")).toHaveText(uiText("planet.mars.name"));
   await expect(page.locator(".ui-hud-score")).toHaveText(uiText("hud.score") + ": 0");
   await expect(page.getByRole("button", { name: uiText("hud.endGame") })).toBeVisible();

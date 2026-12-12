@@ -174,6 +174,7 @@ export interface GameEngine {
   frameStats(): FrameStats;
   teleport(x: number, z: number): void;
   teleportToNpc(npcId: string): DebugTeleportResult;
+  worldReady(): boolean;
   playerPosition(): { x: number; z: number } | null;
   cameraPosition(): { x: number; y: number; z: number } | null;
   framingReport(npcId: string): FramingReport | null;
@@ -1169,6 +1170,12 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
 
     teleportToNpc(npcId: string): DebugTeleportResult {
       return executeDebugTeleportToNpc(npcId);
+    },
+
+    worldReady(): boolean {
+      if (!activeScene || !player || !cameraFollow || disposed) return false;
+      const snapshot = options.getSnapshot();
+      return snapshot.screen === 'exploring' && snapshot.planetId === activeScene.planetId;
     },
 
     playerPosition(): { x: number; z: number } | null {

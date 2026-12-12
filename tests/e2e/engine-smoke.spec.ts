@@ -45,6 +45,7 @@ type ExtendedDebugApi = Omit<NonNullable<Window['__game']>, 'teleportToNpc'> & {
     targetDistance: number | null;
     nearestOtherDistance: number | null;
   };
+  worldReady: () => boolean;
   playerPosition: () => { x: number; z: number } | null;
   cameraPosition: () => { x: number; y: number; z: number } | null;
   npcBubbleAnchor: (npcId: string) => { x: number; y: number; visible: boolean } | null;
@@ -116,6 +117,7 @@ async function openGame(page: Page, planetId: PlanetId = 'mars' as PlanetId): Pr
     throw new Error(`quickStart failed for ${planetId}; before=${JSON.stringify(before)}; after=${JSON.stringify(after)}; ${'timedOut' in outcome ? 'timed out' : outcome.error}`);
   }
   await expect.poll(() => page.evaluate(() => window.__game!.snapshot().screen), { timeout: BOOT_TIMEOUT }).toBe('exploring');
+  await expect.poll(() => page.evaluate(() => (window.__game as unknown as ExtendedDebugApi).worldReady()), { timeout: BOOT_TIMEOUT }).toBe(true);
 }
 
 const playerPos = (page: Page) => page.evaluate(() => (window.__game as ExtendedDebugApi).playerPosition());

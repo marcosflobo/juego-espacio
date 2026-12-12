@@ -77,6 +77,7 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       playerPosition(): { x: number; z: number } | null;
       cameraPosition(): { x: number; y: number; z: number } | null;
       npcBubbleAnchor(npcId: string): ScreenPoint | null;
+      worldReady(): boolean;
       closeConversation(npcId: string): void;
       settleCamera(): FramingReport | null;
       teleportToNpc(npcId: string): DebugTeleportResult;
@@ -123,6 +124,9 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       },
       npcBubbleAnchor(npcId: string): ScreenPoint | null {
         return engine.bridge.npcBubbleAnchor(npcId);
+      },
+      worldReady(): boolean {
+        return engine.worldReady();
       },
       closeConversation(npcId: string): void {
         core.bus.emit('cmd/close-conversation', { npcId });
