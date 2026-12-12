@@ -71,7 +71,9 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 
 **Defectos pendientes, todos Bajo:** QA-02 (composición del encuadre de `jupiter-npc-01`, con el avatar al otro lado de la barandilla) y QA-03 (el overlay de depuración tapa parte de los resultados; solo en builds dev/E2E). D-004 sigue mitigado.
 
-**Siguiente (opcional):** mejoras de pulido de QA-02 y QA-03 si hay créditos; si no, ninguna tarea abierta.
+**Prueba manual (2026-12-12):** el usuario recorrió la lista completa (build de `preview` en Chrome: selección, rocoso y gigante, preguntas y reencuentro, resultados, teclado, audio, sin conexión y consola). Todo correcto.
+
+**Siguiente (opcional):** mejoras de pulido de QA-02 y QA-03 si hay créditos; si no, ninguna tarea abierta. El push a `origin/main` lo hace el usuario.
 
 **Normas de sesión:** máximo 3 subagentes; un worktree y un `E2E_PORT` por tarea; verificar `main` siempre en el worktree limpio `../juego-espacio-wt/verify` y con la máquina sin otras suites E2E en marcha. **Nunca dos suites E2E a la vez en esta máquina.** Las capturas de evidencia se regeneran solo con `CAPTURE_EVIDENCE=1`.
 
@@ -86,6 +88,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | QA-02 | Medio: en `jupiter-npc-01` la barandilla tapa la mayor parte del robot (pasa la métrica porque los rayos atraviesan los huecos entre barrotes y la cabeza queda libre) | game-engineer | Rebajado a Bajo y aplazado. Revisando las capturas: cabeza, torso y brazos visibles, solo las piernas tras la barandilla, y todas las métricas cumplen. Un endurecimiento intentado no cambió el encuadre, subió la selección a 47 ms y se revirtió. Mejora futura: composición con el avatar al otro lado de la barandilla |
 | QA-03 | Bajo: el overlay de depuración (solo builds dev/E2E) tapa parte del resumen educativo en resultados a 1366×768 | game-engineer | Aplazado (no afecta a producción) |
 | QA-04 | Bajo: p95 de 16,8 ms frente a 16,7 ms en 6 de 16 mediciones | — | Rechazado: es la granularidad del vsync a 60 Hz (media de 60 FPS y peor frame de 16,8 ms en todas) |
+| F11-03 | Prueba manual de aceptación con la lista del orquestador | usuario | HECHA (2026-12-12, todo correcto) |
 | F11-02 | Build final (`build` + `preview`) y verificación final de `main` en `verify` (`E2E_PORT=4196`) | orchestrator | HECHA: build sin avisos (JS 81 + 161 kB gzip); `preview` sirve portada, manifiesto, GLB y OGG con HTTP 200. Verificación de `6433203` en `verify`: `npm ci`, `tsc` OK, Vitest 86/86, `validate:content` OK, `validate:assets` 16/16, E2E 74/74 con 4 capturas opcionales omitidas (5,4 min, sin otras suites) |
 
 ## Fases 4–8 — Producción paralela (CERRADAS)
