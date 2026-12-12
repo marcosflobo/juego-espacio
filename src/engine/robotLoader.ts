@@ -209,7 +209,20 @@ class AnimatedRobot implements RobotInstance {
       action.setLoop(LoopRepeat, Infinity);
       this.actions.set(name, action);
     }
-    this.actions.get('idle')?.play();
+    const idle = this.actions.get('idle');
+    idle?.reset().setEffectiveWeight(1).play();
+    for (const action of this.actions.values()) {
+      if (action === idle) continue;
+      action.reset().setEffectiveWeight(0).play();
+      action.paused = true;
+    }
+    this.mixer.update(0);
+    for (const action of this.actions.values()) {
+      if (action === idle) continue;
+      action.paused = false;
+      action.stop();
+    }
+    idle?.reset().setEffectiveWeight(1).play();
   }
 
   update(dt: number, motion: RobotMotion): void {
