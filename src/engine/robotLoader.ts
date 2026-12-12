@@ -41,6 +41,15 @@ export interface RobotInstance {
   dispose(): void;
 }
 
+export function resolveRobotClip(
+  motion: RobotMotion,
+  actions: ReadonlyMap<RobotClip, AnimationAction>,
+): RobotClip {
+  if (motion.turning && actions.has('turn')) return 'turn';
+  if (motion.talking && actions.has('talk')) return 'talk';
+  return 'idle';
+}
+
 export class RobotLoader {
   private readonly loader = new GLTFLoader();
   private readonly gltfCache = new Map<string, Promise<GLTF>>();
@@ -204,12 +213,7 @@ class AnimatedRobot implements RobotInstance {
   }
 
   update(dt: number, motion: RobotMotion): void {
-    let next: RobotClip = 'idle';
-    if (motion.talking && this.actions.has('talk')) {
-      next = 'talk';
-    } else if (motion.turning && this.actions.has('turn')) {
-      next = 'turn';
-    }
+    const next = resolveRobotClip(motion, this.actions);
 
     if (next !== this.current) {
       const from = this.actions.get(this.current);

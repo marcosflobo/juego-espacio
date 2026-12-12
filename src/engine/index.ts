@@ -45,6 +45,8 @@ const SKY_SAMPLE_DISTANCES: readonly number[] = [10, 18, 30, 45, 65, 90, 120];
 const FRAMING_REEVALUATE_FRAMES_FAILING = 1;
 const CAMERA_SETTLE_POSITION_EPS = 0.1;
 const CAMERA_SETTLE_ANGLE_EPS_DEG = 2.5;
+const MAX_FALLBACK_FULL_EVALUATIONS = 24;
+const MAX_PASSING_FULL_EVALUATIONS = 36;
 
 interface FramingSearchProfile {
   backOffsets: readonly number[];
@@ -69,6 +71,7 @@ interface ActiveScene {
   readonly planetId: PlanetId;
   readonly instance: PlanetSceneInstance;
   readonly npcActors: Map<string, NpcActor>;
+  readonly occluders: Object3D[];
 }
 
 interface ScreenProjection {
@@ -102,6 +105,12 @@ interface ConversationPoseSelection {
 }
 
 interface ScoredPoseCandidate {
+  pose: CameraPose;
+  report: FramingReport;
+  score: number;
+}
+
+interface QuickPoseCandidate {
   pose: CameraPose;
   report: FramingReport;
   score: number;
@@ -369,7 +378,7 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
       return;
     }
 
-    activeScene = { planetId, instance, npcActors };
+    activeScene = { planetId, instance, npcActors, occluders: collectOccluders(instance.root) };
     sceneElapsed = 0;
     conversationFraming = null;
     proximity.reset();
@@ -488,6 +497,15 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     return materialOccludes(material);
   };
 
+  const collectOccluders = (root: Object3D): Object3D[] => {
+    const occluders: Object3D[] = [];
+    root.traverse((node) => {
+      if (!objectOccludes(node)) return;
+      occluders.push(node);
+    });
+    return occluders;
+  };
+
   const isOccludedByScene = (cameraPosition: Vector3, targetWorld: Vector3, npcRoot: Object3D): boolean => {
     if (!activeScene || !avatar) return true;
     rayDirection.copy(targetWorld).sub(cameraPosition);
@@ -498,7 +516,7 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     raycaster.near = 0.05;
     raycaster.far = Math.max(0.06, distance - 0.05);
     rayHits.length = 0;
-    raycaster.intersectObject(activeScene.instance.root, true, rayHits);
+    raycaster.intersectObjects(activeScene.occluders, false, rayHits);
     for (const hit of rayHits) {
       const object = hit.object;
       if (isDescendantOf(object, npcRoot)) continue;
@@ -580,7 +598,12 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     };
   };
 
-  const buildFramingReportFromCamera = (npcId: string, camera: PerspectiveCamera): FramingReport | null => {
+  const buildFramingReportFromCamera = (
+    npcId: string,
+    camera: PerspectiveCamera,
+    options: { skipOcclusionChecks?: boolean } = {},
+  ): FramingReport | null => {
+    const skipOcclusionChecks = options.skipOcclusionChecks === true;
     if (!activeScene || !avatar) return null;
     const npc = activeScene.npcActors.get(npcId);
     if (!npc) return null;
@@ -609,12 +632,14 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     const cameraGroundClearance = ground == null ? null : camera.position.y - ground;
     const cameraAboveGround = cameraGroundClearance != null && cameraGroundClearance >= 0.4 - 1e-3;
 
-    const lineOfSight = sampleLineOfSight(camera.position, npc.object);
+    const lineOfSight = skipOcclusionChecks
+      ? { visiblePoints: 0, totalPoints: 0, clearRatio: 0, headClear: false, clear: false }
+      : sampleLineOfSight(camera.position, npc.object);
     const lineOfSightClear = lineOfSight.clear;
 
     camera.getWorldDirection(rayDirection);
     const pitchDeg = Math.asin(Math.max(-1, Math.min(1, -rayDirection.y))) * (180 / Math.PI);
-    const skyVisible = sampleSkyVisibility(camera);
+    const skyVisible = skipOcclusionChecks ? false : sampleSkyVisibility(camera);
     const avatarAboveWindow = (avatarCenter?.visible ?? false) && (avatarCenter?.y ?? height + 1) <= height * AVATAR_WINDOW_MAX_Y_RATIO;
     const npcHeightRatio = npcBodyBox ? npcBodyBox.height / Math.max(1, height) : 0;
     const npcLargeEnough = npcHeightRatio >= NPC_MIN_HEIGHT_RATIO;
@@ -743,7 +768,11 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     avatar.object.updateWorldMatrix(true, false);
   };
 
-  const evaluateConversationPose = (pose: CameraPose, npcId: string): FramingReport | null => {
+  const evaluateConversationPose = (
+    pose: CameraPose,
+    npcId: string,
+    options: { skipOcclusionChecks?: boolean } = {},
+  ): FramingReport | null => {
     evalCamera.fov = ctx.camera.fov;
     evalCamera.aspect = ctx.camera.aspect;
     evalCamera.near = ctx.camera.near;
@@ -752,7 +781,68 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
     evalCamera.lookAt(pose.look.x, pose.look.y, pose.look.z);
     evalCamera.updateProjectionMatrix();
     evalCamera.updateMatrixWorld(true);
-    return buildFramingReportFromCamera(npcId, evalCamera);
+    return buildFramingReportFromCamera(npcId, evalCamera, options);
+  };
+
+  const quickPosePasses = (report: FramingReport): boolean => {
+    return (
+      report.npcOnScreen &&
+      report.npcInUpper60 &&
+      report.avatarOnScreen &&
+      report.overlapRatio <= MAX_NPC_OVERLAP_RATIO &&
+      report.cameraAboveGround &&
+      report.pitchDeg <= MAX_CAMERA_PITCH_DEG &&
+      report.avatarAboveWindow &&
+      report.npcLargeEnough &&
+      report.npcHeadBelowHud
+    );
+  };
+
+  const scoreConversationReportQuick = (report: FramingReport): number => {
+    let score = 0;
+    if (!report.cameraAboveGround) score += 1_200;
+    if (!report.npcOnScreen) score += 900;
+    if (!report.avatarOnScreen) score += 2_500;
+    if (!report.npcInUpper60) score += 700;
+    if (!report.avatarAboveWindow) score += 4_000;
+    if (!report.npcLargeEnough) score += 1_500;
+    if (!report.npcHeadBelowHud) score += 1_000;
+
+    score += Math.max(0, report.pitchDeg - MAX_CAMERA_PITCH_DEG) * 180;
+    score += Math.max(0, report.pitchDeg - 31) * 45;
+    score += Math.max(0, (report.cameraGroundClearance ?? 0) - 2.8) * 2_000;
+    score += Math.max(0, report.overlapRatio - MAX_NPC_OVERLAP_RATIO) * 30_000;
+    score += Math.max(0, report.overlapRatio - 0.1) * 8_000;
+    score += Math.max(0, (report.avatarCenter?.y ?? report.viewport.height + 1) - report.viewport.height * AVATAR_WINDOW_MAX_Y_RATIO) * 80;
+    score += Math.max(0, ((report.avatarBox?.height ?? 0) / Math.max(1, report.viewport.height)) - 0.78) * 7_000;
+    score += Math.max(0, NPC_MIN_HEIGHT_RATIO - report.npcHeightRatio) * 9_000;
+    score += Math.max(0, report.viewport.height * NPC_HEAD_MIN_Y_RATIO - (report.npcHead?.y ?? 0)) * 2.8;
+    score += report.overlapRatio * 180;
+
+    const npcXTarget = report.viewport.width * 0.4;
+    const avatarXTarget = report.viewport.width * 0.7;
+    const npcYTarget = report.viewport.height * 0.44;
+    const avatarYTarget = report.viewport.height * 0.58;
+    const shoulderSeparationTarget = report.viewport.width * 0.3;
+
+    const npcX = report.npcBodyCenter?.x ?? npcXTarget;
+    const avatarX = report.avatarCenter?.x ?? avatarXTarget;
+    const npcY = report.npcBodyCenter?.y ?? npcYTarget;
+    const avatarY = report.avatarCenter?.y ?? avatarYTarget;
+
+    score += Math.abs(npcX - npcXTarget) * 0.06;
+    score += Math.abs(avatarX - avatarXTarget) * 0.04;
+    score += Math.abs(npcY - npcYTarget) * 0.05;
+    score += Math.abs(avatarY - avatarYTarget) * 0.04;
+
+    const shoulderSeparation = avatarX - npcX;
+    score += Math.abs(shoulderSeparation - shoulderSeparationTarget) * 0.05;
+    if (shoulderSeparation < report.viewport.width * 0.14) score += 260;
+
+    const verticalLayering = avatarY - npcY;
+    score += Math.abs(verticalLayering - report.viewport.height * 0.14) * 0.03;
+
+    return score;
   };
 
   const scoreConversationReport = (report: FramingReport): number => {
@@ -829,6 +919,9 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
 
     let bestAny: ScoredPoseCandidate | null = null;
     let bestPassing: ScoredPoseCandidate | null = null;
+    let bestPassingScore = Number.POSITIVE_INFINITY;
+    const fallbackQuickCandidates: QuickPoseCandidate[] = [];
+    const passingQuickCandidates: QuickPoseCandidate[] = [];
 
     const lookBaseY = npc.object.position.y + 1.1;
 
@@ -856,24 +949,52 @@ export function createGameEngine(options: GameEngineOptions): GameEngine {
                   },
                 };
 
-                const report = evaluateConversationPose(pose, npc.npcId);
-                if (!report) continue;
-
-                const score = scoreConversationReport(report);
-                const candidate: ScoredPoseCandidate = { pose, report, score };
-
-                if (!bestAny || score < bestAny.score) bestAny = candidate;
-
-                  if (report.passes && (!bestPassing || score < bestPassing.score)) {
-                    bestPassing = candidate;
-                    if (score <= 260) {
-                      return { pose, report, passed: true };
-                    }
-                  }
+                const quickReport = evaluateConversationPose(pose, npc.npcId, { skipOcclusionChecks: true });
+                if (!quickReport) continue;
+                const quickScore =
+                  scoreConversationReportQuick(quickReport) -
+                  side * 700 -
+                  back * 400 -
+                  Math.max(0, lift - 2.2) * 120;
+                const quickCandidate = { pose, report: quickReport, score: quickScore };
+                fallbackQuickCandidates.push(quickCandidate);
+                if (quickPosePasses(quickReport)) passingQuickCandidates.push(quickCandidate);
                 }
               }
             }
           }
+        }
+      }
+    }
+
+    if (passingQuickCandidates.length > 0) {
+      passingQuickCandidates.sort((a, b) => a.score - b.score);
+      for (const candidate of passingQuickCandidates.slice(0, MAX_PASSING_FULL_EVALUATIONS)) {
+        const report = evaluateConversationPose(candidate.pose, npc.npcId);
+        if (!report) continue;
+        const score = scoreConversationReport(report);
+        const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score };
+        if (bestAny == null || score < bestAny.score) bestAny = fullCandidate;
+        if (report.passes && score < bestPassingScore) {
+          bestPassing = fullCandidate;
+          bestPassingScore = score;
+          return { pose: candidate.pose, report, passed: true };
+        }
+      }
+    }
+
+    if (bestAny == null && fallbackQuickCandidates.length > 0) {
+      fallbackQuickCandidates.sort((a, b) => a.score - b.score);
+      for (const candidate of fallbackQuickCandidates.slice(0, MAX_FALLBACK_FULL_EVALUATIONS)) {
+        const report = evaluateConversationPose(candidate.pose, npc.npcId);
+        if (!report) continue;
+        const score = scoreConversationReport(report);
+        const fullCandidate: ScoredPoseCandidate = { pose: candidate.pose, report, score };
+        if (bestAny == null || score < bestAny.score) bestAny = fullCandidate;
+        if (report.passes && score < bestPassingScore) {
+          bestPassing = fullCandidate;
+          bestPassingScore = score;
+          break;
         }
       }
     }
