@@ -64,18 +64,18 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | F3-05 | Manifiesto `public/assets/manifest.json` que sustituye al manifiesto embebido | orchestrator | F1-04 | HECHA (`f49e525`) |
 | F3-06 | E2E del flujo completo del vertical slice | qa-engineer | F3-01…05 | HECHA (26/26 tras D-014) |
 
-## ▶ PUNTO DE REANUDACIÓN (actualizado 2026-12-12)
+## ▶ PUNTO DE REANUDACIÓN (actualizado 2026-12-12, cierre de las Fases 9–11)
 
-**Estado de `main` (`4bc2e6f` + este commit, publicado):** 8 planetas jugables; robots finales (F4-02); mapa 3D y portada voxel (F7-01); encuadre de conversación con criterios estéticos y oclusión real (D-019/D-021/D-025, `worldReady` en el API de depuración); plataforma de gigantes con decorados no ocluyentes (D-023).
-**Última verificación en limpio (worktree `verify`):** `tsc` OK · Vitest 83/83 · `validate:content` OK · `validate:assets` 16/16 · E2E 56/56 (3,5 min, sin otras suites en marcha).
+**Estado de `main` (`6433203` + este commit):** proyecto completo y entregable. 8 planetas jugables, 6 avatares, 40 NPC y 40 preguntas revisadas; README de ejecución local; registro de licencias revisado.
+**Última verificación en limpio (worktree `verify`, `6433203`):** `tsc` OK · Vitest 86/86 · `validate:content` OK · `validate:assets` 16/16 · E2E 74/74 y 4 omitidas (capturas, solo con `CAPTURE_EVIDENCE=1`) · 5,4 min.
 
-**Siguiente:** D-015 (overlay de depuración) y D-024 (clip `turn` del robot) con game-engineer · después Fases 9–11 (integración global, validación, optimización y entrega). D-005 (chunk > 500 kB) en la misma tarea. Vigilar: la selección de pose de conversación en Júpiter/Saturno es costosa en CPU (bloqueos de hasta 180 s en Firefox headless bajo carga) → medir el tirón al iniciar conversación en Chrome real (Fase 10).
+**Defectos pendientes, todos Bajo:** QA-02 (composición del encuadre de `jupiter-npc-01`, con el avatar al otro lado de la barandilla) y QA-03 (el overlay de depuración tapa parte de los resultados; solo en builds dev/E2E). D-004 sigue mitigado.
 
-**Plan propuesto con créditos limitados (~25 %):** 1 tarea game-engineer (D-015 + D-024 + D-005) · 1 pasada qa-engineer (Fases 9–10: partida completa de los 8 planetas, accesibilidad, sin conexión, rendimiento en Chrome, consola) y arreglar solo defectos graves/medios · Fase 11 por el orquestador (README, build final) · una verificación final de `main`. Pendiente de decisión del usuario.
+**Siguiente (opcional):** mejoras de pulido de QA-02 y QA-03 si hay créditos; si no, ninguna tarea abierta.
 
-**Normas de sesión:** máximo 3 subagentes; un worktree y un `E2E_PORT` por tarea; verificar `main` siempre en el worktree limpio `../juego-espacio-wt/verify` y con la máquina sin otras suites E2E en marcha (la carga produce falsos negativos de encuadre). **Nunca dos suites E2E a la vez en esta máquina.**
+**Normas de sesión:** máximo 3 subagentes; un worktree y un `E2E_PORT` por tarea; verificar `main` siempre en el worktree limpio `../juego-espacio-wt/verify` y con la máquina sin otras suites E2E en marcha. **Nunca dos suites E2E a la vez en esta máquina.** Las capturas de evidencia se regeneran solo con `CAPTURE_EVIDENCE=1`.
 
-## Fases 9–11 — Integración, validación y entrega (EN CURSO, 2026-12-12)
+## Fases 9–11 — Integración, validación y entrega (CERRADAS, 2026-12-12)
 
 | ID | Tarea | Responsable | Estado |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 | QA-02 | Medio: en `jupiter-npc-01` la barandilla tapa la mayor parte del robot (pasa la métrica porque los rayos atraviesan los huecos entre barrotes y la cabeza queda libre) | game-engineer | Rebajado a Bajo y aplazado. Revisando las capturas: cabeza, torso y brazos visibles, solo las piernas tras la barandilla, y todas las métricas cumplen. Un endurecimiento intentado no cambió el encuadre, subió la selección a 47 ms y se revirtió. Mejora futura: composición con el avatar al otro lado de la barandilla |
 | QA-03 | Bajo: el overlay de depuración (solo builds dev/E2E) tapa parte del resumen educativo en resultados a 1366×768 | game-engineer | Aplazado (no afecta a producción) |
 | QA-04 | Bajo: p95 de 16,8 ms frente a 16,7 ms en 6 de 16 mediciones | — | Rechazado: es la granularidad del vsync a 60 Hz (media de 60 FPS y peor frame de 16,8 ms en todas) |
-| F11-02 | Build final (`build` + `preview`) y verificación final de `main` en `verify` (`E2E_PORT=4196`) | orchestrator | EN CURSO: build sin avisos (JS 81 + 161 kB gzip); `preview` sirve portada, manifiesto, GLB y OGG con HTTP 200 |
+| F11-02 | Build final (`build` + `preview`) y verificación final de `main` en `verify` (`E2E_PORT=4196`) | orchestrator | HECHA: build sin avisos (JS 81 + 161 kB gzip); `preview` sirve portada, manifiesto, GLB y OGG con HTTP 200. Verificación de `6433203` en `verify`: `npm ci`, `tsc` OK, Vitest 86/86, `validate:content` OK, `validate:assets` 16/16, E2E 74/74 con 4 capturas opcionales omitidas (5,4 min, sin otras suites) |
 
 ## Fases 4–8 — Producción paralela (CERRADAS)
 
