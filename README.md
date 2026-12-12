@@ -4,7 +4,7 @@ Juego para ejecución en local para que niñas y niños conozcan más acerca del
 
 Videojuego educativo 3D (voxel, tercera persona) para navegador. Se explora un planeta del Sistema Solar y se responden las preguntas de robots guía. Funciona sin Internet y sin backend.
 
-> **Estado:** Fase 0 completada (entorno, equipo multiagente y pipelines validados). El juego todavía no es jugable: `npm run dev` muestra el prototipo técnico del motor (spike).
+> **Estado:** juego completo. Los ocho planetas son jugables, con seis avatares, cuarenta robots guía y cuarenta preguntas revisadas científicamente. Estado detallado en [docs/TASK_BOARD.md](docs/TASK_BOARD.md).
 
 ## Requisitos
 
@@ -16,15 +16,31 @@ Videojuego educativo 3D (voxel, tercera persona) para navegador. Se explora un p
 
 Para **jugar** solo hace falta Node (o Python 3 para servir `dist/`).
 
-## Uso
+## Jugar en local
+
+```sh
+npm ci                 # dependencias (solo la primera vez)
+npm run build          # build de producción en dist/
+npm run preview        # abre http://localhost:4173 en Chrome, Edge o Firefox
+```
+
+Alternativa sin Node, con la build ya hecha: `cd dist && python3 -m http.server 8000` y abre http://localhost:8000.
+No abras `dist/index.html` con doble clic (`file://`): el navegador bloquea la carga de modelos y sonidos. Tras la primera instalación no hace falta Internet.
+
+### Cómo se juega
+
+1. Pulsa **Empezar**, elige un explorador o exploradora y un planeta en el mapa del Sistema Solar.
+2. Muévete con **W A S D** o las **flechas**. La cámara te sigue en tercera persona.
+3. Acércate a un robot para hablar con él. Responde con **1**, **2** o **3**, o con el ratón; **Esc** cierra la ventana.
+4. Encuentra a los cinco robots. Con **Terminar partida** verás tus estadísticas. Las partidas no se guardan.
+
+Todo funciona con teclado (**Tab** para recorrer los botones). El volumen de música y efectos está en el panel **Sonido**.
+
+## Desarrollo
 
 ```sh
 npm install
-npm run dev            # desarrollo en http://localhost:5173
-npm run build          # build de producción en dist/
-npm run preview        # sirve dist/ en http://localhost:4173
-# Alternativa sin Node, con la build ya hecha:
-cd dist && python3 -m http.server 8000
+npm run dev            # servidor de desarrollo en http://localhost:5173
 ```
 
 ## Pruebas y validaciones

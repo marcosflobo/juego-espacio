@@ -75,7 +75,16 @@ Formato de tarea delegada e informe: `AGENTS.md` §4.
 
 **Normas de sesión:** máximo 3 subagentes; un worktree y un `E2E_PORT` por tarea; verificar `main` siempre en el worktree limpio `../juego-espacio-wt/verify` y con la máquina sin otras suites E2E en marcha (la carga produce falsos negativos de encuadre). **Nunca dos suites E2E a la vez en esta máquina.**
 
-## Fases 4–8 — Producción paralela (EN CURSO)
+## Fases 9–11 — Integración, validación y entrega (EN CURSO, 2026-12-12)
+
+| ID | Tarea | Responsable | Estado |
+|---|---|---|---|
+| POLISH-01 | D-015 (overlay de depuración), D-024 (clip `turn`), D-005 (chunk de Three.js) y medición del coste de la pose de conversación en Júpiter y Saturno. Worktree `wt/polish`, `E2E_PORT=4195`; autorizado a tocar `vite.config.ts` solo para D-005 | game-engineer | EN CURSO |
+| F10-01 | Pasada de QA de las Fases 9–10: partida completa en los 8 planetas, teclado, sin conexión, consola y `frameStats`. Worktree `wt/qa-final`, `E2E_PORT=4197`, después de integrar POLISH-01 | qa-engineer | PENDIENTE |
+| F11-01 | README de ejecución local y revisión de `ASSET_LICENSES.md` (texturas de test distribuidas, favicon, recursos procedurales y tipografía) | orchestrator | HECHA |
+| F11-02 | Build final (`build` + `preview`) y verificación final de `main` en `verify` (`E2E_PORT=4196`) | orchestrator | PENDIENTE |
+
+## Fases 4–8 — Producción paralela (CERRADAS)
 
 Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando su contenido es `complete` y su escena está registrada (`src/main.ts`, `61ce6fd`).
 
@@ -88,7 +97,6 @@ Oleada 1: F5-01, F4-01, F6-01a. Un planeta solo se habilita en el juego cuando s
 | F6-01 | Contenido de los 7 planetas restantes + revisión — HECHA: 8/8 planetas, 40 NPC, 40 preguntas aprobadas por revisión independiente | science-author ×N → science-reviewer | esquema |
 | F7-01 | Mapa 3D del Sistema Solar y portada voxel (D-012, ADR-010) — HECHA (merge `ab01d48`, 3 rondas de revisión; geometría proyectada verificada en 2 resoluciones; ~28 draw calls; E2E 56/56 en `main` limpio) | ui-engineer | F3-01 |
 | F8-01 | Música de los 7 planetas restantes — HECHA (14/14 PASS, determinista) | audio-designer | F1-03 |
-| D-015 | Overlay de depuración | game-engineer | — |
 | D-016 | Alto | En Júpiter el encuadre de conversación falla para los 5 NPC (`framingReport.passes=false`; solape 0,6–1 o NPC fuera del 60 % superior): los props de la plataforma y el avatar tapan al robot | game-engineer | Cerrado en motor (framing 20/20 Marte+Júpiter, 2 resoluciones); E2E multi-planeta pendiente (D-018) |
 | D-017 | Medio | Júpiter: frame medio ≫ p95 (58 ms frente a 17,7 ms en el navegador integrado) → picos puntuales; medir en Chrome real y eliminar los tirones | game-engineer | Cerrado (Chrome: media 16,67 ms, máx 17,8 ms en Júpiter y Marte) |
 | D-018 | Alto | `main` en rojo (14 E2E): (1) el escaneo de URLs trata como externas las URLs de fuentes citadas en el contenido; (2) `vertical-slice.spec.ts` asume que solo Marte está habilitado; (3) el test de encuadre multi-planeta agota el tiempo en `quickStart` | qa-engineer (+ game-engineer si (3) es del motor) | Cerrado (E2E data-driven; 47–48/48 en 3 ejecuciones; resto = D-021) |
