@@ -29,12 +29,42 @@ No abras `dist/index.html` con doble clic (`file://`): el navegador bloquea la c
 
 ### Cómo se juega
 
-1. Pulsa **Empezar**, elige un explorador o exploradora y un planeta en el mapa del Sistema Solar.
-2. Muévete con **W A S D** o las **flechas**. La cámara te sigue en tercera persona.
-3. Acércate a un robot para hablar con él. Responde con **1**, **2** o **3**, o con el ratón; **Esc** cierra la ventana.
-4. Encuentra a los cinco robots. Con **Terminar partida** verás tus estadísticas. Las partidas no se guardan.
+#### 1. Pulsa Empezar
+
+La pantalla de inicio muestra el Sistema Solar en vóxeles. Pulsa **Empezar** para comenzar.
+
+![Pantalla de inicio de Solar System Explorer con el Sistema Solar en vóxeles y el botón Empezar](screenshots/inicio.png)
+
+#### 2. Elige tu avatar
+
+Hay seis exploradores (Luna, Sol, Ariel, Noa, Vega y Kai). Todos tienen las mismas habilidades: la elección es solo visual.
+
+![Pantalla Elige tu avatar con los seis exploradores](screenshots/elije-tu-avatar.png)
+
+#### 3. Elige un planeta
+
+Escoge el planeta en el mapa del Sistema Solar o en la lista lateral. Pasa el cursor (o usa **Tab**) para ver información de cada uno. Distancias y tamaños no están a escala.
+
+![Pantalla Elige un planeta con el mapa del Sistema Solar y la lista de los ocho planetas](screenshots/elije-planeta.png)
+
+#### 4. Explora y responde
+
+1. Muévete con **W A S D** o las **flechas**. La cámara te sigue en tercera persona.
+2. Acércate a un robot para hablar con él. Responde con **1**, **2** o **3**, o con el ratón; **Esc** cierra la ventana.
+3. Encuentra a los cinco robots. Con **Terminar partida** verás tus estadísticas. Las partidas no se guardan.
 
 Todo funciona con teclado (**Tab** para recorrer los botones). El volumen de música y efectos está en el panel **Sonido**.
+
+## Vistas del juego
+
+Cada planeta tiene su propio escenario, su ambientación y cinco robots guía con una pregunta cada uno.
+
+| | |
+|---|---|
+| ![Exploración de la Tierra: costa, bosque y acantilado de vóxeles](screenshots/juego-tierra-exploracion.png) | ![Tierra: el explorador camina por un sendero y se ven robots guía a lo lejos](screenshots/juego-tierra-robots.png) |
+| **Exploración.** La Tierra, con la cámara en tercera persona y el panel superior con la puntuación, el sonido y **Terminar partida**. | **Robots guía.** Cinco robots repartidos por el escenario esperan a que te acerques. |
+| ![Un robot guía saluda y propone una pregunta con tres respuestas](screenshots/juego-tierra-pregunta.png) | ![Neptuno: plataforma de observación atmosférica sobre un planeta gaseoso](screenshots/juego-neptuno-plataforma.png) |
+| **Pregunta.** El robot saluda en un bocadillo y la ventana ofrece tres respuestas (**1**, **2**, **3**). | **Gigantes gaseosos.** Neptuno no tiene suelo: se explora desde una plataforma de observación atmosférica. |
 
 ## Desarrollo
 
