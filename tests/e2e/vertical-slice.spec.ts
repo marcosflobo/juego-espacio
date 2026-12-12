@@ -41,6 +41,15 @@ const SOLVED_GREETING = DIALOGUE.alreadySolved.es;
 const FIRST_NPC_NAME = MARS_CONTENT.npcs.find((item) => item.id === FIRST_NPC)!.name.es;
 const SECOND_NPC_NAME = MARS_CONTENT.npcs.find((item) => item.id === SECOND_NPC)!.name.es;
 type Page = import("@playwright/test").Page;
+type DebugTeleportResult = {
+  ok: boolean;
+  reason: string | null;
+  npcId: string;
+  exploration: string | null;
+  activeNpcId: string | null;
+  targetDistance: number | null;
+  nearestOtherDistance: number | null;
+};
 
 async function openLanding(page: Page): Promise<void> {
   await page.goto("/");
@@ -89,9 +98,13 @@ async function startMars(page: Page, keyboardAvatar = false): Promise<void> {
 const snapshot = (page: Page) => page.evaluate(() => window.__game!.snapshot());
 
 async function teleportToNpc(page: Page, npcId: string): Promise<void> {
-  await page.evaluate((id) => window.__game!.teleportToNpc(id), npcId);
-  await expect.poll(() => page.evaluate(() => window.__game!.snapshot().exploration), { timeout: BOOT_TIMEOUT }).toBe("conversation");
-  await expect.poll(() => page.evaluate(() => window.__game!.snapshot().activeNpcId), { timeout: BOOT_TIMEOUT }).toBe(npcId);
+  const result = await page.evaluate(
+    (id) => (window.__game as unknown as { teleportToNpc: (npcId: string) => DebugTeleportResult }).teleportToNpc(id),
+    npcId,
+  );
+  expect(result.ok, JSON.stringify(result)).toBe(true);
+  expect(result.exploration, JSON.stringify(result)).toBe("conversation");
+  expect(result.activeNpcId, JSON.stringify(result)).toBe(npcId);
 }
 
 function formatDuration(milliseconds: number): string {

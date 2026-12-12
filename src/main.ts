@@ -10,6 +10,7 @@ import { createAudioService } from './audio/index.ts';
 import { createGameCore } from './core/index.ts';
 import { mountDevConversationInput } from './engine/devConversationInput.ts';
 import { createGameEngine } from './engine/index.ts';
+import type { DebugTeleportResult, FramingReport } from './engine/index.ts';
 import { createRuntimeSceneManager, runtimeSceneModules } from './scenes/runtime/index.ts';
 import dialogueFile from '../data/common/dialogue.json';
 
@@ -76,6 +77,9 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       playerPosition(): { x: number; z: number } | null;
       cameraPosition(): { x: number; y: number; z: number } | null;
       npcBubbleAnchor(npcId: string): ScreenPoint | null;
+      closeConversation(npcId: string): void;
+      settleCamera(): FramingReport | null;
+      teleportToNpc(npcId: string): DebugTeleportResult;
       endGame(): void;
     } = {
       snapshot: () => core.snapshot(),
@@ -102,8 +106,8 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       teleport(x: number, z: number): void {
         engine.teleport(x, z);
       },
-      teleportToNpc(npcId: string): void {
-        engine.teleportToNpc(npcId);
+      teleportToNpc(npcId: string): DebugTeleportResult {
+        return engine.teleportToNpc(npcId);
       },
       answer(npcId: string, answerId: AnswerId): void {
         core.bus.emit('cmd/answer', { npcId, answerId });
@@ -119,6 +123,12 @@ async function bootstrap(appRoot: HTMLElement): Promise<void> {
       },
       npcBubbleAnchor(npcId: string): ScreenPoint | null {
         return engine.bridge.npcBubbleAnchor(npcId);
+      },
+      closeConversation(npcId: string): void {
+        core.bus.emit('cmd/close-conversation', { npcId });
+      },
+      settleCamera(): FramingReport | null {
+        return engine.settleCamera();
       },
       endGame(): void {
         core.bus.emit('cmd/end-game', {});
